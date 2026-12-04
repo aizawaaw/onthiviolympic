@@ -1,0 +1,1615 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Violympic – Đấu trường Toán học</title>
+<link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="bg-deco" aria-hidden="true">
+  <div class="bg-orb orb1"></div>
+  <div class="bg-orb orb2"></div>
+  <div class="bg-orb orb3"></div>
+  <span class="math-sym" style="left:6%;top:18%;font-size:64px;animation-delay:-2s">π</span>
+  <span class="math-sym" style="right:8%;top:22%;font-size:56px;animation-delay:-6s">∑</span>
+  <span class="math-sym" style="left:11%;bottom:16%;font-size:52px;animation-delay:-10s">√</span>
+  <span class="math-sym" style="right:10%;bottom:20%;font-size:66px;animation-delay:-4s">∞</span>
+  <span class="math-sym" style="left:48%;top:12%;font-size:44px;animation-delay:-8s">△</span>
+  <span class="math-sym" style="left:32%;bottom:10%;font-size:46px;animation-delay:-13s">∠</span>
+</div>
+
+<header>
+  <div class="header-inner">
+    <div class="logo" id="homeLogo" title="Về trang chủ">
+      <div class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+          <path d="M7 4h10v5a5 5 0 0 1-10 0V4Z" fill="#fff"/>
+          <path d="M7 6H4.5A1.5 1.5 0 0 0 3 7.5v.5A3.5 3.5 0 0 0 6.5 11.5H7M17 6h2.5A1.5 1.5 0 0 1 21 7.5v.5a3.5 3.5 0 0 1-3.5 3.5H17" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+          <path d="M12 14v4M8.5 20h7a1 1 0 0 0-1-1h-5a1 1 0 0 0-1 1Z" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="logo-text">
+        <span>Violympic</span>
+        <span class="logo-sub">Đấu trường Toán học</span>
+      </div>
+    </div>
+
+    <div class="steps" id="steps"></div>
+
+    <div class="hud">
+      <div class="pill streak-pill" id="streak" style="display:none" title="Chuỗi trả lời đúng liên tiếp">🔥 0</div>
+      <div class="pill timer-pill" id="timer" style="display:none">⏱ 30:00</div>
+      <div class="pill" id="score">⭐ 0</div>
+      <button class="icon-btn" id="mute" title="Bật/tắt âm thanh" aria-label="Bật hoặc tắt âm thanh">🔊</button>
+    </div>
+  </div>
+  <nav id="tabs" aria-label="Chọn chế độ">
+    <button class="tab on" data-t="exam">📝 Thi đấu</button>
+    <button class="tab" data-t="vocab">📚 Ôn từ vựng</button>
+    <button class="tab" data-t="hist">🗂 Bài đã làm</button>  </nav>
+  <div id="bar"><i id="barFill"></i></div>
+</header>
+
+<main id="stage"></main>
+
+<footer>Violympic – bản thi luyện tập tự làm, không phải trang chính thức.</footer>
+
+<script src="katex/katex.min.js"></script>
+<script src="katex/auto-render.min.js"></script>
+<script src="questions.js"></script>
+<script src="questions2.js"></script>
+<script src="questions3.js"></script>
+<script src="questions4.js"></script>
+<script src="levels.js"></script>
+<script src="config.js"></script>
+<script>
+/* ===== Tiện ích ===== */
+const $ = s => document.querySelector(s);
+const rnd = (a,b) => Math.floor(Math.random()*(b-a+1))+a;
+const shuffle = a => { a=[...a]; for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]];} return a; };
+const esc = s => String(s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt = s => String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+const typeset = el => {
+  if(!el) return;
+  try{
+    if(typeof renderMathInElement === 'function'){
+      renderMathInElement(el, {
+        delimiters: [
+          {left:'$$', right:'$$', display:true},
+          {left:'$', right:'$', display:false},
+          {left:'\\[', right:'\\]', display:true},
+          {left:'\\(', right:'\\)', display:false}
+        ],
+        throwOnError: false,
+        strict: 'ignore'
+      });
+    }
+  }catch(e){}
+};
+
+/* ===== Âm thanh Web Audio ===== */
+let muted=false, actx;
+function playTone(freq, dur, type='sine', vol=0.11, delay=0){
+  if(muted) return;
+  try{
+    actx = actx || new (window.AudioContext||window.webkitAudioContext)();
+    if(actx.state==='suspended') actx.resume();
+    const now = actx.currentTime + delay;
+    const o = actx.createOscillator(), g = actx.createGain();
+    o.type = type; o.frequency.setValueAtTime(freq, now);
+    g.gain.setValueAtTime(0.001, now);
+    g.gain.linearRampToValueAtTime(vol, now + 0.015);
+    g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+    o.connect(g); g.connect(actx.destination);
+    o.start(now); o.stop(now + dur + 0.02);
+  }catch(e){}
+}
+function sfxCorrect(streak=1){
+  const boost = Math.min(streak-1, 5) * 45;
+  playTone(587 + boost, 0.14, 'triangle', 0.12, 0);
+  playTone(880 + boost, 0.22, 'triangle', 0.13, 0.08);
+}
+function sfxWrong(){
+  playTone(230, 0.16, 'sawtooth', 0.07, 0);
+  playTone(165, 0.28, 'sawtooth', 0.07, 0.1);
+}
+function sfxTick(go=false){
+  playTone(go ? 988 : 523, go ? 0.28 : 0.12, 'triangle', 0.11, 0);
+}
+function sfxFanfare(){
+  [523, 659, 784, 1046].forEach((f, idx) => playTone(f, idx===3?0.45:0.18, 'triangle', 0.12, idx*0.09));
+}
+$('#mute').onclick = () => {
+  muted = !muted;
+  $('#mute').textContent = muted ? '🔇' : '🔊';
+};
+
+/* ===== Đồ họa SVG dùng chung ===== */
+const ICONS = {
+  trophy: `<svg viewBox="0 0 120 120" width="110" height="110" fill="none">
+    <defs>
+      <linearGradient id="tg1" x1="25" y1="15" x2="95" y2="95" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#fde047"/><stop offset="0.55" stop-color="#f59e0b"/><stop offset="1" stop-color="#d97706"/>
+      </linearGradient>
+    </defs>
+    <circle cx="60" cy="60" r="52" fill="rgba(255,255,255,0.12)"/>
+    <path d="M35 30H20c0 18 7 30 20 33" stroke="#fcd34d" stroke-width="6" stroke-linecap="round"/>
+    <path d="M85 30h15c0 18-7 30-20 33" stroke="#fcd34d" stroke-width="6" stroke-linecap="round"/>
+    <path d="M34 22h52v28c0 16-11.5 28-26 28S34 66 34 50V22Z" fill="url(#tg1)" stroke="#fef08a" stroke-width="2.5"/>
+    <path d="M44 28h10v24c0 8 4 14 8 18-10-3-18-12-18-24V28Z" fill="rgba(255,255,255,0.28)"/>
+    <rect x="52" y="76" width="16" height="16" rx="3" fill="#d97706"/>
+    <rect x="38" y="90" width="44" height="11" rx="5.5" fill="#fbbf24" stroke="#fef08a" stroke-width="2"/>
+    <path d="M60 33l3.6 7.3 8 1.2-5.8 5.6 1.4 8-7.2-3.8-7.2 3.8 1.4-8-5.8-5.6 8-1.2L60 33Z" fill="#fffbeb"/>
+    <circle cx="24" cy="20" r="3" fill="#fef08a"/><circle cx="96" cy="22" r="2.5" fill="#fef08a"/><circle cx="98" cy="76" r="3" fill="#7dd3fc"/>
+  </svg>`,
+
+  roundSvg: [
+    // Vòng 1: Leo núi
+    `<svg viewBox="0 0 48 48" width="32" height="32" fill="none">
+      <path d="M4 40L19 13l9 15 6-9 10 21H4Z" fill="#0ea5e9"/>
+      <path d="M19 13l5.5 9.2-3.3 2.2-2.2-2.4-2.5 2.4-2.8-2.2L19 13Z" fill="#fff"/>
+      <path d="M34 19l3 6.2-2.2 1.2-1.8-1.6-2 1.6L34 19Z" fill="#e0f2fe"/>
+      <path d="M19 13V6l8 3.2-8 3.2" stroke="#ef4444" stroke-width="2.2" fill="#ef4444" stroke-linejoin="round"/>
+      <circle cx="37" cy="11" r="4" fill="#fbbf24"/>
+    </svg>`,
+    // Vòng 2: Đua xe tốc độ
+    `<svg viewBox="0 0 48 48" width="32" height="32" fill="none">
+      <rect x="4" y="34" width="40" height="6" rx="3" fill="#334155"/>
+      <path d="M10 37h6M22 37h6M34 37h6" stroke="#fde047" stroke-width="2" stroke-linecap="round"/>
+      <path d="M6 27l5-7h15l7 5h7a3 3 0 0 1 3 3v4H6v-5Z" fill="#ef4444" stroke="#991b1b" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M13 20l4-4h8l4 4H13Z" fill="#7dd3fc" stroke="#1e293b" stroke-width="1.6"/>
+      <path d="M5 21h5l-2 5H5v-5Z" fill="#1e293b"/>
+      <circle cx="15" cy="32" r="4.5" fill="#1e293b" stroke="#fff" stroke-width="1.8"/>
+      <circle cx="34" cy="32" r="4.5" fill="#1e293b" stroke="#fff" stroke-width="1.8"/>
+      <path d="M2 27l-1 2 4-1" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/>
+    </svg>`,
+    // Vòng 3: Đánh bại Rồng
+    `<svg viewBox="0 0 48 48" width="32" height="32" fill="none">
+      <path d="M10 38l18-18M24 14l10 10" stroke="#c084fc" stroke-width="3" stroke-linecap="round"/>
+      <path d="M22 26L38 10l2-2-2 10-12 12-4-4Z" fill="#a855f7" stroke="#4c1d95" stroke-width="2" stroke-linejoin="round"/>
+      <circle cx="13" cy="35" r="3" fill="#fbbf24"/>
+      <path d="M10 14c4-5 11-4 12 2-4-1-8 0-12-2Z" fill="#ef4444"/>
+      <path d="M35 28c4 2 6 6 5 10-4-1-7-4-5-10Z" fill="#f97316"/>
+    </svg>`
+  ],
+
+  star: (lit) => `<svg class="star-svg ${lit?'lit':''}" viewBox="0 0 40 40" fill="none">
+    <path d="M20 4l4.8 9.7 10.7 1.6-7.8 7.5 1.8 10.7L20 28.5l-9.5 5 1.8-10.7-7.8-7.5 10.7-1.6L20 4Z"
+      fill="${lit?'#fbbf24':'#e2e8f0'}" stroke="${lit?'#d97706':'#cbd5e1'}" stroke-width="2" stroke-linejoin="round"/>
+    ${lit?'<path d="M20 8l2.5 5 5.5.8-4 3.8.9 5.5-4.9-2.6" fill="rgba(255,255,255,0.4)"/>':''}
+  </svg>`,
+
+  climber: `<svg viewBox="0 0 88 96" fill="none">
+    <defs>
+      <linearGradient id="clJkt" x1="30" y1="36" x2="58" y2="68" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#f97316"/><stop offset="1" stop-color="#dc2626"/>
+      </linearGradient>
+      <linearGradient id="clPack" x1="12" y1="36" x2="32" y2="66" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#fbbf24"/><stop offset="1" stop-color="#d97706"/>
+      </linearGradient>
+      <linearGradient id="clHat" x1="28" y1="6" x2="60" y2="24" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#38bdf8"/><stop offset="1" stop-color="#0284c7"/>
+      </linearGradient>
+    </defs>
+    <!-- Ground shadow -->
+    <ellipse cx="44" cy="91" rx="20" ry="4" fill="rgba(15,23,42,0.22)"/>
+    <g class="cl-whole">
+      <!-- Fluttering scarf tail -->
+      <g class="cl-scarf">
+        <path d="M35 37c-9 0-16 4-22 10 5 2 11 1 16-2 3-1 6-3 8-5l-2-3Z" fill="#ef4444" stroke="#991b1b" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M18 45l4 1M23 42l4 1" stroke="#fde047" stroke-width="1.5" stroke-linecap="round"/>
+      </g>
+      <!-- Expedition Backpack + sleeping roll + rope -->
+      <g class="cl-pack">
+        <rect x="13" y="31" width="18" height="7" rx="3.5" fill="#10b981" stroke="#065f46" stroke-width="1.6"/>
+        <path d="M18 31v7M26 31v7" stroke="#065f46" stroke-width="1.5"/>
+        <rect x="12" y="37" width="20" height="27" rx="7" fill="url(#clPack)" stroke="#92400e" stroke-width="2"/>
+        <rect x="15" y="42" width="13" height="9" rx="3" fill="#fef3c7" stroke="#b45309" stroke-width="1.4"/>
+        <rect x="19" y="45" width="5" height="3" rx="1" fill="#b45309"/>
+        <circle cx="15" cy="59" r="4" fill="#38bdf8" stroke="#0369a1" stroke-width="1.4"/>
+      </g>
+      <!-- Back arm holding rope -->
+      <g class="cl-arm-l">
+        <path d="M34 45l-9 10" stroke="#dc2626" stroke-width="7.5" stroke-linecap="round"/>
+        <path d="M34 45l-9 10" stroke="#991b1b" stroke-width="1.6" stroke-linecap="round" opacity="0.25"/>
+        <circle cx="24" cy="56" r="4.2" fill="#fde68a" stroke="#b45309" stroke-width="1.6"/>
+      </g>
+      <!-- Left Leg + Alpine Boot -->
+      <g class="cl-leg-l">
+        <path d="M38 64l-7 17" stroke="#1e3a8a" stroke-width="9" stroke-linecap="round"/>
+        <path d="M38 64l-7 17" stroke="#3b82f6" stroke-width="2.5" stroke-linecap="round" opacity="0.35"/>
+        <rect x="26" y="75" width="10" height="5" rx="2" fill="#fef3c7" stroke="#92400e" stroke-width="1.2"/>
+        <path d="M23 80h14a3 3 0 0 1 3 3v3H21v-4a2 2 0 0 1 2-2Z" fill="#78350f" stroke="#451a03" stroke-width="1.8"/>
+        <path d="M21 86h19" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+      </g>
+      <!-- Right Leg + Alpine Boot -->
+      <g class="cl-leg-r">
+        <path d="M49 64l8 16" stroke="#1d4ed8" stroke-width="9" stroke-linecap="round"/>
+        <path d="M49 64l8 16" stroke="#60a5fa" stroke-width="2.5" stroke-linecap="round" opacity="0.35"/>
+        <rect x="52" y="74" width="10" height="5" rx="2" fill="#fef3c7" stroke="#92400e" stroke-width="1.2"/>
+        <path d="M51 79h14a3 3 0 0 1 3 3v3H49v-4a2 2 0 0 1 2-2Z" fill="#92400e" stroke="#451a03" stroke-width="1.8"/>
+        <path d="M49 85h19" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+      </g>
+      <!-- Puffer Jacket Torso -->
+      <rect x="29" y="36" width="29" height="31" rx="11" fill="url(#clJkt)" stroke="#991b1b" stroke-width="2.2"/>
+      <path d="M32 46h23M32 55h23" stroke="rgba(153,27,27,0.28)" stroke-width="2"/>
+      <path d="M44 37v29" stroke="#fef3c7" stroke-width="2.2"/>
+      <rect x="30" y="60" width="27" height="5" rx="2" fill="#334155"/>
+      <rect x="41" y="59.5" width="6" height="6" rx="1.5" fill="#fbbf24" stroke="#92400e" stroke-width="1.2"/>
+      <!-- Scarf collar -->
+      <rect x="32" y="33" width="24" height="7" rx="3.5" fill="#ef4444" stroke="#991b1b" stroke-width="1.8"/>
+      <!-- Front Arm + Ice Axe / Pickaxe -->
+      <g class="cl-arm-r">
+        <path d="M53 43l14-8" stroke="#f97316" stroke-width="8" stroke-linecap="round"/>
+        <circle cx="67" cy="34" r="4.5" fill="#fde68a" stroke="#b45309" stroke-width="1.6"/>
+        <!-- Wooden handle & steel ice axe head -->
+        <path d="M68 23l-3 44" stroke="#78350f" stroke-width="3.6" stroke-linecap="round"/>
+        <path d="M68 23l-3 44" stroke="#b45309" stroke-width="1.4" stroke-linecap="round"/>
+        <path d="M57 25c6-4 14-5 24-2l-3 4c-5-1-10-1-15 1l-6-3Z" fill="#e2e8f0" stroke="#475569" stroke-width="1.8" stroke-linejoin="round"/>
+        <circle cx="67" cy="24" r="2" fill="#64748b"/>
+      </g>
+      <!-- Head + Hair + Climbing Helmet + Goggles + Headlamp -->
+      <g class="cl-head">
+        <circle cx="44" cy="23" r="13.5" fill="#fde68a" stroke="#b45309" stroke-width="2"/>
+        <!-- Hair tufts -->
+        <path d="M31 21c1-5 5-8 10-8 2 2 5 3 8 1 4 1 7 3 8 7-3-3-7-4-12-3-5 1-10 1-14 3Z" fill="#78350f"/>
+        <!-- Rosy cheeks -->
+        <ellipse cx="38" cy="26.5" rx="2.6" ry="1.6" fill="#fb7185" opacity="0.55"/>
+        <ellipse cx="52.5" cy="26.5" rx="2.6" ry="1.6" fill="#fb7185" opacity="0.55"/>
+        <!-- Eyes with sparkle + blink -->
+        <g class="cl-eye">
+          <circle cx="41.5" cy="23" r="2.2" fill="#1e293b"/><circle cx="42.2" cy="22.2" r="0.8" fill="#fff"/>
+          <circle cx="50.5" cy="23" r="2.2" fill="#1e293b"/><circle cx="51.2" cy="22.2" r="0.8" fill="#fff"/>
+        </g>
+        <!-- Happy smile -->
+        <path d="M43 28.5c2 2.2 5.2 2.2 7 0" stroke="#92400e" stroke-width="1.8" stroke-linecap="round"/>
+        <!-- Alpine Helmet -->
+        <path d="M29 19c1-11 11-15 16-15s15 4 16 15H29Z" fill="url(#clHat)" stroke="#0369a1" stroke-width="2"/>
+        <rect x="27" y="16" width="35" height="4.5" rx="2.2" fill="#0284c7" stroke="#0369a1" stroke-width="1.5"/>
+        <!-- Ski goggles on helmet -->
+        <rect x="35" y="10" width="9" height="6" rx="3" fill="#fef08a" stroke="#334155" stroke-width="1.6"/>
+        <rect x="46" y="10" width="9" height="6" rx="3" fill="#fef08a" stroke="#334155" stroke-width="1.6"/>
+        <path d="M44 13h2" stroke="#334155" stroke-width="1.8"/>
+        <!-- Headlamp glow -->
+        <circle cx="56" cy="11" r="3" fill="#fff" stroke="#475569" stroke-width="1.3"/>
+        <path class="cl-lamp-glow" d="M59 10l18-5v12l-18-5Z" fill="rgba(254,240,138,0.55)"/>
+      </g>
+    </g>
+  </svg>`,
+
+  carPlayer: `<svg viewBox="0 0 154 70" fill="none">
+    <defs>
+      <linearGradient id="cpBody" x1="28" y1="16" x2="136" y2="50" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#38bdf8"/><stop offset="0.45" stop-color="#4f46e5"/><stop offset="1" stop-color="#1e1b4b"/>
+      </linearGradient>
+      <linearGradient id="cpGlass" x1="56" y1="12" x2="96" y2="30" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#e0f2fe"/><stop offset="1" stop-color="#0284c7"/>
+      </linearGradient>
+    </defs>
+    <!-- Speed Lines on Turbo -->
+    <g class="car-speed-lines" stroke="#e0f2fe" stroke-linecap="round">
+      <line x1="2" y1="16" x2="26" y2="16" stroke-width="3"/>
+      <line x1="8" y1="28" x2="24" y2="28" stroke-width="2.4" stroke="#fde047"/>
+      <line x1="0" y1="42" x2="20" y2="42" stroke-width="2.8"/>
+    </g>
+    <!-- Twin Nitro Exhaust Jet Flame -->
+    <g class="car-nitro">
+      <path d="M30 41C16 35 6 38 0 43c8 4 17 5 30 1v-3Z" fill="#0ea5e9"/>
+      <path d="M30 41.5C20 38 12 40 7 43c6 2.5 13 3 23 .5v-2Z" fill="#fde047"/>
+      <ellipse cx="26" cy="43" rx="4.5" ry="2.2" fill="#fff"/>
+    </g>
+    <!-- Ground Contact Shadow -->
+    <ellipse cx="86" cy="63" rx="54" ry="5.5" fill="rgba(0,0,0,0.48)"/>
+    <g class="car-chassis">
+      <!-- Headlight Cone -->
+      <path d="M142 36l12-4v14l-12-4V36Z" fill="rgba(254,240,138,0.45)"/>
+      <!-- Carbon GT Rear Spoiler -->
+      <path d="M30 28l-6-13h14l3 13" fill="#1e293b" stroke="#0f172a" stroke-width="2" stroke-linejoin="round"/>
+      <rect x="21" y="13" width="19" height="4.5" rx="2" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5"/>
+      <!-- Exhaust Pipe -->
+      <rect x="27" y="40" width="9" height="6" rx="2" fill="#64748b" stroke="#1e293b" stroke-width="1.5"/>
+      <!-- Aerodynamic Sports Car Body -->
+      <path d="M31 46V31c0-3 3-5 8-5h14l14-12c4-3 10-4 18-4h16c8 0 15 5 22 14l16 4c4 1 7 4 7 9v9c0 3-2 5-5 5H36c-3 0-5-2-5-5Z" fill="url(#cpBody)" stroke="#0f172a" stroke-width="2.4" stroke-linejoin="round"/>
+      <!-- Racing Stripe & Side Vent -->
+      <path d="M34 38h108" stroke="#fde047" stroke-width="3.2"/>
+      <path d="M34 42h104" stroke="#38bdf8" stroke-width="2"/>
+      <path d="M62 34h16l-4 9H60l2-9Z" fill="#0f172a" opacity="0.55"/>
+      <!-- Racing Number #07 -->
+      <rect x="76" y="31" width="22" height="14" rx="4" fill="#fff" stroke="#1e293b" stroke-width="1.4"/>
+      <text x="87" y="41.5" text-anchor="middle" fill="#1e1b4b" font-size="10.5" font-weight="900" font-family="sans-serif">07</text>
+      <!-- Cockpit Canopy + Helmeted Driver -->
+      <path d="M56 26l12-11c3-2 8-3 15-3h14c6 0 12 4 16 14H56Z" fill="url(#cpGlass)" stroke="#0f172a" stroke-width="2" stroke-linejoin="round"/>
+      <!-- Driver Helmet inside cockpit -->
+      <circle cx="84" cy="21" r="6" fill="#fff" stroke="#1e293b" stroke-width="1.5"/>
+      <path d="M84 18.5h5.5a2 2 0 0 1 0 4H84v-4Z" fill="#0f172a"/>
+      <path d="M79 17c2-2 6-2 9 0" stroke="#ef4444" stroke-width="2" stroke-linecap="round"/>
+      <!-- Glass Reflection -->
+      <path d="M63 23l9-8M71 23l6-6" stroke="rgba(255,255,255,0.65)" stroke-width="2.2" stroke-linecap="round"/>
+      <!-- LED Headlight & Brake Tail Light -->
+      <rect x="137" y="34" width="8" height="6" rx="2.5" fill="#fef08a" stroke="#ca8a04" stroke-width="1.3"/>
+      <rect x="30" y="32" width="5" height="7" rx="2" fill="#ef4444"/>
+      <circle class="car-brake-glow" cx="31" cy="35.5" r="8" fill="rgba(239,68,68,0.65)"/>
+    </g>
+    <!-- Rear Alloy Wheel -->
+    <g class="car-wheel">
+      <circle cx="56" cy="51" r="12.5" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+      <circle cx="56" cy="51" r="7.5" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>
+      <path d="M56 44v14M49 51h14M51 46l10 10M61 46L51 56" stroke="#334155" stroke-width="1.8"/>
+      <circle cx="56" cy="51" r="2.6" fill="#38bdf8"/>
+    </g>
+    <!-- Front Alloy Wheel -->
+    <g class="car-wheel">
+      <circle cx="118" cy="51" r="12.5" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+      <circle cx="118" cy="51" r="7.5" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>
+      <path d="M118 44v14M111 51h14M113 46l10 10M123 46l-10 10" stroke="#334155" stroke-width="1.8"/>
+      <circle cx="118" cy="51" r="2.6" fill="#38bdf8"/>
+    </g>
+  </svg>`,
+
+  carRival: `<svg viewBox="0 0 140 66" fill="none">
+    <defs>
+      <linearGradient id="crBody" x1="20" y1="16" x2="128" y2="48" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#f97316"/><stop offset="0.5" stop-color="#dc2626"/><stop offset="1" stop-color="#7f1d1d"/>
+      </linearGradient>
+    </defs>
+    <ellipse cx="76" cy="59" rx="48" ry="5" fill="rgba(0,0,0,0.4)"/>
+    <g class="car-chassis">
+      <path d="M22 27l-5-11h13l3 11" fill="#1e293b" stroke="#0f172a" stroke-width="1.8"/>
+      <rect x="14" y="14" width="17" height="4" rx="2" fill="#fbbf24" stroke="#0f172a" stroke-width="1.4"/>
+      <path d="M24 44V30c0-3 3-5 7-5h13l13-11c4-3 10-4 17-4h15c7 0 14 5 20 13l15 4c4 1 6 4 6 8v9c0 3-2 4-5 4H29c-3 0-5-1-5-4Z" fill="url(#crBody)" stroke="#450a0a" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M27 37h99" stroke="#fde047" stroke-width="2.8"/>
+      <rect x="68" y="30" width="20" height="13" rx="3.5" fill="#fff" stroke="#450a0a" stroke-width="1.3"/>
+      <text x="78" y="40" text-anchor="middle" fill="#991b1b" font-size="10" font-weight="900" font-family="sans-serif">99</text>
+      <path d="M48 25l11-10c3-2 8-3 14-3h13c6 0 11 4 15 13H48Z" fill="#fde68a" opacity="0.88" stroke="#450a0a" stroke-width="1.8"/>
+      <circle cx="75" cy="20" r="5" fill="#1e293b"/>
+      <rect x="122" y="33" width="7" height="5.5" rx="2" fill="#fef08a"/>
+    </g>
+    <g class="car-wheel">
+      <circle cx="48" cy="48" r="11.5" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+      <circle cx="48" cy="48" r="6.8" fill="#e2e8f0" stroke="#475569" stroke-width="1.4"/>
+      <path d="M48 42v12M42 48h12" stroke="#334155" stroke-width="1.8"/>
+      <circle cx="48" cy="48" r="2.2" fill="#f59e0b"/>
+    </g>
+    <g class="car-wheel">
+      <circle cx="106" cy="48" r="11.5" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+      <circle cx="106" cy="48" r="6.8" fill="#e2e8f0" stroke="#475569" stroke-width="1.4"/>
+      <path d="M106 42v12M100 48h12" stroke="#334155" stroke-width="1.8"/>
+      <circle cx="106" cy="48" r="2.2" fill="#f59e0b"/>
+    </g>
+  </svg>`,
+
+  knight: `<svg viewBox="0 0 116 116" fill="none">
+    <defs>
+      <linearGradient id="knArmor" x1="34" y1="42" x2="72" y2="86" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#818cf8"/><stop offset="0.55" stop-color="#4f46e5"/><stop offset="1" stop-color="#312e81"/>
+      </linearGradient>
+      <linearGradient id="knSteel" x1="34" y1="16" x2="68" y2="48" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#f8fafc"/><stop offset="0.55" stop-color="#cbd5e1"/><stop offset="1" stop-color="#64748b"/>
+      </linearGradient>
+      <linearGradient id="knBlade" x1="68" y1="54" x2="108" y2="14" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#e0f2fe"/><stop offset="0.5" stop-color="#38bdf8"/><stop offset="1" stop-color="#fff"/>
+      </linearGradient>
+    </defs>
+    <!-- Ground shadow -->
+    <ellipse cx="52" cy="109" rx="28" ry="5" fill="rgba(0,0,0,0.42)"/>
+    <!-- Flowing Royal Cape -->
+    <g class="kn-cape">
+      <path d="M36 46L8 96c12 6 24 6 35-2l5-48H36Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M34 52L15 92c6 2 13 2 20-1" stroke="#f87171" stroke-width="2" opacity="0.45"/>
+    </g>
+    <!-- Armored Legs & Sabatons -->
+    <rect x="37" y="80" width="11" height="22" rx="4" fill="#475569" stroke="#1e293b" stroke-width="2"/>
+    <rect x="54" y="80" width="11" height="22" rx="4" fill="#475569" stroke="#1e293b" stroke-width="2"/>
+    <path d="M34 99h17a4 4 0 0 1 4 4v4H33v-6a2 2 0 0 1 1-2Z" fill="#cbd5e1" stroke="#334155" stroke-width="2"/>
+    <path d="M52 99h18a4 4 0 0 1 4 4v4H51v-6a2 2 0 0 1 1-2Z" fill="#cbd5e1" stroke="#334155" stroke-width="2"/>
+    <!-- Sword Arm + Glowing Runic Greatsword -->
+    <g class="kn-sword-arm">
+      <path d="M65 56l14-4" stroke="#6366f1" stroke-width="10" stroke-linecap="round"/>
+      <circle cx="78" cy="52" r="5.5" fill="#cbd5e1" stroke="#334155" stroke-width="2"/>
+      <!-- Aura behind crystal blade -->
+      <path class="kn-sword-aura" d="M77 50L109 12l-2 14-24 28-6-4Z" fill="#38bdf8" opacity="0.5"/>
+      <!-- Blade -->
+      <path d="M78 49L108 14l-5 15-21 24-4-4Z" fill="url(#knBlade)" stroke="#0284c7" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M82 47l22-25" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+      <!-- Gold Crossguard & Hilt -->
+      <path d="M70 44l15 13" stroke="#fbbf24" stroke-width="5.5" stroke-linecap="round"/>
+      <path d="M70 44l15 13" stroke="#92400e" stroke-width="1.5" stroke-linecap="round"/>
+      <circle cx="78" cy="50.5" r="2.8" fill="#38bdf8" stroke="#92400e" stroke-width="1.2"/>
+      <path d="M73 55l-7 7" stroke="#78350f" stroke-width="4.5" stroke-linecap="round"/>
+      <circle cx="65" cy="63" r="3.5" fill="#fbbf24" stroke="#92400e" stroke-width="1.5"/>
+    </g>
+    <!-- Paladin Breastplate & Belt -->
+    <rect x="34" y="44" width="35" height="40" rx="12" fill="url(#knArmor)" stroke="#1e1b4b" stroke-width="2.5"/>
+    <!-- Shoulder pauldrons -->
+    <ellipse cx="34" cy="50" rx="9" ry="7" fill="url(#knSteel)" stroke="#334155" stroke-width="2"/>
+    <ellipse cx="69" cy="50" rx="9" ry="7" fill="url(#knSteel)" stroke="#334155" stroke-width="2"/>
+    <!-- Golden chest crest -->
+    <path d="M51.5 49l2.6 5.4 6 .8-4.3 4.2 1 6-5.3-2.8-5.3 2.8 1-6-4.3-4.2 6-.8 2.6-5.4Z" fill="#fde047" stroke="#b45309" stroke-width="1.3"/>
+    <!-- Belt -->
+    <rect x="34" y="73" width="35" height="7" rx="2.5" fill="#78350f" stroke="#451a03" stroke-width="1.6"/>
+    <rect x="47" y="72" width="9" height="9" rx="2" fill="#fbbf24" stroke="#92400e" stroke-width="1.5"/>
+    <!-- Ornate Kite Shield -->
+    <g class="kn-shield">
+      <path class="kn-shield-glow" d="M16 49h29v19c0 13-14.5 21-14.5 21S16 81 16 68V49Z" fill="rgba(56,189,248,0.65)" stroke="#7dd3fc" stroke-width="6"/>
+      <path d="M19 52h23v16c0 10-11.5 17-11.5 17S19 78 19 68V52Z" fill="#fbbf24" stroke="#92400e" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M23 56h15v11c0 7-7.5 12-7.5 12S23 74 23 67V56Z" fill="#4f46e5"/>
+      <path d="M30.5 59v14M26 65h9" stroke="#fef08a" stroke-width="2.6" stroke-linecap="round"/>
+    </g>
+    <!-- Helmet + Plume + Glowing Visor -->
+    <g class="kn-head">
+      <g class="kn-plume">
+        <path d="M44 17c-10-10-22-4-24 6 7-3 12-1 17 2 4-2 6-5 7-8Z" fill="#ef4444" stroke="#991b1b" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M46 15c-6-9 5-14 14-8 3 2 5 6 3 9-6-1-12-1-17-1Z" fill="#f87171" stroke="#991b1b" stroke-width="2" stroke-linejoin="round"/>
+      </g>
+      <circle cx="52" cy="30" r="16" fill="url(#knSteel)" stroke="#334155" stroke-width="2.5"/>
+      <path d="M41 18l11-4 11 4" stroke="#fbbf24" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Visor opening with bright cyan eyes -->
+      <rect x="44" y="25" width="21" height="9" rx="4.5" fill="#0f172a" stroke="#475569" stroke-width="1.6"/>
+      <ellipse cx="52" cy="29.5" rx="2.4" ry="2.2" fill="#38bdf8"/>
+      <ellipse cx="60" cy="29.5" rx="2.4" ry="2.2" fill="#38bdf8"/>
+      <circle cx="52.6" cy="28.8" r="0.8" fill="#fff"/>
+      <circle cx="60.6" cy="28.8" r="0.8" fill="#fff"/>
+      <path d="M42 38h20" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+    </g>
+  </svg>`,
+
+  dragon: `<svg viewBox="0 0 166 148" fill="none">
+    <defs>
+      <linearGradient id="drBody" x1="56" y1="42" x2="128" y2="122" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#ef4444"/><stop offset="0.6" stop-color="#dc2626"/><stop offset="1" stop-color="#991b1b"/>
+      </linearGradient>
+      <linearGradient id="drWing" x1="88" y1="16" x2="154" y2="74" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#b91c1c"/><stop offset="1" stop-color="#7f1d1d"/>
+      </linearGradient>
+      <linearGradient id="drBelly" x1="64" y1="68" x2="88" y2="114" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#fde047"/><stop offset="1" stop-color="#f59e0b"/>
+      </linearGradient>
+    </defs>
+    <!-- Ground shadow -->
+    <ellipse cx="94" cy="140" rx="46" ry="7" fill="rgba(0,0,0,0.45)"/>
+    <!-- Back Wing (flapping) -->
+    <g class="dr-wing-b">
+      <path d="M88 54C104 16 136 8 152 34c-11 2-17 9-22 18-8-4-14-3-21 4l-21-2Z" fill="#7f1d1d" stroke="#450a0a" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M94 50l34-24M100 52l38-12" stroke="#450a0a" stroke-width="1.8"/>
+    </g>
+    <!-- Sinuous Spiked Tail -->
+    <g class="dr-tail">
+      <path d="M112 106c20 4 36-8 42-26-7 3-12 2-16 0 4-7 4-14-2-20-4 14-12 28-28 32" fill="url(#drBody)" stroke="#7f1d1d" stroke-width="2.4" stroke-linejoin="round"/>
+      <!-- Fiery arrow tip -->
+      <path d="M148 56l14 4-8 14-6-18Z" fill="#f97316" stroke="#991b1b" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M150 60l7 2-4 7-3-9Z" fill="#fde047"/>
+    </g>
+    <!-- Dorsal Spine Ridges -->
+    <path d="M88 46l8-8 3 10 9-6 2 11 9-4-1 11" fill="#fbbf24" stroke="#92400e" stroke-width="1.6" stroke-linejoin="round"/>
+    <!-- Muscular Dragon Body -->
+    <ellipse cx="90" cy="94" rx="34" ry="30" fill="url(#drBody)" stroke="#7f1d1d" stroke-width="2.6"/>
+    <!-- Golden Armored Belly Plates -->
+    <ellipse cx="77" cy="98" rx="16" ry="22" fill="url(#drBelly)" stroke="#b45309" stroke-width="1.6"/>
+    <path d="M64 86h24M62 95h27M63 104h25M66 112h19" stroke="#b45309" stroke-width="2" stroke-linecap="round"/>
+    <!-- Front Forearm + Claws -->
+    <path d="M66 84l-14 10 6 5" stroke="#dc2626" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M51 94l-5 4M54 97l-4 5M58 99l-2 5" stroke="#fef3c7" stroke-width="2.2" stroke-linecap="round"/>
+    <!-- Hind Legs + Talons -->
+    <ellipse cx="74" cy="126" rx="13" ry="7.5" fill="#b91c1c" stroke="#7f1d1d" stroke-width="2.2"/>
+    <ellipse cx="105" cy="126" rx="13" ry="7.5" fill="#b91c1c" stroke="#7f1d1d" stroke-width="2.2"/>
+    <path d="M62 128l-5 3M66 130l-4 4M93 128l-5 3M97 130l-4 4" stroke="#fef3c7" stroke-width="2.4" stroke-linecap="round"/>
+    <!-- Front Wing (flapping prominently) -->
+    <g class="dr-wing-f">
+      <path d="M96 66C116 26 148 22 162 48c-12 2-19 10-25 22-8-6-16-6-23 2l-18-6Z" fill="url(#drWing)" stroke="#450a0a" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="M99 64l36-26M104 66l45-16M108 68l36 2" stroke="#fca5a5" stroke-width="1.8" opacity="0.45"/>
+      <path d="M97 65C113 38 134 26 151 32" stroke="#ef4444" stroke-width="3.6" stroke-linecap="round"/>
+    </g>
+    <!-- Neck & Head -->
+    <path d="M66 74C56 60 52 46 61 32c11-12 31-8 37 10 3 12-4 23-12 32" fill="url(#drBody)" stroke="#7f1d1d" stroke-width="2.6"/>
+    <!-- Curved Ivory Horns -->
+    <path d="M70 28c4-12 10-19 16-23-1 10-2 17-4 24" fill="#fef3c7" stroke="#92400e" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M84 31c6-9 13-14 20-16-2 9-5 15-9 20" fill="#fde68a" stroke="#92400e" stroke-width="2.2" stroke-linejoin="round"/>
+    <!-- Lower Animated Jaw (opens when roaring / breathing fire) -->
+    <g class="dr-jaw">
+      <path d="M26 54h38c0 9-8 14-20 14-11 0-18-4-18-14Z" fill="#b91c1c" stroke="#7f1d1d" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M32 56h26c-2 5-8 8-14 8s-10-3-12-8Z" fill="#f97316"/>
+      <path d="M32 54l3-5 3 5M45 54l3-4 3 4" fill="#fff"/>
+    </g>
+    <!-- Upper Snout & Fangs -->
+    <path d="M20 44c0-7 7-12 18-12h28v22H26c-4 0-6-4-6-10Z" fill="#ef4444" stroke="#7f1d1d" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M27 54l4 7 4-7M42 54l3 6 3-6M53 54l3 5 3-5" fill="#fff" stroke="#cbd5e1" stroke-width="0.8" stroke-linejoin="round"/>
+    <!-- Nostril & Smoke Wisp -->
+    <ellipse cx="29" cy="43" rx="3" ry="2.2" fill="#450a0a"/>
+    <g class="dr-smoke" fill="rgba(226,232,240,0.65)">
+      <circle cx="24" cy="36" r="3"/><circle cx="19" cy="30" r="4.2"/>
+    </g>
+    <!-- Glowing Fierce Dragon Eye -->
+    <ellipse cx="58" cy="40" rx="6" ry="6.5" fill="#fef08a" stroke="#7f1d1d" stroke-width="1.8"/>
+    <ellipse cx="56.5" cy="40.5" rx="2" ry="4.4" fill="#1e1b4b"/>
+    <circle cx="58.5" cy="38" r="1.4" fill="#fff"/>
+    <path d="M49 32l17 4" stroke="#7f1d1d" stroke-width="3.2" stroke-linecap="round"/>
+    <!-- Orbiting Dizzy Stars (only shown when defeated) -->
+    <g class="dr-dizzy">
+      <path d="M46 12l2 4 4.5.7-3.2 3.1.8 4.4-4.1-2.1-4.1 2.1.8-4.4-3.2-3.1 4.5-.7 2-4Z" fill="#fde047" stroke="#b45309" stroke-width="1"/>
+      <path d="M74 8l1.6 3.2 3.5.5-2.5 2.4.6 3.5-3.2-1.7-3.2 1.7.6-3.5-2.5-2.4 3.5-.5L74 8Z" fill="#38bdf8" stroke="#0369a1" stroke-width="1"/>
+    </g>
+  </svg>`,
+
+  slashFx: `<svg viewBox="0 0 80 80" fill="none">
+    <path d="M16 10C48 16 64 42 54 70C50 46 38 26 16 10Z" fill="#38bdf8" opacity="0.55"/>
+    <path d="M22 14C50 22 60 44 50 66C46 46 36 28 22 14Z" fill="#fff"/>
+    <path d="M52 12l3 9 9 3-9 3-3 9-3-9-9-3 9-3 3-9Z" fill="#fde047"/>
+    <path d="M20 52l2 6 6 2-6 2-2 6-2-6-6-2 6-2 2-6Z" fill="#e0f2fe"/>
+  </svg>`,
+
+  fireFx: `<svg viewBox="0 0 84 68" fill="none">
+    <path d="M4 34C18 14 40 8 64 14c-8 7-7 13 16 20-20 8-19 14-11 20-24 6-46 0-65-20Z" fill="#ea580c"/>
+    <path d="M14 34c11-12 26-15 44-11-6 5-5 8 10 11-13 5-13 9-8 12-18 4-35 0-46-12Z" fill="#fb923c"/>
+    <path d="M24 34c7-7 16-9 26-6-3 3-2 5 5 6-8 3-8 5-5 7-10 2-19 0-26-7Z" fill="#fde047"/>
+    <circle cx="30" cy="34" r="7" fill="#fffbeb"/>
+  </svg>`,
+
+  wallTorch: `<svg viewBox="0 0 34 54" fill="none">
+    <rect x="14" y="26" width="6" height="22" rx="2" fill="#78350f" stroke="#451a03" stroke-width="1.5"/>
+    <path d="M10 25h14l-2 6H12l-2-6Z" fill="#57534e" stroke="#292524" stroke-width="1.5"/>
+    <g class="torch-flame">
+      <path d="M17 4c6 6 9 13 7 19-2 4-5 5-7 5s-5-1-7-5c-2-6 1-13 7-19Z" fill="#f97316"/>
+      <path d="M17 11c3.5 4 5 8 4 12-1 2.5-2.5 3.5-4 3.5s-3-1-4-3.5c-1-4 .5-8 4-12Z" fill="#fde047"/>
+      <circle cx="17" cy="21" r="2.5" fill="#fffbeb"/>
+    </g>
+  </svg>`,
+
+  chest: `<svg viewBox="0 0 60 52" fill="none">
+    <rect x="6" y="22" width="48" height="26" rx="5" fill="#b45309" stroke="#451a03" stroke-width="2.5"/>
+    <path d="M6 22c0-10 8-16 24-16s24 6 24 16H6Z" fill="#d97706" stroke="#451a03" stroke-width="2.5"/>
+    <rect x="14" y="8" width="6" height="40" fill="#fbbf24" stroke="#92400e" stroke-width="1.4"/>
+    <rect x="40" y="8" width="6" height="40" fill="#fbbf24" stroke="#92400e" stroke-width="1.4"/>
+    <rect x="6" y="20" width="48" height="5" fill="#fbbf24" stroke="#92400e" stroke-width="1.4"/>
+    <rect x="25" y="19" width="10" height="11" rx="3" fill="#fde047" stroke="#92400e" stroke-width="1.8"/>
+    <circle cx="30" cy="24.5" r="2" fill="#78350f"/>
+  </svg>`,
+
+  cloud: (w=72) => `<svg viewBox="0 0 80 38" width="${w}" fill="none">
+    <path d="M18 32h44a11 11 0 0 0 2-21.8A16 16 0 0 0 33 6.5 13 13 0 0 0 18 32Z" fill="#fff"/>
+  </svg>`
+};
+
+/* ===== Cấu hình ===== */
+const N_ROUNDS = 3, PER_ROUND_MAX = 10, EXAM_TIME = 30*60, ROUND_MAX = 100;
+const ROUNDS = [
+  {name:'Leo núi',        short:'Leo núi',   intro:'Mỗi câu trả lời đúng, nhà thám hiểm sẽ leo thêm một chặng trên sườn núi tuyết 2D. Chinh phục đỉnh cao 1000m và cắm cờ chiến thắng nhé!'},
+  {name:'Đua xe tốc độ',  short:'Đua xe',    intro:'Mỗi câu trả lời đúng, siêu xe #07 kích hoạt Nitro tăng tốc vượt qua đối thủ trên đường đua Grand Prix. Về đích đầu tiên nhé!'},
+  {name:'Đánh bại Rồng',  short:'Đánh Rồng', intro:'Mỗi câu đúng, hiệp sĩ tích tụ năng lượng tung nhát chém ánh sáng làm giảm máu Hỏa Long. Trả lời sai, Rồng sẽ phản công phun lửa!'},
+];
+
+/* ===== Ngân hàng câu hỏi ===== */
+const EXAMS = [
+  { name:'Đề số 1', sub:'Vòng trường', qs:QUESTIONS },
+  { name:'Đề số 2', sub:'Tư duy & quen thuộc', qs:QUESTIONS_2 },
+  { name:'Đề số 3', sub:'Tư duy & quen thuộc', qs:QUESTIONS_3 },
+  { name:'Đề số 4', sub:'Phân hóa: dễ → khó', qs:QUESTIONS_4, lv:true },
+];
+let examIdx = 0, BANK = EXAMS[0].qs, bankName = EXAMS[0].name;
+function selectExam(i){
+  examIdx = Math.max(0, Math.min(EXAMS.length-1, i)); BANK = EXAMS[examIdx].qs; bankName = EXAMS[examIdx].name;
+  try{ localStorage.setItem('tvo_exam', String(examIdx)); }catch(e){}
+}
+function setCustomExam(qs, name){            // đề giáo viên nạp từ file
+  const k = EXAMS.findIndex(e=>e.custom); if(k>=0) EXAMS.splice(k,1);
+  EXAMS.push({ name:'Đề tùy chỉnh', sub:name, qs, custom:true }); selectExam(EXAMS.length-1);
+}
+function clearCustomExam(){ const k = EXAMS.findIndex(e=>e.custom); if(k>=0) EXAMS.splice(k,1); selectExam(0); try{ localStorage.removeItem('tvo_bank'); }catch(e){} }
+try{
+  const s = JSON.parse(localStorage.getItem('tvo_bank')||'null');
+  if(s && s.questions && s.questions.length>=3) EXAMS.push({ name:'Đề tùy chỉnh', sub:s.name||'Đề đã nạp', qs:s.questions, custom:true });
+  selectExam(+(localStorage.getItem('tvo_exam')||0));
+}catch(e){}
+
+function toNum(s){
+  s = String(s).trim().replace(/[−–]/g,'-').replace(/\s+/g,'').replace(',','.');
+  const m = s.match(/^(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)$/);
+  if(m) return +m[1]/+m[2];
+  return /^-?\d*\.?\d+$/.test(s) ? +s : NaN;
+}
+const sameAnswer = (given, ans) => { const a=toNum(given), b=toNum(ans); return !isNaN(a) && Math.abs(a-b) < 1e-9*Math.max(1,Math.abs(b)); };
+
+const LV_PTS = {1:6, 2:9, 3:12, 4:19}, LV_NAME = {1:'Nhận biết', 2:'Thông hiểu', 3:'Vận dụng', 4:'Vận dụng cao'};
+function buildPlan(){
+  if(BANK.every(q=>q.lv && q.rd)){   // đề phân hóa: mỗi vòng theo thứ tự dễ → khó
+    const plan = [];
+    for(let r=1;r<=N_ROUNDS;r++){
+      const qs = BANK.filter(q=>q.rd===r).sort((a,b)=>a.lv-b.lv);
+      if(qs.length) plan.push(qs);
+    }
+    if(plan.length===N_ROUNDS) return plan;
+  }
+  if(BANK.length===N_ROUNDS*PER_ROUND_MAX && BANK.every(q=>q.lv)){   // đề có mức độ: chia đều từng mức vào các vòng, ngẫu nhiên
+    const plan = Array.from({length:N_ROUNDS}, ()=>[]);
+    [1,2,3,4].forEach(l => shuffle(BANK.filter(q=>q.lv===l)).forEach((q,i)=>plan[i%N_ROUNDS].push(q)));
+    if(plan.every(p=>p.length===PER_ROUND_MAX)) return plan.map(p=>p.sort((a,b)=>a.lv-b.lv));
+  }
+  const per = Math.min(PER_ROUND_MAX, Math.floor(BANK.length/N_ROUNDS)), need = per*N_ROUNDS;
+  const mcAll = shuffle(BANK.filter(q=>q.type==='mc')), flAll = shuffle(BANK.filter(q=>q.type!=='mc'));
+  const nMc = Math.min(mcAll.length, Math.max(need-flAll.length, Math.round(need*mcAll.length/BANK.length)));
+  const mc = mcAll.slice(0,nMc), fl = flAll.slice(0,need-nMc), plan=[];
+  for(let r=0;r<N_ROUNDS;r++){
+    const qs = mc.splice(0, Math.ceil(mc.length/(N_ROUNDS-r)));
+    qs.push(...fl.splice(0, per-qs.length));
+    plan.push(shuffle(qs));
+  }
+  return plan;
+}
+
+/* ===== Nạp đề từ file (CSV / JSON) ===== */
+function parseCSV(text){
+  text = text.replace(/^\uFEFF/,'');
+  const first = text.split(/\r?\n/)[0];
+  const d = [',',';','\t'].map(c=>[c,first.split(c).length]).sort((a,b)=>b[1]-a[1])[0][0];
+  const rows=[]; let row=[], f='', q=false;
+  for(let i=0;i<text.length;i++){
+    const c=text[i];
+    if(q){ if(c==='"'){ if(text[i+1]==='"'){ f+='"'; i++; } else q=false; } else f+=c; }
+    else if(c==='"') q=true;
+    else if(c===d){ row.push(f); f=''; }
+    else if(c==='\n'||c==='\r'){ if(c==='\r'&&text[i+1]==='\n') i++; row.push(f); f=''; rows.push(row); row=[]; }
+    else f+=c;
+  }
+  if(f!==''||row.length){ row.push(f); rows.push(row); }
+  return rows.filter(r=>r.some(x=>x.trim()!==''));
+}
+const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/[^a-z0-9]/g,'');
+
+function makeQuestion(o, id){
+  const text = String(o.q||'').trim();
+  if(!text) return {err:'thiếu nội dung câu hỏi'};
+  const opts = (o.opts||[]).map(x=>String(x).trim()).filter(x=>x!=='');
+  const t = norm(o.type||'');
+  const isMc = /^(mc|tn|trac)/.test(t) ? true : /^(fill|dien|tl)/.test(t) ? false : opts.length>=2;
+  const ans = String(o.ans??'').trim();
+  if(!ans) return {err:'thiếu đáp án'};
+  const q = {id, type:isMc?'mc':'fill', q:esc(text).replace(/\r?\n/g,'<br>')};
+  if(isMc){
+    const k = ans.toUpperCase();
+    if(opts.length<2) return {err:'trắc nghiệm cần ít nhất 2 đáp án A, B...'};
+    if(opts.length>4) return {err:'tối đa 4 đáp án A-D'};
+    if(!/^[A-D]$/.test(k) || 'ABCD'.indexOf(k)>=opts.length) return {err:'đáp án đúng phải là một chữ cái A-D có trong các lựa chọn'};
+    q.opts = opts.map(esc); q.ans = k;
+  } else {
+    if(isNaN(toNum(ans))) return {err:'đáp án điền phải là số hoặc phân số (vd 7, 2.5, -1/2026)'};
+    q.ans = ans;
+  }
+  return {q};
+}
+
+function questionsFromRows(rows){
+  const head = rows[0].map(norm);
+  const col = names => head.findIndex(h=>names.includes(h));
+  const ci = { type:col(['type','loai','dang','dangcauhoi']), q:col(['q','question','de','debai','cauhoi','noidung']),
+               a:col(['a','dapana','optiona']), b:col(['b','dapanb','optionb']), c:col(['c','dapanc','optionc']), d:col(['d','dapand','optiond']),
+               ans:col(['ans','answer','dapan','dapandung','dapanchinhxac']) };
+  if(ci.q<0 || ci.ans<0) throw new Error('Hàng đầu tiên phải là tiêu đề có cột "q" (đề bài) và "ans" (đáp án). Hãy tải file mẫu để xem định dạng.');
+  const get=(r,i)=> i<0 ? '' : (r[i]??'');
+  return rows.slice(1).map((r,n)=>({row:n+2, o:{type:get(r,ci.type), q:get(r,ci.q), opts:[get(r,ci.a),get(r,ci.b),get(r,ci.c),get(r,ci.d)], ans:get(r,ci.ans)}}));
+}
+
+function importText(text, fileName){
+  let items;
+  if(/^\s*[\[{]/.test(text)){
+    let j = JSON.parse(text); if(j && j.questions) j = j.questions;
+    if(!Array.isArray(j)) throw new Error('File JSON phải là một mảng câu hỏi.');
+    items = j.map((o,n)=>({row:n+1, o}));
+  } else {
+    const rows = parseCSV(text);
+    if(rows.length<2) throw new Error('File không có câu hỏi nào.');
+    items = questionsFromRows(rows);
+  }
+  const good=[], errs=[];
+  items.forEach(({row,o})=>{ const r=makeQuestion(o, good.length+1); if(r.q) good.push(r.q); else errs.push(`Dòng ${row}: ${r.err}`); });
+  if(good.length<3) throw new Error('Cần ít nhất 3 câu hợp lệ.'+(errs.length?'\n'+errs.slice(0,5).join('\n'):''));
+  setCustomExam(good, 'File ' + fileName);
+  try{ localStorage.setItem('tvo_bank', JSON.stringify({name:'File ' + fileName, questions:good})); }catch(e){}
+  return {n:good.length, errs};
+}
+
+function downloadTemplate(){
+  const csv = '\uFEFFtype,q,A,B,C,D,ans\r\n'
+    + 'mc,"What is the value of $2+3$?",$4$,$5$,$6$,$7$,B\r\n'
+    + 'mc,"Which number is prime?",$4$,$6$,$7$,$9$,C\r\n'
+    + 'fill,"Find $x$ if $x+1=3$.",,,,,2\r\n'
+    + 'fill,"Find $\\dfrac12+\\dfrac13$. Write your answer as a fraction.",,,,,5/6\r\n';
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})); a.download='mau-de-thi.csv'; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 2000);
+}
+
+/* ===== Trạng thái ===== */
+const state = { name:'Thí sinh', total:0, results:[], plan:[], wrong:[], log:[], streak:0 };
+let cur = null;
+let keyHandler = null;
+const exam = { end:0, left:EXAM_TIME, tick:null, over:false };
+
+function setKeyHandler(fn){
+  if(keyHandler) window.removeEventListener('keydown', keyHandler);
+  keyHandler = fn || null;
+  if(keyHandler) window.addEventListener('keydown', keyHandler);
+}
+
+const setStage = html => { setKeyHandler(null); $('#stage').innerHTML = html; };
+
+function renderSteps(active){
+  $('#steps').innerHTML = ROUNDS.map((r,i)=>{
+    const done = i < state.results.length;
+    const isCur = i === active;
+    return `<div class="step-wrap">
+      ${i>0 ? `<div class="step-line ${done||isCur?'done':''}"></div>` : ''}
+      <div class="step ${done?'done':''} ${isCur?'cur':''}" title="Vòng ${i+1}: ${esc(r.name)}">
+        <span class="step-num">${done ? '✓' : i+1}</span>
+        <span class="step-label">${r.short}</span>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function updateScore(bump=false){
+  const el = $('#score');
+  el.textContent = '⭐ ' + (state.total + (cur&&!cur.ended ? Math.round(cur.score) : 0));
+  if(bump){ el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); }
+}
+
+function updateStreak(){
+  const el = $('#streak');
+  if(state.streak >= 2){
+    el.style.display = '';
+    el.textContent = '🔥 ' + state.streak;
+    el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump');
+  } else {
+    el.style.display = 'none';
+  }
+}
+
+function pop(text,color,ev){
+  const d=document.createElement('div'); d.className='pop'; d.textContent=text; d.style.color=color;
+  d.style.left=(ev&&ev.clientX||innerWidth/2)+'px'; d.style.top=(ev&&ev.clientY||innerHeight/2)+'px';
+  document.body.appendChild(d); setTimeout(()=>d.remove(),950);
+}
+
+function later(fn,ms){ const t=setTimeout(()=>{ if(cur && !cur.ended) fn(); },ms); cur.timers.push(t); return t; }
+const loadLB = () => { try{ return JSON.parse(localStorage.getItem('tvo_lb')||'[]'); }catch(e){ return []; } };
+
+$('#homeLogo').onclick = () => {
+  if(cur && !cur.ended){
+    if(!confirm('Bạn đang trong bài thi. Thoát về trang chủ và hủy kết quả vòng này?')) return;
+    cur.timers.forEach(t=>{clearTimeout(t);clearInterval(t);});
+  }
+  showHome();
+};
+
+/* ===== Đồng hồ tổng 30 phút ===== */
+function stopExam(){ clearInterval(exam.tick); exam.tick=null; }
+function startExam(){
+  stopExam(); exam.over=false; exam.end=Date.now()+EXAM_TIME*1000; exam.left=EXAM_TIME;
+  $('#timer').style.display='';
+  let lastBeepSec = -1;
+  exam.tick = setInterval(()=>{
+    const ms = Math.max(0, exam.end-Date.now());
+    exam.left = Math.ceil(ms/1000);
+    $('#timer').textContent = '⏱ '+fmt(exam.left);
+    $('#timer').classList.toggle('low', exam.left<=60);
+    const pct = ms/(EXAM_TIME*1000)*100;
+    const bf = $('#barFill');
+    bf.style.width = pct+'%';
+    bf.className = exam.left<=60 ? 'danger' : exam.left<=300 ? 'warn' : '';
+    if(exam.left<=0){
+      stopExam(); exam.over=true;
+      if(cur && !cur.ended) endRound(false); else showFinal();
+    } else if(exam.left<=10 && exam.left !== lastBeepSec){
+      lastBeepSec = exam.left;
+      playTone(440, 0.08, 'sine', 0.08);
+    }
+  }, 200);
+}
+
+/* ===== Pháo giấy đa sắc ===== */
+function confetti(count=48){
+  const colors=['#f59e0b','#4f46e5','#10b981','#ef4444','#06b6d4','#ec4899','#fbbf24'];
+  for(let i=0;i<count;i++){
+    const s=document.createElement('span');
+    s.className='conf-piece';
+    const w = rnd(7, 13), h = rnd(10, 18);
+    s.style.width = w+'px'; s.style.height = h+'px';
+    s.style.background = colors[i%colors.length];
+    s.style.left = rnd(2,98)+'vw';
+    s.style.setProperty('--dur', (2 + Math.random()*1.3)+'s');
+    s.style.setProperty('--drift', rnd(-90, 90)+'px');
+    s.style.animationDelay = (Math.random()*0.7)+'s';
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(), 3600);
+  }
+}
+
+/* ===== Hoạt cảnh từng vòng (2D Game Arenas) ===== */
+const TRANSIENT_CLS = ['hop','hurt','shake','climbing','slip','boost','sputter','lunge','block','hit','breath','boss-shake'];
+function anim(el, cls, dur=820){
+  if(!el) return;
+  clearTimeout(el._animT);
+  el.classList.remove(...TRANSIENT_CLS);
+  void el.offsetWidth;
+  el.classList.add(cls);
+  el._animT = setTimeout(() => el.classList.remove(cls), dur);
+}
+
+function spawnSparks(sc, leftCss, topCss, n=7){
+  if(!sc) return;
+  for(let j=0;j<n;j++){
+    const sp=document.createElement('span');
+    sp.className='sc-fx sc-spark';
+    sp.style.left=leftCss; sp.style.top=topCss;
+    const ang = (Math.PI*2/n)*j + Math.random()*0.4;
+    const dist = rnd(18, 42);
+    sp.style.setProperty('--tx', Math.round(Math.cos(ang)*dist)+'px');
+    sp.style.setProperty('--ty', Math.round(Math.sin(ang)*dist)+'px');
+    sc.appendChild(sp);
+    setTimeout(()=>sp.remove(), 720);
+  }
+}
+
+function spawnDust(sc, leftCss, bottomCss, n=4){
+  if(!sc) return;
+  for(let j=0;j<n;j++){
+    const d=document.createElement('span');
+    d.className='sc-fx sc-dust';
+    d.style.left=leftCss; d.style.bottom=bottomCss;
+    d.style.setProperty('--tx', rnd(-38,-10)+'px');
+    d.style.setProperty('--ty', rnd(-20,-2)+'px');
+    sc.appendChild(d);
+    setTimeout(()=>d.remove(), 580);
+  }
+}
+
+function spawnEmote(sc, text, leftCss, topCss){
+  if(!sc) return;
+  const e=document.createElement('span');
+  e.className='sc-fx sc-emote';
+  e.textContent=text;
+  e.style.left=leftCss; e.style.top=topCss;
+  sc.appendChild(e);
+  setTimeout(()=>e.remove(), 780);
+}
+
+function makeScene(i, total){
+  const pos = f => `calc((100% - 76px) * ${f})`;
+  const clouds = `<span class="cloud-svg" style="top:14px;animation-delay:-8s">${ICONS.cloud(78)}</span>
+                  <span class="cloud-svg" style="top:50px;animation-delay:-25s;opacity:0.78">${ICONS.cloud(56)}</span>`;
+
+  if(i===0){ // Vòng 1: Leo núi
+    const pt = f => ({x:9+f*75, y:85-f*68});
+    const at = f => `left:${pt(f).x}%;top:${pt(f).y}%`;
+    const dots = Array.from({length:total+1},(_,k)=>`<span class="dot ${k===0?'done':''}" id="d${k}" style="${at(k/total)}"></span>`).join('');
+    const snow = Array.from({length:12},(_,k)=>`<span class="snow" style="left:${8+k*8}%;--sd:${5+k%4*1.4}s;animation-delay:${-(k*0.9)}s;width:${4+k%3*1.5}px;height:${4+k%3*1.5}px"></span>`).join('');
+    const birds = `<svg class="bird" style="top:30px;left:0;animation-delay:-5s" viewBox="0 0 36 14" width="28" fill="none">
+      <path d="M2 10c4-6 10-6 14 0 4-6 10-6 14 0" stroke="#0369a1" stroke-width="2" stroke-linecap="round"/></svg>
+      <svg class="bird" style="top:56px;left:0;animation-delay:-15s" viewBox="0 0 36 14" width="20" fill="none">
+      <path d="M2 10c4-6 10-6 14 0 4-6 10-6 14 0" stroke="#0284c7" stroke-width="2" stroke-linecap="round"/></svg>`;
+    return {
+      html:`<div class="scene mount" id="scRoot">
+        <div class="scene-badge" id="scBadge">⛰️ Độ cao: 0m / ${total*100}m</div>
+        <svg class="bg" viewBox="0 0 100 100" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="mFar" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#93c5fd"/><stop offset="1" stop-color="#bfdbfe"/></linearGradient>
+            <linearGradient id="mMid" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#64748b"/><stop offset="1" stop-color="#94a3b8"/></linearGradient>
+            <linearGradient id="mMain" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#475569"/><stop offset="1" stop-color="#64748b"/></linearGradient>
+          </defs>
+          <polygon points="0,100 0,62 16,44 30,60 45,42 62,62 100,36 100,100" fill="url(#mFar)"/>
+          <polygon points="-8,100 22,42 54,100" fill="url(#mMid)"/>
+          <polygon points="22,42 17,53 20.5,50 22.5,54 25,50 27.5,53" fill="#e2e8f0"/>
+          <polygon points="28,100 84,12 114,100" fill="url(#mMain)"/>
+          <polygon points="84,12 114,100 72,100" fill="rgba(15,23,42,.22)"/>
+          <polygon points="84,12 74.5,31 79.5,27 84,34 88.5,27 93.5,31" fill="#ffffff"/>
+          <polygon points="0,100 0,87 24,79 48,89 74,83 100,90 100,100" fill="#22c55e"/>
+          <polygon points="0,100 0,92 32,87 64,94 100,89 100,100" fill="#16a34a"/>
+          <!-- 2D Alpine Pine Trees & Base Camp Cabin -->
+          <polygon points="4,89 7,76 10,89" fill="#15803d"/><polygon points="15,87 18,75 21,87" fill="#166534"/>
+          <polygon points="34,90 37,79 40,90" fill="#15803d"/><polygon points="92,92 95,80 98,92" fill="#166534"/>
+          <rect x="2.5" y="83" width="6.5" height="6" fill="#92400e"/><polygon points="1.5,83 5.75,78 10,83" fill="#dc2626"/>
+          <rect x="4.8" y="85.5" width="2" height="3.5" fill="#fde047"/>
+          <line x1="${pt(0).x}" y1="${pt(0).y}" x2="${pt(1).x}" y2="${pt(1).y}" stroke="rgba(255,255,255,0.88)" stroke-width="3.2" stroke-dasharray="6 6" vector-effect="non-scaling-stroke"/>
+        </svg>
+        ${clouds}${birds}${snow}
+        <div class="sun-wrap">
+          <svg viewBox="0 0 60 60" width="60" height="60">
+            <g stroke="#fde047" stroke-width="3" stroke-linecap="round">
+              <line x1="30" y1="3" x2="30" y2="11"/><line x1="30" y1="49" x2="30" y2="57"/>
+              <line x1="3" y1="30" x2="11" y2="30"/><line x1="49" y1="30" x2="57" y2="30"/>
+              <line x1="11" y1="11" x2="16.5" y2="16.5"/><line x1="43.5" y1="43.5" x2="49" y2="49"/>
+              <line x1="49" y1="11" x2="43.5" y2="16.5"/><line x1="16.5" y1="43.5" x2="11" y2="49"/>
+            </g>
+            <circle cx="30" cy="30" r="14" fill="#fbbf24"/>
+            <circle cx="30" cy="30" r="10" fill="#fef08a"/>
+          </svg>
+        </div>
+        ${dots}
+        <div class="flag-wrap" id="summitFlag" style="${at(1)}">
+          <svg viewBox="0 0 42 50" width="40" height="48" fill="none">
+            <rect x="6" y="4" width="3.5" height="44" rx="1.7" fill="#78350f"/>
+            <g class="flag-cloth">
+              <path d="M9.5 6l27 8.5-27 9V6Z" fill="#ef4444" stroke="#991b1b" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M16.5 12.5l1.5 3 3.2.5-2.3 2.2.6 3.2-3-1.6-3 1.6.6-3.2-2.3-2.2 3.2-.5 1.5-3Z" fill="#fde047"/>
+            </g>
+          </svg>
+        </div>
+        <div class="actor mv climber" id="spr" style="${at(0)}">${ICONS.climber}</div>
+      </div>`,
+      update(k,ok){
+        const sc=$('#scRoot'), s=$('#spr'), p=pt(Math.min(k,total)/total);
+        s.style.left=p.x+'%'; s.style.top=p.y+'%';
+        anim(s, ok ? 'climbing' : 'slip');
+        for(let n=0;n<=total;n++) $('#d'+n).classList.toggle('done', n<=k);
+        $('#scBadge').textContent = `⛰️ Độ cao: ${k*100}m / ${total*100}m`;
+        if(ok){
+          spawnSparks(sc, p.x+'%', p.y+'%', 8);
+          if(k>=total){ $('#summitFlag').classList.add('win'); s.classList.add('win'); spawnEmote(sc, '🏆', p.x+'%', Math.max(8, p.y-18)+'%'); }
+        } else {
+          spawnEmote(sc, '💦', p.x+'%', Math.max(10, p.y-22)+'%');
+        }
+      },
+      summary(k){ return k>=total ? 'Xuất sắc! Bạn đã chinh phục đỉnh núi và cắm cờ chiến thắng!' : `Bạn đã leo được ${Math.round(k/total*100)}% quãng đường lên đỉnh núi.`; }
+    };
+  }
+
+  if(i===1){ // Vòng 2: Đua xe tốc độ 2D
+    const carPos = f => `calc((100% - 126px) * ${f})`;
+    const rivalPos = f => `calc((100% - 114px) * ${f})`;
+    const f = k => k/total*0.86;
+    let rivalStep = 0.3;
+    const boostPads = Array.from({length:total},(_,k)=>`<svg class="boost-pad" id="bp${k}" style="left:calc((100% - 110px) * ${f(k+0.55)} + 48px)" viewBox="0 0 28 14" fill="none">
+      <path d="M2 2l6 5-6 5M11 2l6 5-6 5M20 2l6 5-6 5" stroke="#38bdf8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>`).join('');
+    const pennants = `<svg class="pennants" viewBox="0 0 600 24" preserveAspectRatio="none" fill="none">
+      <path d="M0 3Q150 12 300 5T600 3" stroke="rgba(255,255,255,0.65)" stroke-width="1.5"/>
+      ${Array.from({length:15},(_,k)=>{
+        const x=18+k*40, cols=['#ef4444','#fbbf24','#10b981','#6366f1','#ec4899'];
+        return `<polygon points="${x},5 ${x+18},6 ${x+9},20" fill="${cols[k%cols.length]}"/>`;
+      }).join('')}
+    </svg>`;
+    return {
+      html:`<div class="scene race" id="scRoot">
+        <div class="scene-badge" id="scBadge">🏎️ Chặng: 0 / ${total}</div>
+        <div class="race-hud-right" id="spdHud">⚡ 120 km/h</div>
+        ${pennants}${clouds}
+        <div class="race-bg" id="raceBg"></div>
+        <div class="grass-strip"></div>
+        <div class="curb-top"></div>
+        <div class="asphalt"><div class="lane-dashes"></div></div>
+        <div class="curb-bot"></div>
+        ${boostPads}
+        <div class="finish-gantry" id="goalArch">
+          <svg viewBox="0 0 58 132" width="58" height="132" fill="none">
+            <rect x="6" y="18" width="6" height="112" rx="3" fill="#334155"/>
+            <rect x="46" y="18" width="6" height="112" rx="3" fill="#334155"/>
+            <rect x="2" y="4" width="54" height="18" rx="4" fill="#0f172a" stroke="#475569" stroke-width="1.5"/>
+            <rect x="6" y="7" width="7" height="5" fill="#fff"/><rect x="20" y="7" width="7" height="5" fill="#fff"/><rect x="34" y="7" width="7" height="5" fill="#fff"/><rect x="48" y="7" width="4" height="5" fill="#fff"/>
+            <rect x="13" y="12" width="7" height="5" fill="#fff"/><rect x="27" y="12" width="7" height="5" fill="#fff"/><rect x="41" y="12" width="7" height="5" fill="#fff"/>
+            <!-- Traffic Lights -->
+            <rect x="17" y="24" width="24" height="10" rx="4" fill="#1e293b"/>
+            <circle cx="23" cy="29" r="2.8" fill="#ef4444"/><circle cx="29" cy="29" r="2.8" fill="#fbbf24"/><circle class="gantry-light-g" cx="35" cy="29" r="2.8" fill="#475569"/>
+            <!-- Checkered Road Strip -->
+            <rect x="14" y="54" width="6" height="72" fill="#fff" opacity="0.22"/>
+          </svg>
+        </div>
+        <div class="car-actor car-rival" id="rivalCar" style="left:${rivalPos(0.06)}">${ICONS.carRival}</div>
+        <div class="car-actor car-player" id="spr" style="left:${carPos(0)}">${ICONS.carPlayer}</div>
+      </div>`,
+      update(k,ok){
+        const sc=$('#scRoot'), s=$('#spr'), rv=$('#rivalCar'), spd=$('#spdHud');
+        const frac = k>=total ? 0.94 : f(k);
+        const curLeft = carPos(frac);
+        s.style.left = curLeft;
+        rivalStep = Math.min(total*0.82, rivalStep + (ok ? 0.58 : 0.95));
+        rv.style.left = rivalPos(Math.min(0.86, f(rivalStep)));
+        $('#raceBg').style.backgroundPosition = `${-k*110}px 0`;
+        for(let n=0;n<total;n++) $('#bp'+n).classList.toggle('passed', n<k);
+
+        anim(s, ok ? 'boost' : 'sputter', 780);
+        if(ok){
+          const kmh = 220 + Math.min(k, total)*12;
+          spd.textContent = `🚀 ${kmh} km/h NITRO!`;
+          spd.className = 'race-hud-right turbo';
+          spawnDust(sc, curLeft, '24px', 5);
+          spawnSparks(sc, curLeft, '76%', 7);
+          if(k>=total){
+            $('#goalArch').classList.add('win');
+            s.classList.add('win');
+            spawnEmote(sc, '🏁', '88%', '24%');
+          }
+        } else {
+          spd.textContent = '⚠️ 65 km/h';
+          spd.className = 'race-hud-right slow';
+          spawnDust(sc, curLeft, '32px', 6);
+          spawnEmote(sc, '💨', curLeft, '54%');
+        }
+        $('#scBadge').textContent = `🏎️ Chặng: ${k} / ${total}`;
+      },
+      summary(k){ return k>=total ? 'Tuyệt đỉnh tốc độ! Siêu xe #07 đã cán đích đầu tiên!' : `Siêu xe #07 đã vượt qua ${k}/${total} chặng đua Grand Prix.`; }
+    };
+  }
+
+  // Vòng 3: Đánh bại Rồng 2D
+  const per = Math.round(100/total);
+  const embers = Array.from({length:10},(_,k)=>`<span class="ember" style="left:${10+k*9}%;--ed:${3.8+k%4*1.1}s;--ex:${(k%2?1:-1)*rnd(14,34)}px;animation-delay:${-(k*0.6)}s"></span>`).join('');
+  return {
+    html:`<div class="scene boss" id="scRoot">
+      <div class="castle-bg"></div>
+      <svg class="bg" viewBox="0 0 600 256" preserveAspectRatio="none">
+        <!-- Gothic Stone Pillars -->
+        <rect x="64" y="0" width="26" height="206" fill="rgba(15,23,42,0.42)"/>
+        <rect x="510" y="0" width="26" height="206" fill="rgba(15,23,42,0.42)"/>
+        <!-- Royal Hanging Banners -->
+        <polygon points="154,0 182,0 182,88 168,74 154,88" fill="rgba(124,58,237,0.55)" stroke="rgba(251,191,36,0.5)" stroke-width="1.5"/>
+        <polygon points="418,0 446,0 446,88 432,74 418,88" fill="rgba(124,58,237,0.55)" stroke="rgba(251,191,36,0.5)" stroke-width="1.5"/>
+        <!-- Stained Glass Moonlit Window -->
+        <path d="M248 206V94a52 52 0 0 1 104 0v112H248Z" fill="rgba(15,23,42,0.52)" stroke="rgba(167,139,250,0.32)" stroke-width="3"/>
+        <path d="M274 206V82M326 206V82M248 134h104" stroke="rgba(167,139,250,0.18)" stroke-width="2"/>
+        <circle cx="300" cy="94" r="28" fill="rgba(254,240,138,0.16)"/>
+        <circle cx="300" cy="94" r="15" fill="rgba(254,249,195,0.55)"/>
+      </svg>
+      <div class="torch-glow" style="left:17%"></div>
+      <div class="wall-torch" style="left:20%">${ICONS.wallTorch}</div>
+      <div class="torch-glow" style="right:23%"></div>
+      <div class="wall-torch" style="right:26%">${ICONS.wallTorch}</div>
+      ${embers}
+      <div class="floor"></div>
+      <div class="rune-circle"></div>
+
+      <div class="hero-hud">
+        <div class="hero-hud-lbl"><span>🛡️ Hiệp sĩ Toán học</span><span id="manaTxt">20%</span></div>
+        <div class="mana-bar"><i id="manaFill"></i></div>
+      </div>
+
+      <div class="hp-panel">
+        <div class="hpt"><span>🐉 Hỏa Long Toán Học</span><span id="hpt">100%</span></div>
+        <div class="hp"><span class="hp-trail" id="hpTrail"></span><i class="hp-fill" id="hpb"></i></div>
+      </div>
+
+      <div class="actor hero-char" id="hero">${ICONS.knight}</div>
+      <div class="actor dragon-char" id="drg">${ICONS.dragon}</div>
+      <div class="chest-win" id="chestWin">${ICONS.chest}</div>
+      <div class="fx" id="fx">${ICONS.slashFx}</div>
+      <div class="dmg" id="dmg"></div>
+    </div>`,
+    update(k,ok){
+      const hp = Math.max(0, 100-Math.round(Math.min(k,total)/total*100)), sc=$('#scRoot');
+      const mana = Math.min(100, 20 + Math.round(Math.min(k,total)/total*80));
+      $('#hpb').style.width = hp+'%';
+      $('#hpTrail').style.width = hp+'%';
+      $('#hpt').textContent = hp+'%';
+      $('#manaFill').style.width = mana+'%';
+      $('#manaTxt').textContent = mana+'%';
+      const fx=$('#fx');
+      fx.innerHTML = ok ? ICONS.slashFx : ICONS.fireFx;
+      fx.classList.remove('atk','fire'); void fx.offsetWidth; fx.classList.add(ok?'atk':'fire');
+
+      if(ok){
+        anim($('#hero'), 'lunge');
+        anim($('#drg'), 'hit');
+        anim(sc, 'boss-shake', 460);
+        const d=$('#dmg'); d.textContent='-'+per+'%';
+        d.classList.remove('show'); void d.offsetWidth; d.classList.add('show');
+        sc.classList.remove('flash'); void sc.offsetWidth; sc.classList.add('flash');
+        spawnSparks(sc, '76%', '48%', 10);
+      } else {
+        anim($('#drg'), 'breath');
+        anim($('#hero'), 'block');
+        spawnSparks(sc, '18%', '54%', 8);
+      }
+      if(hp===0){
+        $('#drg').classList.add('defeated');
+        $('#chestWin').classList.add('show');
+        spawnSparks(sc, '48%', '64%', 12);
+      }
+    },
+    summary(k){ return k>=total ? 'Chiến thắng vang dội! Hiệp sĩ đã hạ gục Hỏa Long!' : `Hỏa Long chỉ còn ${100-Math.round(k/total*100)}% máu.`; }
+  };
+}
+
+/* ===== Chạy một vòng ===== */
+function playRound(b, qs){
+  let n=0; const total=qs.length, per=ROUND_MAX/total;
+  const results = Array(total).fill(null); // null | true | false
+  const scene = makeScene(cur.i, total); cur.scene = scene;
+  b.innerHTML = scene.html + '<div id="qa"></div>';
+  const qa = $('#qa');
+
+  const next = () => {
+    if(n>=total) return endRound(true);
+    const idx = n;
+    const q = qs[n++]; const isMc = q.type==='mc';
+    const qp = (q.lv && LV_PTS[q.lv]) ? LV_PTS[q.lv] : per;   // đề phân hóa: điểm theo mức độ
+    const lvTag = q.lv ? ` <span class="tag lv-tag lv${q.lv}">${LV_NAME[q.lv]} · ${qp}đ</span>` : '';
+    const dotsHtml = results.map((st, k) =>
+      `<span class="q-dot ${st===true?'ok':st===false?'bad':k===idx?'cur':''}"></span>`
+    ).join('');
+
+    qa.innerHTML = `<div class="qa-wrap">
+      <div class="qa-top">
+        <div class="qno">Câu ${n} / ${total} <span class="tag ${isMc?'':'fill-tag'}">${isMc?'Trắc nghiệm':'Điền đáp án'}</span>${lvTag}</div>
+        <div class="q-dots" aria-label="Tiến độ câu hỏi">${dotsHtml}</div>
+      </div>
+      <div class="q-box">
+        <div class="q">${q.q}</div>
+        ${q.fig?`<div class="fig">${q.fig}</div>`:''}
+      </div>
+      ${isMc
+        ? `<div class="opts">${q.opts.map((o,i)=>`<button class="opt" data-k="${'ABCD'[i]}"><b>${'ABCD'[i]}</b><span class="opt-text">${o}</span></button>`).join('')}</div>
+           <div class="kbd-hint">Mẹo: Nhấn phím <kbd>A</kbd> <kbd>B</kbd> <kbd>C</kbd> <kbd>D</kbd> hoặc <kbd>1</kbd>–<kbd>4</kbd> để chọn nhanh</div>`
+        : `<div class="fill-wrap">
+             <input class="ans" id="ans" type="text" autocomplete="off" placeholder="Nhập đáp án...">
+             <div class="fill-hint">Chấp nhận số nguyên <code>7</code>, thập phân <code>2.5</code>, hoặc phân số <code>-1/2026</code></div>
+             <div class="row" style="justify-content:center;margin:8px 0 0">
+               <button class="btn" id="ok">Trả lời ✓</button>
+               <button class="btn alt" id="skip">Bỏ qua</button>
+             </div>
+           </div>`}
+      <div class="fb-slot" id="fbSlot"></div>
+    </div>`;
+    typeset(qa);
+
+    let locked=false;
+    const finish = (ok, given, ev) => {
+      locked=true;
+      results[idx] = ok;
+      state.log.push({id:q.id, round:cur.i+1, type:q.type, q:q.q, opts:q.opts||null, given:String(given), ans:q.ans, ok});
+      const dotEls = qa.querySelectorAll('.q-dot');
+      if(dotEls[idx]){ dotEls[idx].className = 'q-dot ' + (ok?'ok':'bad'); }
+      if(ok){
+        cur.score += qp; cur.correct++; state.streak++;
+        pop('+'+(Math.round(qp*10)/10), '#10b981', ev);
+        sfxCorrect(state.streak);
+      } else {
+        state.streak = 0;
+        pop('✘', '#ef4444', ev);
+        sfxWrong();
+        const ansLabel = isMc ? `${q.ans}. ${q.opts['ABCD'.indexOf(q.ans)]||''}` : esc(q.ans);
+        const givenLabel = isMc && /^[A-D]$/.test(given) ? `${given}. ${q.opts['ABCD'.indexOf(given)]||''}` : esc(given);
+        state.wrong.push({id:q.id, round:cur.i+1, q:q.q, given:givenLabel, ans:ansLabel});
+      }
+      updateScore(ok);
+      updateStreak();
+      cur.scene.update(cur.correct, ok);
+      const pts = Math.round(qp*10)/10;
+      const ansShow = isMc ? `${q.ans} (${q.opts['ABCD'.indexOf(q.ans)]||''})` : esc(q.ans);
+      const fbSlot = $('#fbSlot');
+      fbSlot.innerHTML = `<div class="fb ${ok?'ok':'bad'}">${ok ? `✔ Chính xác! +${pts} điểm` : `✘ Chưa đúng — Đáp án đúng: ${ansShow}`}</div>`;
+      if(!ok) typeset(fbSlot);
+      later(next, ok ? 850 : 1550);
+    };
+
+    if(isMc){
+      const btns = [...qa.querySelectorAll('.opt')];
+      const pick = (btn, ev) => {
+        if(locked || !btn) return;
+        btns.forEach(b => b.disabled = true);
+        const ok = btn.dataset.k === q.ans;
+        btn.classList.add(ok?'ok':'bad');
+        if(!ok){
+          const right = qa.querySelector(`.opt[data-k="${q.ans}"]`);
+          if(right) right.classList.add('ok');
+        }
+        finish(ok, btn.dataset.k, ev);
+      };
+      btns.forEach(btn => btn.onclick = ev => pick(btn, ev));
+      setKeyHandler(e => {
+        if(locked) return;
+        const k = e.key.toUpperCase();
+        const map = {'1':'A','2':'B','3':'C','4':'D','A':'A','B':'B','C':'C','D':'D'};
+        if(map[k]){
+          const target = qa.querySelector(`.opt[data-k="${map[k]}"]`);
+          if(target){ e.preventDefault(); pick(target, null); }
+        }
+      });
+    } else {
+      setKeyHandler(null);
+      const inp=$('#ans'); inp.focus();
+      const submit = ev => {
+        if(locked) return;
+        if(inp.value.trim()===''){ anim(inp,'shake'); inp.focus(); return; }
+        const ok = sameAnswer(inp.value, q.ans);
+        inp.classList.add(ok?'ok-inp':'bad-inp');
+        inp.disabled=true;
+        $('#ok').disabled=true; $('#skip').disabled=true;
+        finish(ok, inp.value.trim(), ev);
+      };
+      $('#ok').onclick = submit;
+      $('#skip').onclick = () => {
+        if(!locked){ inp.disabled=true; $('#ok').disabled=true; $('#skip').disabled=true; finish(false,'(bỏ qua)',null); }
+      };
+      inp.onkeydown = e => { if(e.key==='Enter') submit(null); };
+    }
+  };
+  next();
+}
+
+/* ===== Màn hình Trang chủ ===== */
+function bankInfo(){
+  const mc = BANK.filter(q=>q.type==='mc').length;
+  const per = Math.min(PER_ROUND_MAX, Math.floor(BANK.length/N_ROUNDS));
+  return `<b>${esc(bankName)}</b> — ${BANK.length} câu (${mc} trắc nghiệm, ${BANK.length-mc} điền). Mỗi lần thi lấy ${per*N_ROUNDS} câu (${per} câu/vòng).`;
+}
+
+let curTab = 'exam';
+let ADMIN = location.hash==='#admin';
+window.addEventListener('hashchange', () => {
+  ADMIN = location.hash==='#admin';
+  if(curTab==='exam' && (!cur || cur.ended) && !exam.tick) showHome();
+});
+
+function showHome(){
+  curTab='exam';
+  cur=null; state.total=0; state.results=[]; state.wrong=[]; state.log=[]; state.streak=0;
+  stopExam(); $('#timer').style.display='none'; $('#timer').classList.remove('low');
+  $('#barFill').style.width='100%'; $('#barFill').className='';
+  updateScore(); updateStreak(); renderSteps(-1);
+
+  const lb = loadLB();
+  const totalQ = Math.min(PER_ROUND_MAX, Math.floor(BANK.length/N_ROUNDS))*N_ROUNDS;
+
+  setStage(`<div class="card">
+    <div class="hero">
+      <div class="hero-copy">
+        <div class="hero-badge">✨ Luyện thi Olympic Toán học</div>
+        <h1>Chào mừng đến Violympic!</h1>
+        <p>Chinh phục 3 đấu trường thú vị để giành điểm tối đa. Cẩn thận từng bước tính và về đích thật nhanh nhé!</p>
+        <div class="hero-chips">
+          <span class="chip">🎮 ${N_ROUNDS} vòng chơi</span>
+          <span class="chip">📝 ${totalQ} câu hỏi</span>
+          <span class="chip">🏆 Tối đa ${ROUND_MAX*N_ROUNDS} điểm</span>
+          <span class="chip">⏱ 30 phút</span>
+        </div>
+      </div>
+      <div class="hero-art">${ICONS.trophy}</div>
+    </div>
+
+    <div class="rounds">
+      ${ROUNDS.map((r,i)=>`<div class="rinfo r${i}">
+        <div class="rinfo-top">
+          <span class="rinfo-num">Vòng ${i+1}</span>
+          <div class="rinfo-ico">${ICONS.roundSvg[i]}</div>
+        </div>
+        <b>${r.name}</b>
+        <span>${i===0?'Leo lên đỉnh núi tuyết 1000m cắm cờ':i===1?'Bật Nitro tăng tốc vượt đối thủ về đích':'Hạ gục Hỏa Long bảo vệ lâu đài'}</span>
+      </div>`).join('')}
+    </div>
+
+    <div class="exam-pick">
+      <div class="exam-pick-title">Chọn đề thi</div>
+      <div class="exam-btns">${EXAMS.map((e,i)=>`<button class="exam-btn ${i===examIdx?'on':''}" data-e="${i}"><b>${esc(e.name)}</b>${e.custom?`<span>${esc(e.sub)}</span>`:''}</button>`).join('')}</div>
+    </div>
+
+    ${ADMIN ? `<div class="bank" id="dropZone">
+      <div class="bank-head">
+        <b>🔧 Chế độ giáo viên</b>
+        <a href="#" id="exitadmin">Thoát chế độ GV</a>
+      </div>
+      <div id="binfo" style="font-size:14px;color:var(--ink-soft)">${bankInfo()}</div>
+      <div class="row" style="margin-bottom:6px">
+        <button class="btn sm" id="load">📂 Nạp đề từ file</button>
+        <button class="btn alt sm" id="tpl">⬇ Tải file mẫu (.csv)</button>
+        <button class="btn alt sm" id="reset">↺ Dùng đề mặc định</button>
+        <input type="file" id="file" accept=".csv,.json,.txt,text/csv,application/json" hidden>
+      </div>
+      <div class="msg" id="imsg"></div>
+      <div class="muted" style="font-size:12px">Kéo thả hoặc chọn file .csv (UTF-8) / .json. Cột: type (mc/fill), q, A, B, C, D, ans. Công thức viết trong $...$.</div>
+    </div>` : ''}
+
+    <div class="start-panel">
+      <div class="input-wrap">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/>
+        </svg>
+        <input type="text" id="name" placeholder="Nhập tên thí sinh của bạn..." maxlength="24" value="${esc(state.name==='Thí sinh'?'':state.name)}">
+      </div>
+      <button class="btn gold lg" id="go">Bắt đầu thi ▶</button>
+    </div>
+
+    <div class="lb-box">
+      <div class="lb-head">
+        <h2 style="margin:0">🏅 Bảng xếp hạng</h2>
+        ${lb.length ? `<span class="muted" style="font-size:13px">Top ${lb.length} cao thủ</span>` : ''}
+      </div>
+      ${lb.length
+        ? `<table class="lb-table">
+            <thead><tr><th>Hạng</th><th>Thí sinh</th><th style="text-align:right">Điểm số</th></tr></thead>
+            <tbody>${lb.map((e,i)=>`<tr class="${i<3?'rank-'+(i+1):''}">
+              <td><span class="rank-badge">${i===0?'🥇':i===1?'🥈':i===2?'🥉':i+1}</span></td>
+              <td>${esc(e.name)}</td>
+              <td>${e.score} / ${ROUND_MAX*N_ROUNDS}</td>
+            </tr>`).join('')}</tbody>
+          </table>`
+        : '<div class="empty-lb">Chưa có kỷ lục nào. Hãy là người đầu tiên ghi tên lên bảng vàng! 🌟</div>'}
+    </div>
+  </div>`);
+
+  const msg=(t,ok)=>{ const m=$('#imsg'); if(!m) return; m.textContent=t; m.className='msg '+(ok?'ok':'bad'); };
+  const handleFile = f => {
+    if(!f) return;
+    const rd=new FileReader();
+    rd.onload = () => {
+      try{
+        const r=importText(rd.result, f.name);
+        $('#binfo').innerHTML=bankInfo();
+        msg(`✔ Đã nạp ${r.n} câu hỏi.`+(r.errs.length?`\n⚠ Bỏ qua ${r.errs.length} dòng lỗi:\n`+r.errs.slice(0,5).join('\n'):''), true);
+      }catch(err){ msg('✘ '+err.message, false); }
+    };
+    rd.readAsText(f,'utf-8');
+  };
+
+  if(ADMIN){
+    $('#exitadmin').onclick = e => { e.preventDefault(); location.hash=''; };
+    $('#tpl').onclick = downloadTemplate;
+    $('#load').onclick = () => $('#file').click();
+    $('#file').onchange = e => { handleFile(e.target.files[0]); e.target.value=''; };
+    $('#reset').onclick = () => {
+      clearCustomExam();
+      showHome(); msg('Đã quay về đề mặc định.', true);
+    };
+    const dz = $('#dropZone');
+    dz.ondragover = e => { e.preventDefault(); dz.classList.add('dragover'); };
+    dz.ondragleave = () => dz.classList.remove('dragover');
+    dz.ondrop = e => { e.preventDefault(); dz.classList.remove('dragover'); handleFile(e.dataTransfer.files[0]); };
+  }
+
+  document.querySelectorAll('.exam-btn').forEach(b=>b.onclick=()=>{ const nm=$('#name').value; selectExam(+b.dataset.e); showHome(); $('#name').value=nm; });
+  const startGame = () => { state.name = $('#name').value.trim() || 'Thí sinh'; state.log = []; state.plan = buildPlan(); introRound(0); };
+  $('#go').onclick = startGame;
+  $('#name').onkeydown = e => { if(e.key==='Enter') startGame(); };
+}
+
+/* ===== Giới thiệu vòng ===== */
+function introRound(i){
+  const r=ROUNDS[i]; renderSteps(i);
+  setStage(`<div class="card intro-card">
+    <div class="intro-emblem r${i}">${ICONS.roundSvg[i].replace(/width="32" height="32"/,'width="62" height="62"')}</div>
+    <div class="intro-round-pill">Vòng ${i+1} / ${N_ROUNDS}</div>
+    <h1>${r.name}</h1>
+    <p class="intro-desc">${r.intro}</p>
+    <div class="stat-pills">
+      <span class="stat-pill">📝 ${state.plan[i].length} câu hỏi</span>
+      <span class="stat-pill">⭐ Tối đa ${ROUND_MAX} điểm</span>
+      <span class="stat-pill">🛡️ Không trừ điểm khi sai</span>
+    </div>
+    <p class="muted" style="font-size:14px;margin-bottom:22px">${i===0 ? 'Đồng hồ <b>30 phút</b> của cả bài thi sẽ bắt đầu đếm ngược ngay khi vòng 1 mở màn.' : 'Đồng hồ 30 phút của cả bài thi vẫn đang tiếp tục chạy.'}</p>
+    <button class="btn gold lg" id="start">Sẵn sàng! ▶</button>
+  </div>`);
+  $('#start').onclick = () => countdown(i);
+  setKeyHandler(e => { if(e.key==='Enter'){ e.preventDefault(); countdown(i); } });
+}
+
+/* ===== Đếm ngược ===== */
+function countdown(i){
+  let n = i===0 ? 3 : 1;
+  const show = () => setStage(`<div class="card countdown-wrap">
+    <div class="countdown-ring" key="${n}">
+      <div class="countdown-num ${n?'':'go-text'}">${n||'Bắt đầu!'}</div>
+    </div>
+  </div>`);
+  show(); sfxTick(false);
+  const t = setInterval(()=>{
+    n--; show(); sfxTick(n===0);
+    if(n===0){ clearInterval(t); setTimeout(()=>begin(i), 420); }
+  }, 680);
+}
+
+/* ===== Bắt đầu vòng ===== */
+function begin(i){
+  cur = { i, score:0, correct:0, ended:false, timers:[], scene:null };
+  setStage(`<div class="card card-game"><div id="board"></div></div>`);
+  if(i===0) startExam();
+  updateScore();
+  playRound($('#board'), state.plan[i]);
+}
+
+/* ===== Kết thúc vòng ===== */
+function endRound(completed){
+  if(!cur || cur.ended) return; cur.ended=true;
+  cur.timers.forEach(t=>{clearTimeout(t);clearInterval(t);});
+  const i=cur.i, r=ROUNDS[i], n=state.plan[i].length;
+  const last = i===N_ROUNDS-1 || exam.over;
+  const score = Math.min(ROUND_MAX, Math.round(cur.score));
+  const summary = cur.scene.summary(cur.correct);
+  state.results.push({name:r.name, idx:i, score, correct:cur.correct, n, completed});
+  state.total += score; updateScore(true); renderSteps(-1);
+  if(last) stopExam();
+
+  const ratio = n ? cur.correct/n : 0;
+  const stars = ratio >= 0.9 ? 3 : ratio >= 0.6 ? 2 : ratio >= 0.3 ? 1 : 0;
+  if(completed && ratio >= 0.6){ confetti(42); sfxFanfare(); }
+
+  setStage(`<div class="card center">
+    <div class="stars-row">${[1,2,3].map(s=>ICONS.star(s<=stars)).join('')}</div>
+    <h1>${completed?'Hoàn thành':'Hết giờ 30 phút'} vòng ${i+1}!</h1>
+    <div class="summary-banner">${summary}</div>
+    <div class="big">${score}/${ROUND_MAX}</div>
+    <div class="stats-grid">
+      <div class="stat-card"><small>Số câu đúng</small><strong>${cur.correct}/${n}</strong></div>
+      <div class="stat-card"><small>Độ chính xác</small><strong>${Math.round(ratio*100)}%</strong></div>
+      <div class="stat-card"><small>Tổng điểm</small><strong style="color:var(--pri)">${state.total}</strong></div>
+    </div>
+    <button class="btn gold lg" id="nx">${last?'Xem bảng tổng kết 🏁':'Vòng tiếp theo ▶'}</button>
+  </div>`);
+  $('#nx').onclick = () => last ? showFinal() : introRound(i+1);
+  setKeyHandler(e => { if(e.key==='Enter'){ e.preventDefault(); last ? showFinal() : introRound(i+1); } });
+}
+
+/* ===== Màn hình Tổng kết ===== */
+function showFinal(){
+  renderSteps(-1); stopExam(); $('#timer').style.display='none'; $('#timer').classList.remove('low');
+  state.streak = 0; updateStreak();
+  const t = state.total, max = ROUND_MAX*N_ROUNDS;
+  const [badge,title] = t>=max*.9?['🏆','Quán quân Olympic!']
+                      : t>=max*.65?['🥈','Á quân xuất sắc!']
+                      : t>=max*.4?['🥉','Giải ba – Cố gắng tốt!']
+                      : ['🎖️','Hãy luyện tập thêm nhé!'];
+  const lb = loadLB(); lb.push({name:state.name, score:t, at:Date.now()}); lb.sort((a,b)=>b.score-a.score);
+  try{ localStorage.setItem('tvo_lb', JSON.stringify(lb.slice(0,10))); }catch(e){}
+  const saved = saveAttempt();
+  if(t >= max*0.6){ confetti(64); sfxFanfare(); }
+
+  setStage(`<div class="card center">
+    <div style="font-size:66px;line-height:1.1;margin-bottom:6px">${badge}</div>
+    <div class="intro-round-pill">Tổng kết bài thi</div>
+    <h1>${esc(state.name)} – ${title}</h1>
+    <div class="big">${t} / ${max}</div>
+
+    <table class="res-table">
+      <thead><tr><th>Vòng</th><th>Trò chơi</th><th>Chính xác</th><th style="text-align:right">Điểm</th></tr></thead>
+      <tbody>
+        ${state.results.map((r,i)=>{
+          const pct = r.n ? Math.round(r.correct/r.n*100) : 0;
+          return `<tr>
+            <td><b>Vòng ${i+1}</b></td>
+            <td>${r.name}</td>
+            <td>${r.correct}/${r.n}<span class="mini-bar"><i style="width:${pct}%"></i></span></td>
+            <td>${r.score} / ${ROUND_MAX}</td>
+          </tr>`;
+        }).join('')}
+      </tbody>
+    </table>
+
+    ${state.wrong.length ? `<div class="wrong-box" id="wrongBox">
+      <h2>📌 Xem lại ${state.wrong.length} câu làm chưa đúng</h2>
+      <ul class="wrong-list">
+        ${state.wrong.map(w=>`<li class="wrong-item">
+          <div class="wrong-q"><b>Câu ${w.id} (Vòng ${w.round}):</b> ${w.q}</div>
+          <div class="wrong-meta">
+            <span class="badge-given">Bạn chọn: ${w.given}</span>
+            <span class="badge-ans">Đáp án đúng: ${w.ans}</span>
+          </div>
+        </li>`).join('')}
+      </ul>
+    </div>` : '<div class="summary-banner" style="background:var(--ok-soft);color:var(--ok-dark);border-color:#6ee7b7">🌟 Hoàn hảo! Bạn không sai câu nào!</div>'}
+
+    <div class="save-note">${saved ? '💾 Đã lưu bài làm vào máy này. Xem lại ở tab “🗂 Bài đã làm”.' : '⚠ Không lưu được bài làm (bộ nhớ trình duyệt đầy hoặc bị chặn).'}</div>
+    <div class="row" style="justify-content:center;margin-top:24px">
+      <button class="btn gold lg" id="again">Thi lại 🔁</button>
+      <button class="btn alt lg" id="home">Trang chủ</button>
+    </div>
+  </div>`);
+
+  const wb = $('#wrongBox');
+  if(wb) typeset(wb);
+  $('#again').onclick = () => { state.total=0; state.results=[]; state.wrong=[]; state.log=[]; state.streak=0; cur=null; state.plan=buildPlan(); updateScore(); updateStreak(); introRound(0); };
+  $('#home').onclick = showHome;
+}
+
+/* ===== Lưu bài làm (localStorage, theo từng máy/trình duyệt) ===== */
+const HKEY='tvo_history', H_MAX=60;
+const loadHist = () => { try{ return JSON.parse(localStorage.getItem(HKEY)||'[]'); }catch(e){ return []; } };
+const storeHist = h => { try{ localStorage.setItem(HKEY, JSON.stringify(h)); return true; }catch(e){ return false; } };
+function saveAttempt(){
+  const h = loadHist();
+  h.unshift({ id:Date.now(), at:Date.now(), name:state.name, exam:bankName, total:state.total, max:ROUND_MAX*N_ROUNDS,
+    results:state.results.map(r=>({name:r.name, score:r.score, correct:r.correct, n:r.n})), log:state.log.slice() });
+  while(h.length>H_MAX) h.pop();
+  while(!storeHist(h) && h.length>1) h.pop();
+  const ok = h.length>0 && loadHist().length>0;
+  syncPending();
+  return ok;
+}
+/* Gửi bài về giáo viên qua Netlify Forms (chỉ chạy khi đã đăng lên web; thất bại thì thử lại lần sau) */
+const canSend = () => !!SUBMIT_URL && /^https?:$/.test(location.protocol) && !/^(localhost|127\.|\[::1\])/.test(location.hostname);
+async function sendAttempt(a){
+  const body = new URLSearchParams({name:a.name, exam:a.exam, time:fmtDate(a.at), total:a.total, max:a.max,
+    rounds:a.results.map(r=>r.score).join(' / '), correct:a.log.filter(x=>x.ok).length+'/'+a.log.length,
+    detail:a.log.map(l=>`Cau ${l.id} (V${l.round}) | ${l.ok?'Dung':'Sai'} | chon: ${l.given} | dap an: ${l.ans}`).join('\n')});
+  try{ await fetch(SUBMIT_URL, {method:'POST', mode:'no-cors', body}); return true; }
+  catch(e){ return false; }
+}
+let syncing=false;
+async function syncPending(){
+  if(syncing || !canSend()) return; syncing=true;
+  try{
+    for(const a of loadHist().filter(x=>!x.sent)){
+      if(await sendAttempt(a)){ const h=loadHist(), m=h.find(x=>x.id===a.id); if(m){ m.sent=true; storeHist(h); } }
+    }
+  } finally { syncing=false; }
+}
+const pad2 = n => String(n).padStart(2,'0');
+const fmtDate = t => { const d=new Date(t); return `${pad2(d.getDate())}/${pad2(d.getMonth()+1)}/${d.getFullYear()} ${pad2(d.getHours())}:${pad2(d.getMinutes())}`; };
+const csvCell = s => '"'+String(s).replace(/<[^>]*>/g,'').replace(/"/g,'""')+'"';
+
+function exportHistCSV(){
+  const h = loadHist();
+  const rows = [['Tên','Đề','Ngày giờ','Tổng điểm','Điểm tối đa','Vòng 1','Vòng 2','Vòng 3','Số câu đã làm','Số câu đúng']];
+  h.forEach(a=>rows.push([a.name, a.exam, fmtDate(a.at), a.total, a.max, ...[0,1,2].map(i=>a.results[i]?a.results[i].score:''), a.log.length, a.log.filter(x=>x.ok).length]));
+  const blob = new Blob(['﻿'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n')], {type:'text/csv;charset=utf-8'});
+  const a = document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='bai-lam-violympic.csv'; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 2000);
+}
+
+function showHist(openId){
+  curTab='hist'; setKeyHandler(null);
+  cur=null; stopExam(); $('#timer').style.display='none'; renderSteps(-1); updateScore();
+  const h = loadHist();
+  if(openId){
+    const a = h.find(x=>x.id===openId);
+    if(a) return showAttempt(a);
+  }
+  setStage(`<div class="card">
+    <h1>🗂 Bài đã làm</h1>
+    <p class="muted">Bài làm được lưu ngay trên máy và trình duyệt này (tối đa ${H_MAX} lần gần nhất). Xoá dữ liệu trình duyệt thì bài làm cũng mất.</p>
+    ${h.length ? `<div class="row" style="margin:8px 0">
+        <button class="btn alt sm" id="hcsv">⬇ Xuất bảng điểm (.csv)</button>
+        <button class="btn alt sm" id="hclear">🗑 Xoá tất cả</button>
+      </div>
+      <div class="hist-list">${h.map(a=>{
+        const ok=a.log.filter(x=>x.ok).length;
+        return `<button class="hist-item" data-id="${a.id}">
+          <span class="hist-score">${a.total}<small>/${a.max}</small></span>
+          <span class="hist-main"><b>${esc(a.name)}</b><span>${esc(a.exam)} · ${fmtDate(a.at)}</span></span>
+          <span class="hist-meta">${ok}/${a.log.length} câu đúng</span>
+        </button>`; }).join('')}</div>`
+      : '<div class="empty-lb">Chưa có bài làm nào. Hoàn thành một bài thi ở tab “📝 Thi đấu” để được lưu lại tại đây.</div>'}
+  </div>`);
+  document.querySelectorAll('.hist-item').forEach(b=>b.onclick=()=>showHist(+b.dataset.id));
+  const c=$('#hcsv'); if(c) c.onclick=exportHistCSV;
+  const x=$('#hclear'); if(x) x.onclick=()=>{ if(confirm('Xoá toàn bộ bài làm đã lưu? Không thể khôi phục.')){ storeHist([]); showHist(); } };
+}
+
+function showAttempt(a){
+  const lab = (q,k) => q.type==='mc' && q.opts && /^[A-D]$/.test(k) ? `${k}. ${q.opts['ABCD'.indexOf(k)]||''}` : esc(k);
+  setStage(`<div class="card" id="attempt">
+    <div class="row" style="justify-content:space-between;margin:0 0 6px">
+      <button class="btn alt sm" id="hback">◀ Danh sách</button>
+      <button class="btn alt sm" id="hdel">🗑 Xoá bài này</button>
+    </div>
+    <h1>${esc(a.name)} — ${a.total}/${a.max} điểm</h1>
+    <p class="muted">${esc(a.exam)} · ${fmtDate(a.at)} · ${a.log.filter(x=>x.ok).length}/${a.log.length} câu đúng</p>
+    <table class="res-table"><tbody>${a.results.map((r,i)=>`<tr><td><b>Vòng ${i+1}</b></td><td>${r.name}</td><td>${r.correct}/${r.n} câu</td><td>${r.score}/${ROUND_MAX}</td></tr>`).join('')}</tbody></table>
+    <ul class="wrong-list">${a.log.map(l=>`<li class="wrong-item ${l.ok?'ok-item':''}">
+      <div class="wrong-q"><b>${l.ok?'✔':'✘'} Câu ${l.id} (Vòng ${l.round}):</b> ${l.q}</div>
+      <div class="wrong-meta">
+        <span class="${l.ok?'badge-ans':'badge-given'}">Bạn chọn: ${lab(l,l.given)}</span>
+        ${l.ok?'':`<span class="badge-ans">Đáp án đúng: ${lab(l,l.ans)}</span>`}
+      </div></li>`).join('')}</ul>
+  </div>`);
+  typeset($('#attempt'));
+  $('#hback').onclick = () => showHist();
+  $('#hdel').onclick = () => { if(confirm('Xoá bài làm này?')){ storeHist(loadHist().filter(x=>x.id!==a.id)); showHist(); } };
+}
+
+/* ===== Chuyển tab: Thi đấu / Ôn từ vựng / Bài đã làm ===== */
+function toast(t){ const d=document.createElement('div'); d.className='toast'; d.textContent=t; document.body.appendChild(d); setTimeout(()=>d.remove(),2300); }
+function syncTabs(){
+  const busy = !!exam.tick;   // đang trong giờ thi
+  document.querySelectorAll('.tab').forEach(b=>{ b.classList.toggle('on', b.dataset.t===curTab); b.classList.toggle('off', busy && b.dataset.t!=='exam'); });
+}
+function switchTab(t){
+  if(t===curTab) return;
+  if(exam.tick){ toast('Đang trong giờ thi, hãy làm xong bài trước nhé!'); return; }
+  curTab = t; syncTabs();
+  t==='vocab' ? showVocab() : t==='hist' ? showHist() : showHome();
+}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>switchTab(b.dataset.t));
+setInterval(syncTabs, 500);
+
+showHome();
+syncPending();
+</script>
+<script src="vocab.js"></script>
+</body>
+</html>

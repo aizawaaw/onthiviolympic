@@ -1,0 +1,22 @@
+CÁCH NHẬN BÀI LÀM CỦA CẢ LỚP VÀO GOOGLE SHEETS (miễn phí, làm 1 lần)
+
+1. Vào https://sheets.google.com, tạo một bảng tính trống, đặt tên "Bài làm Violympic".
+2. Menu Tiện ích mở rộng (Extensions) > Apps Script.
+3. Xóa hết code có sẵn, dán đoạn dưới đây rồi bấm biểu tượng lưu:
+
+function doPost(e){
+  var p = e.parameter;
+  var sh = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
+  if (sh.getLastRow() === 0) sh.appendRow(['Thời gian nộp','Tên','Đề','Ngày giờ làm','Tổng điểm','Điểm tối đa','Điểm các vòng','Số câu đúng','Chi tiết']);
+  sh.appendRow([new Date(), p.name, p.exam, p.time, p.total, p.max, p.rounds, p.correct, p.detail]);
+  return ContentService.createTextOutput('ok');
+}
+
+4. Bấm Triển khai (Deploy) > Tạo bản triển khai mới (New deployment).
+   - Loại: Ứng dụng web (Web app)
+   - Thực thi bằng: Tôi (Me)
+   - Ai có quyền truy cập: Bất kỳ ai (Anyone)
+   Bấm Triển khai, cho phép quyền khi Google hỏi.
+5. Sao chép "URL ứng dụng web" (kết thúc bằng /exec).
+6. Mở file config.js, dán URL vào: const SUBMIT_URL = 'https://script.google.com/macros/s/.../exec';
+7. Đăng lại trang. Từ giờ mỗi bài nộp sẽ thêm một dòng vào bảng tính.
