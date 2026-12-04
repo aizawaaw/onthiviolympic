@@ -1122,8 +1122,8 @@ function playRound(b, qs){
     if(n>=total) return endRound(true);
     const idx = n;
     const q = qs[n++]; const isMc = q.type==='mc';
-    const qp = (q.lv && LV_PTS[q.lv]) ? LV_PTS[q.lv] : per;   // đề phân hóa: điểm theo mức độ
-    const lvTag = q.lv ? ` <span class="tag lv-tag lv${q.lv}">${LV_NAME[q.lv]} · ${qp}đ</span>` : '';
+    const qp = per;   // mọi câu đều bằng nhau: 10 điểm (mức độ chỉ dùng để sắp xếp dễ → khó)
+    const lvTag = '';
     const dotsHtml = results.map((st, k) =>
       `<span class="q-dot ${st===true?'ok':st===false?'bad':k===idx?'cur':''}"></span>`
     ).join('');
