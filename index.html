@@ -63,9 +63,7 @@
 <script src="questions3.js"></script>
 <script src="questions4.js"></script>
 <script src="questions5.js"></script>
-<script src="levels.js"></script>
-<script src="config.js"></script>
-<script>
+<script src="levels.js"></script><script>
 /* ===== Tiện ích ===== */
 const $ = s => document.querySelector(s);
 const rnd = (a,b) => Math.floor(Math.random()*(b-a+1))+a;
@@ -722,7 +720,7 @@ function downloadTemplate(){
 }
 
 /* ===== Trạng thái ===== */
-const state = { name:'Thí sinh', total:0, results:[], plan:[], wrong:[], log:[], streak:0 };
+const state = { name:(()=>{ try{ return localStorage.getItem('tvo_name')||'Thí sinh'; }catch(e){ return 'Thí sinh'; } })(), total:0, results:[], plan:[], wrong:[], log:[], streak:0 };
 let cur = null;
 let keyHandler = null;
 const exam = { end:0, left:EXAM_TIME, tick:null, over:false };
@@ -1357,7 +1355,7 @@ function showHome(){
   }
 
   document.querySelectorAll('.exam-btn').forEach(b=>b.onclick=()=>{ const nm=$('#name').value; selectExam(+b.dataset.e); showHome(); $('#name').value=nm; });
-  const startGame = () => { state.name = $('#name').value.trim() || 'Thí sinh'; state.log = []; state.plan = buildPlan(); introRound(0); };
+  const startGame = () => { state.name = $('#name').value.trim() || 'Thí sinh'; try{ localStorage.setItem('tvo_name', state.name==='Thí sinh'?'':state.name); }catch(e){} state.log = []; state.plan = buildPlan(); introRound(0); };
   $('#go').onclick = startGame;
   $('#name').onkeydown = e => { if(e.key==='Enter') startGame(); };
 }
@@ -1509,27 +1507,7 @@ function saveAttempt(){
     results:state.results.map(r=>({name:r.name, score:r.score, correct:r.correct, n:r.n})), log:state.log.slice() });
   while(h.length>H_MAX) h.pop();
   while(!storeHist(h) && h.length>1) h.pop();
-  const ok = h.length>0 && loadHist().length>0;
-  syncPending();
-  return ok;
-}
-/* Gửi bài về giáo viên qua Netlify Forms (chỉ chạy khi đã đăng lên web; thất bại thì thử lại lần sau) */
-const canSend = () => !!SUBMIT_URL && /^https?:$/.test(location.protocol) && !/^(localhost|127\.|\[::1\])/.test(location.hostname);
-async function sendAttempt(a){
-  const body = new URLSearchParams({name:a.name, exam:a.exam, time:fmtDate(a.at), total:a.total, max:a.max,
-    rounds:a.results.map(r=>r.score).join(' / '), correct:a.log.filter(x=>x.ok).length+'/'+a.log.length,
-    detail:a.log.map(l=>`Cau ${l.id} (V${l.round}) | ${l.ok?'Dung':'Sai'} | chon: ${l.given} | dap an: ${l.ans}`).join('\n')});
-  try{ await fetch(SUBMIT_URL, {method:'POST', mode:'no-cors', body}); return true; }
-  catch(e){ return false; }
-}
-let syncing=false;
-async function syncPending(){
-  if(syncing || !canSend()) return; syncing=true;
-  try{
-    for(const a of loadHist().filter(x=>!x.sent)){
-      if(await sendAttempt(a)){ const h=loadHist(), m=h.find(x=>x.id===a.id); if(m){ m.sent=true; storeHist(h); } }
-    }
-  } finally { syncing=false; }
+  return h.length>0 && loadHist().length>0;
 }
 const pad2 = n => String(n).padStart(2,'0');
 const fmtDate = t => { const d=new Date(t); return `${pad2(d.getDate())}/${pad2(d.getMonth()+1)}/${d.getFullYear()} ${pad2(d.getHours())}:${pad2(d.getMinutes())}`; };
@@ -1544,17 +1522,23 @@ function exportHistCSV(){
   setTimeout(()=>URL.revokeObjectURL(a.href), 2000);
 }
 
+let histName = '';
 function showHist(openId){
   curTab='hist'; setKeyHandler(null);
   cur=null; stopExam(); $('#timer').style.display='none'; renderSteps(-1); updateScore();
-  const h = loadHist();
+  const all = loadHist();
   if(openId){
-    const a = h.find(x=>x.id===openId);
+    const a = all.find(x=>x.id===openId);
     if(a) return showAttempt(a);
   }
+  const names = [...new Set(all.map(x=>x.name))];
+  if(histName!=='' && !names.includes(histName)) histName='';
+  const h = histName==='' ? all : all.filter(x=>x.name===histName);
   setStage(`<div class="card">
     <h1>🗂 Bài đã làm</h1>
     <p class="muted">Bài làm được lưu ngay trên máy và trình duyệt này (tối đa ${H_MAX} lần gần nhất). Xoá dữ liệu trình duyệt thì bài làm cũng mất.</p>
+    ${names.length>1 ? `<div class="row" style="margin:8px 0"><label for="hname"><b>Xem bài của:</b></label>
+        <select id="hname"><option value="">Tất cả (${all.length} bài)</option>${names.map(n=>`<option value="${esc(n)}" ${n===histName?'selected':''}>${esc(n)}</option>`).join('')}</select></div>` : ''}
     ${h.length ? `<div class="row" style="margin:8px 0">
         <button class="btn alt sm" id="hcsv">⬇ Xuất bảng điểm (.csv)</button>
         <button class="btn alt sm" id="hclear">🗑 Xoá tất cả</button>
@@ -1569,6 +1553,7 @@ function showHist(openId){
       : '<div class="empty-lb">Chưa có bài làm nào. Hoàn thành một bài thi ở tab “📝 Thi đấu” để được lưu lại tại đây.</div>'}
   </div>`);
   document.querySelectorAll('.hist-item').forEach(b=>b.onclick=()=>showHist(+b.dataset.id));
+  const hn=$('#hname'); if(hn) hn.onchange=()=>{ histName=hn.value; showHist(); };
   const c=$('#hcsv'); if(c) c.onclick=exportHistCSV;
   const x=$('#hclear'); if(x) x.onclick=()=>{ if(confirm('Xoá toàn bộ bài làm đã lưu? Không thể khôi phục.')){ storeHist([]); showHist(); } };
 }
@@ -1611,7 +1596,6 @@ document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>switchTab(b.dataset.t
 setInterval(syncTabs, 500);
 
 showHome();
-syncPending();
 </script>
 <script src="vocab.js"></script>
 </body>
