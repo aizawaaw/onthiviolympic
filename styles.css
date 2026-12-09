@@ -2848,3 +2848,7 @@ footer {
 .tag.lv2{background:#3b82f6}
 .tag.lv3{background:#f59e0b}
 .tag.lv4{background:#ef4444}
+
+/* ===== Hướng dẫn giải ===== */
+.sol{margin-top:8px;padding:8px 12px;border-radius:10px;background:#fffbeb;border:1px solid #fcd34d;color:#334155;font-size:14px;line-height:1.7;text-align:left}
+.sol b{color:#b45309}

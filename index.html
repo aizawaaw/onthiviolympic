@@ -64,6 +64,7 @@
 <script src="questions4.js"></script>
 <script src="questions5.js"></script>
 <script src="questions6.js"></script>
+<script src="solutions.js"></script>
 <script src="levels.js"></script><script>
 /* ===== Tiện ích ===== */
 const $ = s => document.querySelector(s);
@@ -1170,7 +1171,7 @@ function playRound(b, qs){
         sfxWrong();
         const ansLabel = isMc ? `${q.ans}. ${q.opts['ABCD'.indexOf(q.ans)]||''}` : esc(q.ans);
         const givenLabel = isMc && /^[A-D]$/.test(given) ? `${given}. ${q.opts['ABCD'.indexOf(given)]||''}` : esc(given);
-        state.wrong.push({id:q.id, round:cur.i+1, q:q.q, given:givenLabel, ans:ansLabel});
+        state.wrong.push({id:q.id, round:cur.i+1, q:q.q, given:givenLabel, ans:ansLabel, sol:q.sol});
       }
       updateScore(ok);
       updateStreak();
@@ -1483,6 +1484,7 @@ function showFinal(){
             <span class="badge-given">Bạn chọn: ${w.given}</span>
             <span class="badge-ans">Đáp án đúng: ${w.ans}</span>
           </div>
+          ${w.sol?`<div class="sol"><b>💡 Hướng dẫn giải:</b> ${w.sol}</div>`:''}
         </li>`).join('')}
       </ul>
     </div>` : '<div class="summary-banner" style="background:var(--ok-soft);color:var(--ok-dark);border-color:#6ee7b7">🌟 Hoàn hảo! Bạn không sai câu nào!</div>'}
@@ -1561,6 +1563,12 @@ function showHist(openId){
   const x=$('#hclear'); if(x) x.onclick=()=>{ if(confirm('Xoá toàn bộ bài làm đã lưu? Không thể khôi phục.')){ storeHist([]); showHist(); } };
 }
 
+/* Tra lời giải theo đề + số câu (không cần lưu trong lịch sử) */
+function solOf(a,l){
+  const e = EXAMS.find(x=>x.name===a.exam && !x.custom);
+  const q = e && e.qs.find(x=>x.id===l.id && x.ans===l.ans);
+  return q ? q.sol : '';
+}
 function showAttempt(a){
   const lab = (q,k) => q.type==='mc' && q.opts && /^[A-D]$/.test(k) ? `${k}. ${q.opts['ABCD'.indexOf(k)]||''}` : esc(k);
   setStage(`<div class="card" id="attempt">
@@ -1576,7 +1584,7 @@ function showAttempt(a){
       <div class="wrong-meta">
         <span class="${l.ok?'badge-ans':'badge-given'}">Bạn chọn: ${lab(l,l.given)}</span>
         ${l.ok?'':`<span class="badge-ans">Đáp án đúng: ${lab(l,l.ans)}</span>`}
-      </div></li>`).join('')}</ul>
+      </div>${!l.ok && solOf(a,l) ? `<div class="sol"><b>💡 Hướng dẫn giải:</b> ${solOf(a,l)}</div>` : ''}</li>`).join('')}</ul>
   </div>`);
   typeset($('#attempt'));
   $('#hback').onclick = () => showHist();
