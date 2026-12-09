@@ -66,6 +66,7 @@
 <script src="questions6.js"></script>
 <script src="questions7.js"></script>
 <script src="solutions.js"></script>
+<script src="games.js"></script>
 <script src="levels.js"></script><script>
 /* ===== Tiện ích ===== */
 const $ = s => document.querySelector(s);
@@ -581,6 +582,17 @@ const ROUNDS = [
   {name:'Đánh bại Rồng',  short:'Đánh Rồng', intro:'Mỗi câu đúng, hiệp sĩ tích tụ năng lượng tung nhát chém ánh sáng làm giảm máu Hỏa Long. Trả lời sai, Rồng sẽ phản công phun lửa!'},
 ];
 
+/* ===== Kho trò chơi: mỗi vòng chọn ngẫu nhiên 1 trong 6 trò, không lặp trong một bài thi ===== */
+const GAMES = [
+  {...ROUNDS[0], cls:'r0', base:0, ico:ICONS.roundSvg[0], blurb:'Leo lên đỉnh núi tuyết 1000m cắm cờ'},
+  {...ROUNDS[1], cls:'r1', base:1, ico:ICONS.roundSvg[1], blurb:'Bật Nitro tăng tốc vượt đối thủ về đích'},
+  {...ROUNDS[2], cls:'r2', base:2, ico:ICONS.roundSvg[2], blurb:'Hạ gục Hỏa Long bảo vệ lâu đài'},
+  ...EXTRA_GAMES,
+];
+let chosenGames = [];   // chỉ số trong GAMES cho từng vòng của bài thi hiện tại
+const pickGames = () => { chosenGames = shuffle(GAMES.map((_,k)=>k)).slice(0,N_ROUNDS); };
+const RND = i => GAMES[chosenGames[i]] || GAMES[i];   // trò chơi của vòng i (chưa chọn thì dùng 3 trò mặc định)
+
 /* ===== Ngân hàng câu hỏi ===== */
 const EXAMS = [
   { name:'Đề số 1', sub:'Vòng trường', qs:QUESTIONS },
@@ -740,7 +752,8 @@ function setKeyHandler(fn){
 const setStage = html => { setKeyHandler(null); $('#stage').innerHTML = html; };
 
 function renderSteps(active){
-  $('#steps').innerHTML = ROUNDS.map((r,i)=>{
+  $('#steps').innerHTML = Array.from({length:N_ROUNDS},(_,i)=>{
+    const r = chosenGames.length ? RND(i) : {name:'Vòng '+(i+1), short:'Vòng '+(i+1)};
     const done = i < state.results.length;
     const isCur = i === active;
     return `<div class="step-wrap">
@@ -1118,7 +1131,8 @@ function makeScene(i, total){
 function playRound(b, qs){
   let n=0; const total=qs.length, per=ROUND_MAX/total;
   const results = Array(total).fill(null); // null | true | false
-  const scene = makeScene(cur.i, total); cur.scene = scene;
+  const g = RND(cur.i);
+  const scene = g.make ? g.make(total) : makeScene(g.base, total); cur.scene = scene;
   b.innerHTML = scene.html + '<div id="qa"></div>';
   const qa = $('#qa');
 
@@ -1247,7 +1261,7 @@ window.addEventListener('hashchange', () => {
 
 function showHome(){
   curTab='exam';
-  cur=null; state.total=0; state.results=[]; state.wrong=[]; state.log=[]; state.streak=0;
+  cur=null; state.total=0; state.results=[]; state.wrong=[]; state.log=[]; state.streak=0; chosenGames=[];
   stopExam(); $('#timer').style.display='none'; $('#timer').classList.remove('low');
   $('#barFill').style.width='100%'; $('#barFill').className='';
   updateScore(); updateStreak(); renderSteps(-1);
@@ -1271,14 +1285,15 @@ function showHome(){
       <div class="hero-art">${ICONS.trophy}</div>
     </div>
 
+    <div class="rounds-note">🎲 Mỗi vòng thi sẽ <b>chọn ngẫu nhiên</b> 1 trong ${GAMES.length} trò chơi dưới đây</div>
     <div class="rounds">
-      ${ROUNDS.map((r,i)=>`<div class="rinfo r${i}">
+      ${GAMES.map((r,i)=>`<div class="rinfo ${r.cls}">
         <div class="rinfo-top">
-          <span class="rinfo-num">Vòng ${i+1}</span>
-          <div class="rinfo-ico">${ICONS.roundSvg[i]}</div>
+          <span class="rinfo-num">Trò chơi ${i+1}</span>
+          <div class="rinfo-ico">${r.ico}</div>
         </div>
         <b>${r.name}</b>
-        <span>${i===0?'Leo lên đỉnh núi tuyết 1000m cắm cờ':i===1?'Bật Nitro tăng tốc vượt đối thủ về đích':'Hạ gục Hỏa Long bảo vệ lâu đài'}</span>
+        <span>${r.blurb}</span>
       </div>`).join('')}
     </div>
 
@@ -1361,16 +1376,16 @@ function showHome(){
   }
 
   document.querySelectorAll('.exam-btn').forEach(b=>b.onclick=()=>{ const nm=$('#name').value; selectExam(+b.dataset.e); showHome(); $('#name').value=nm; });
-  const startGame = () => { state.name = $('#name').value.trim() || 'Thí sinh'; try{ localStorage.setItem('tvo_name', state.name==='Thí sinh'?'':state.name); }catch(e){} state.log = []; state.plan = buildPlan(); introRound(0); };
+  const startGame = () => { state.name = $('#name').value.trim() || 'Thí sinh'; try{ localStorage.setItem('tvo_name', state.name==='Thí sinh'?'':state.name); }catch(e){} state.log = []; pickGames(); state.plan = buildPlan(); introRound(0); };
   $('#go').onclick = startGame;
   $('#name').onkeydown = e => { if(e.key==='Enter') startGame(); };
 }
 
 /* ===== Giới thiệu vòng ===== */
 function introRound(i){
-  const r=ROUNDS[i]; renderSteps(i);
+  const r=RND(i); renderSteps(i);
   setStage(`<div class="card intro-card">
-    <div class="intro-emblem r${i}">${ICONS.roundSvg[i].replace(/width="32" height="32"/,'width="62" height="62"')}</div>
+    <div class="intro-emblem ${r.cls}">${r.ico.replace(/width="32" height="32"/,'width="62" height="62"')}</div>
     <div class="intro-round-pill">Vòng ${i+1} / ${N_ROUNDS}</div>
     <h1>${r.name}</h1>
     <p class="intro-desc">${r.intro}</p>
@@ -1414,7 +1429,7 @@ function begin(i){
 function endRound(completed){
   if(!cur || cur.ended) return; cur.ended=true;
   cur.timers.forEach(t=>{clearTimeout(t);clearInterval(t);});
-  const i=cur.i, r=ROUNDS[i], n=state.plan[i].length;
+  const i=cur.i, r=RND(i), n=state.plan[i].length;
   const last = i===N_ROUNDS-1 || exam.over;
   const score = Math.min(ROUND_MAX, Math.round(cur.score));
   const summary = cur.scene.summary(cur.correct);
@@ -1500,7 +1515,7 @@ function showFinal(){
 
   const wb = $('#wrongBox');
   if(wb) typeset(wb);
-  $('#again').onclick = () => { state.total=0; state.results=[]; state.wrong=[]; state.log=[]; state.streak=0; cur=null; state.plan=buildPlan(); updateScore(); updateStreak(); introRound(0); };
+  $('#again').onclick = () => { state.total=0; state.results=[]; state.wrong=[]; state.log=[]; state.streak=0; cur=null; pickGames(); state.plan=buildPlan(); updateScore(); updateStreak(); introRound(0); };
   $('#home').onclick = showHome;
 }
 
