@@ -1,0 +1,10 @@
+function doPost(e) {
+  var d = JSON.parse(e.postData.contents);
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sh = ss.getSheets()[0];
+  if (sh.getLastRow() === 0) {
+    sh.appendRow(['Thời gian', 'Tên học sinh', 'Đề', 'Điểm', 'Tối đa', 'Số câu đúng', 'Tổng câu', 'Điểm 3 vòng', 'Các câu sai']);
+  }
+  sh.appendRow([d.time, d.name, d.exam, d.total, d.max, d.correct, d.n, d.rounds, d.wrong]);
+  return ContentService.createTextOutput('ok');
+}
