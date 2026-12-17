@@ -2898,3 +2898,6 @@ footer {
 .exam-btn.done b{color:#15803d}
 .exam-btn.done span{color:#15803d;font-weight:700}
 .exam-btn.done.on{border-color:#16a34a;box-shadow:0 0 0 3px rgba(22,163,74,.2)}
+
+/* Ẩn thanh Vòng 1-2-3 trên đầu trang */
+#steps{display:none !important}
