@@ -2888,3 +2888,13 @@ footer {
 .gx-block{height:var(--bh);border-radius:4px;border:2px solid rgba(15,23,42,.25);box-shadow:inset 0 -3px 0 rgba(0,0,0,.12);animation:gxDrop .45s ease-out}
 @keyframes gxDrop{from{transform:translateY(-90px);opacity:0}to{transform:none;opacity:1}}
 .gx-flag{font-size:26px;line-height:1;margin-bottom:-2px;animation:gxHop .9s ease infinite}
+
+/* Danh sách đề gọn + đánh dấu đề đã làm */
+.exam-btns{grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}
+.exam-btn{padding:8px 10px;border-radius:12px;min-height:50px;justify-content:center}
+.exam-btn b{font-size:14.5px}
+.exam-btn span{font-size:11.5px;min-height:14px}
+.exam-btn.done{background:#ecfdf5;border-color:#86efac}
+.exam-btn.done b{color:#15803d}
+.exam-btn.done span{color:#15803d;font-weight:700}
+.exam-btn.done.on{border-color:#16a34a;box-shadow:0 0 0 3px rgba(22,163,74,.2)}

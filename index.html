@@ -1289,7 +1289,7 @@ function showHome(){
 
     <div class="exam-pick">
       <div class="exam-pick-title">Chọn đề thi</div>
-      <div class="exam-btns">${EXAMS.map((e,i)=>`<button class="exam-btn ${i===examIdx?'on':''}" data-e="${i}"><b>${esc(e.name)}</b>${e.custom?`<span>${esc(e.sub)}</span>`:''}</button>`).join('')}</div>
+      <div class="exam-btns">${EXAMS.map((e,i)=>`<button class="exam-btn ${i===examIdx?'on':''}" data-e="${i}" data-n="${esc(e.name)}"><b>${esc(e.name)}</b><span class="eb-st">${e.custom?esc(e.sub):''}</span></button>`).join('')}</div>
     </div>
 
     ${ADMIN ? `<div class="bank" id="dropZone">
@@ -1365,6 +1365,14 @@ function showHome(){
     dz.ondrop = e => { e.preventDefault(); dz.classList.remove('dragover'); handleFile(e.dataTransfer.files[0]); };
   }
 
+  const markDone = () => {
+    const nm = ($('#name').value||'').trim().toLowerCase();
+    const best = {};
+    if(nm) loadHist().forEach(a=>{ if((a.name||'').trim().toLowerCase()===nm) best[a.exam]=Math.max(best[a.exam]||0, a.total); });
+    document.querySelectorAll('.exam-btn').forEach(b=>{ const v=best[b.dataset.n], done=v!==undefined; b.classList.toggle('done',done);
+      if(!EXAMS[+b.dataset.e].custom) b.querySelector('.eb-st').textContent = done ? `✓ Đã làm · ${v} đ` : ''; });
+  };
+  markDone(); $('#name').addEventListener('input', markDone);
   document.querySelectorAll('.exam-btn').forEach(b=>b.onclick=()=>{ const nm=$('#name').value; selectExam(+b.dataset.e); showHome(); $('#name').value=nm; });
   const startGame = () => { state.name = $('#name').value.trim() || 'Thí sinh'; try{ localStorage.setItem('tvo_name', state.name==='Thí sinh'?'':state.name); }catch(e){} state.log = []; pickGames(); state.plan = buildPlan(); introRound(0); };
   $('#go').onclick = startGame;
