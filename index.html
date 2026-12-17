@@ -1286,17 +1286,6 @@ function showHome(){
       <div class="hero-art">${ICONS.trophy}</div>
     </div>
 
-    <div class="rounds-note">🎲 Mỗi vòng thi sẽ <b>chọn ngẫu nhiên</b> 1 trong ${GAMES.length} trò chơi dưới đây</div>
-    <div class="rounds">
-      ${GAMES.map((r,i)=>`<div class="rinfo ${r.cls}">
-        <div class="rinfo-top">
-          <span class="rinfo-num">Trò chơi ${i+1}</span>
-          <div class="rinfo-ico">${r.ico}</div>
-        </div>
-        <b>${r.name}</b>
-        <span>${r.blurb}</span>
-      </div>`).join('')}
-    </div>
 
     <div class="exam-pick">
       <div class="exam-pick-title">Chọn đề thi</div>
