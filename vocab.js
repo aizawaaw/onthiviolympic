@@ -7,6 +7,8 @@ const VOCAB_GROUPS = {
   c2:'Chương 2 · Số thực',
   c3:'Chương 3 · Góc & đường thẳng song song',
   kw:'Từ khóa trong đề bài',
+  c4:'Chương 4 · Thu thập & biểu diễn dữ liệu',
+  c5:'Chương 5 · Tam giác bằng nhau (c.g.c, g.c.g)',
 };
 const VOCAB_RAW = [
 /* ---- Ôn lớp 6 ---- */
@@ -318,6 +320,41 @@ const VOCAB_RAW = [
 ['kw','heads and legs','đầu và chân','36 heads and 100 legs.'],
 ['kw','score / points','điểm số','A correct answer scores 5 points.'],
 ['kw','a test has … questions','bài kiểm tra có … câu','A test has 20 questions.'],
+/* ---- Chương 4: Thu thập và biểu diễn dữ liệu ---- */
+['c4','data','dữ liệu','The data are numbers, so they are quantitative.'],
+['c4','collect (data)','thu thập (dữ liệu)','We collect data by asking our classmates.'],
+['c4','survey; questionnaire','cuộc khảo sát; phiếu hỏi','Class 7A made a survey about favourite sports.'],
+['c4','quantitative (numerical) data','dữ liệu định lượng (là số)','Heights and scores are quantitative data.'],
+['c4','qualitative (categorical) data','dữ liệu định tính (không là số)','Favourite colour is qualitative data.'],
+['c4','ordinal data','dữ liệu có thể sắp thứ tự','poor < good < excellent are ordinal data.'],
+['c4','sample','mẫu (nhóm được hỏi)','We asked a sample of 30 out of 600 students.'],
+['c4','representative','mang tính đại diện','The sample must be representative of the whole school.'],
+['c4','reasonable; unreasonable','hợp lí; không hợp lí','The data are unreasonable because the total is 110%.'],
+['c4','frequency table','bảng thống kê (bảng tần số)','Put the results in a frequency table.'],
+['c4','bar chart (column chart)','biểu đồ cột','The height of each bar shows the number of students.'],
+['c4','pie chart','biểu đồ hình quạt tròn','A pie chart shows the parts of one whole.'],
+['c4','sector','hình quạt','Mangoes make up the biggest sector.'],
+['c4','central angle','góc ở tâm','25% of the circle has a central angle of 90°.'],
+['c4','line graph','biểu đồ đoạn thẳng','A line graph shows changes over time.'],
+['c4','per cent (%)','phần trăm','35% is read thirty-five per cent.'],
+['c4','increase','tăng','The temperature increased by 3°C.'],
+['c4','decrease','giảm','The number of books decreased from 35 to 30.'],
+['c4','trend','xu hướng','The trend is going up.'],
+/* ---- Chương 5: Tam giác bằng nhau ---- */
+['c5','congruent','bằng nhau (hai hình)','Triangle ABC is congruent to triangle DEF.'],
+['c5','corresponding sides','các cạnh tương ứng','AB and DE are corresponding sides.'],
+['c5','included angle','góc xen giữa (hai cạnh)','Angle B is the included angle of AB and BC.'],
+['c5','included side','cạnh xen giữa (hai góc)','BC is the included side of angles B and C.'],
+['c5','adjacent','kề','Angles B and C are adjacent to side BC.'],
+['c5','Side–Angle–Side (SAS)','cạnh – góc – cạnh (c.g.c)','Triangles are congruent by SAS.'],
+['c5','Angle–Side–Angle (ASA)','góc – cạnh – góc (g.c.g)','Triangles are congruent by ASA.'],
+['c5','Angle–Angle–Angle (AAA)','góc – góc – góc (g.g.g): không phải trường hợp bằng nhau','AAA is not a congruence test.'],
+['c5','criterion (plural: criteria)','trường hợp (dấu hiệu) bằng nhau','SAS is a congruence criterion.'],
+['c5','leg','cạnh góc vuông','The two legs of a right triangle are equal.'],
+['c5','hypotenuse','cạnh huyền','The hypotenuse is opposite the right angle.'],
+['c5','similar','đồng dạng (cùng hình dạng)','Two equilateral triangles are similar but not congruent.'],
+['c5','Therefore … (⇒)','Do đó …','Therefore triangle ABC = triangle DEF (SAS).'],
+['c5','Consider triangles … and …','Xét tam giác … và …','Consider triangles OAC and OBD.'],
 ];
 const VOCAB = VOCAB_RAW.map(([g,en,vi,ex])=>({g,en,vi,ex}));
 
