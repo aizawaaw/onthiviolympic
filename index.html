@@ -66,6 +66,7 @@
 <script src="questions5.js"></script>
 <script src="questions6.js"></script>
 <script src="questions7.js"></script>
+<script src="questions8.js"></script>
 <script src="solutions.js"></script>
 <script src="games.js"></script>
 <script src="levels.js"></script><script>
@@ -605,6 +606,9 @@ const EXAMS = [
   { name:'Đề số 7', sub:'', qs:QUESTIONS_7 },
   { name:'Đề số 8', sub:'', qs:QUESTIONS_8 },
   { name:'Đề số 9', sub:'', qs:QUESTIONS_9 },
+  { name:'Thành phố 1', sub:'', qs:QUESTIONS_C1, city:true },
+  { name:'Thành phố 2', sub:'', qs:QUESTIONS_C2, city:true },
+  { name:'Thành phố 3', sub:'', qs:QUESTIONS_C3, city:true },
 ];
 let examIdx = 0, BANK = EXAMS[0].qs, bankName = EXAMS[0].name;
 function selectExam(i){
@@ -1289,7 +1293,9 @@ function showHome(){
 
     <div class="exam-pick">
       <div class="exam-pick-title">Chọn đề thi</div>
-      <div class="exam-btns">${EXAMS.map((e,i)=>`<button class="exam-btn ${i===examIdx?'on':''}" data-e="${i}" data-n="${esc(e.name)}"><b>${esc(e.name)}</b><span class="eb-st">${e.custom?esc(e.sub):''}</span></button>`).join('')}</div>
+      <div class="exam-btns">${EXAMS.filter(e=>!e.city).map(e=>{const i=EXAMS.indexOf(e);return `<button class="exam-btn ${i===examIdx?'on':''}" data-e="${i}" data-n="${esc(e.name)}"><b>${esc(e.name)}</b><span class="eb-st">${e.custom?esc(e.sub):''}</span></button>`}).join('')}</div>
+      <div class="exam-pick-title" style="margin-top:14px">🏙️ Ôn thi vòng thành phố</div>
+      <div class="exam-btns">${EXAMS.filter(e=>e.city).map(e=>{const i=EXAMS.indexOf(e);return `<button class="exam-btn ${i===examIdx?'on':''}" data-e="${i}" data-n="${esc(e.name)}"><b>${esc(e.name)}</b><span class="eb-st">${e.custom?esc(e.sub):''}</span></button>`}).join('')}</div>
     </div>
 
     ${ADMIN ? `<div class="bank" id="dropZone">
