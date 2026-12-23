@@ -5,24 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Violympic – Đấu trường Toán học</title>
 <link rel="stylesheet" href="katex/katex.min.css">
-<link rel="stylesheet" href="styles.css">
+<meta name="theme-color" content="#26236b">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="scenes.css?v=20261223">
+<link rel="stylesheet" href="styles.css?v=20261223">
 </head>
 <body>
-<div class="bg-deco" aria-hidden="true">
-  <div class="bg-orb orb1"></div>
-  <div class="bg-orb orb2"></div>
-  <div class="bg-orb orb3"></div>
-  <span class="math-sym" style="left:6%;top:18%;font-size:64px;animation-delay:-2s">π</span>
-  <span class="math-sym" style="right:8%;top:22%;font-size:56px;animation-delay:-6s">∑</span>
-  <span class="math-sym" style="left:11%;bottom:16%;font-size:52px;animation-delay:-10s">√</span>
-  <span class="math-sym" style="right:10%;bottom:20%;font-size:66px;animation-delay:-4s">∞</span>
-  <span class="math-sym" style="left:48%;top:12%;font-size:44px;animation-delay:-8s">△</span>
-  <span class="math-sym" style="left:32%;bottom:10%;font-size:46px;animation-delay:-13s">∠</span>
-</div>
-
 <header>
   <div class="header-inner">
-    <div class="logo" id="homeLogo" title="Về trang chủ">
+    <button class="logo" id="homeLogo" type="button" aria-label="Violympic, về trang chủ">
       <div class="logo-mark" aria-hidden="true">
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
           <path d="M7 4h10v5a5 5 0 0 1-10 0V4Z" fill="#fff"/>
@@ -30,25 +21,24 @@
           <path d="M12 14v4M8.5 20h7a1 1 0 0 0-1-1h-5a1 1 0 0 0-1 1Z" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
-      <div class="logo-text">
-        <span>Violympic</span>
-        <span class="logo-sub">Đấu trường Toán học</span>
-      </div>
-    </div>
+      <span class="logo-text">Violympic</span>
+    </button>
+
+    <nav id="tabs" aria-label="Chọn chế độ">
+      <button class="tab on" data-t="exam"><svg></svg><span>Thi đấu</span></button>
+      <button class="tab" data-t="vocab"><svg></svg><span>Từ vựng</span></button>
+      <button class="tab" data-t="hist"><svg></svg><span>Bài đã làm</span></button>
+    </nav>
 
     <div class="steps" id="steps"></div>
 
     <div class="hud">
-      <div class="pill streak-pill" id="streak" style="display:none" title="Chuỗi trả lời đúng liên tiếp">🔥 0</div>
-      <div class="pill timer-pill" id="timer" style="display:none">⏱ 30:00</div>
-      <div class="pill" id="score">⭐ 0</div>
-      <button class="icon-btn" id="mute" title="Bật/tắt âm thanh" aria-label="Bật hoặc tắt âm thanh">🔊</button>
+      <div class="pill streak-pill" id="streak" style="display:none" title="Chuỗi trả lời đúng liên tiếp"></div>
+      <div class="pill timer-pill" id="timer" style="display:none"></div>
+      <div class="pill" id="score" hidden></div>
+      <button class="icon-btn" id="mute" title="Bật/tắt âm thanh" aria-label="Bật hoặc tắt âm thanh"></button>
     </div>
   </div>
-  <nav id="tabs" aria-label="Chọn chế độ">
-    <button class="tab on" data-t="exam">📝 Thi đấu</button>
-    <button class="tab" data-t="vocab">📚 Ôn từ vựng</button>
-    <button class="tab" data-t="hist">🗂 Bài đã làm</button>  </nav>
   <div id="bar"><i id="barFill"></i></div>
 </header>
 
@@ -58,18 +48,20 @@
 
 <script src="katex/katex.min.js"></script>
 <script src="katex/auto-render.min.js"></script>
-<script src="config.js"></script>
-<script src="questions.js"></script>
-<script src="questions2.js"></script>
-<script src="questions3.js"></script>
-<script src="questions4.js"></script>
-<script src="questions5.js"></script>
-<script src="questions6.js"></script>
-<script src="questions7.js"></script>
-<script src="questions8.js"></script>
-<script src="solutions.js"></script>
-<script src="games.js"></script>
-<script src="levels.js"></script><script>
+<script src="icons.js?v=20261223"></script>
+<script src="config.js?v=20261223"></script>
+<script src="questions.js?v=20261223"></script>
+<script src="questions2.js?v=20261223"></script>
+<script src="questions3.js?v=20261223"></script>
+<script src="questions4.js?v=20261223"></script>
+<script src="questions5.js?v=20261223"></script>
+<script src="questions6.js?v=20261223"></script>
+<script src="questions7.js?v=20261223"></script>
+<script src="questions8.js?v=20261223"></script>
+<script src="solutions.js?v=20261223"></script>
+<script src="games.js?v=20261223"></script>
+<script src="levels.js?v=20261223"></script>
+<script>
 /* ===== Tiện ích ===== */
 const $ = s => document.querySelector(s);
 const rnd = (a,b) => Math.floor(Math.random()*(b-a+1))+a;
@@ -128,8 +120,10 @@ function sfxFanfare(){
 }
 $('#mute').onclick = () => {
   muted = !muted;
-  $('#mute').textContent = muted ? '🔇' : '🔊';
+  $('#mute').innerHTML = ic(muted?'mute':'sound');
 };
+$('#mute').innerHTML = ic('sound');
+document.querySelectorAll('.tab').forEach(b=>{ b.querySelector('svg').outerHTML = ic({exam:'pencil',vocab:'book',hist:'history'}[b.dataset.t],18); });
 
 /* ===== Đồ họa SVG dùng chung ===== */
 const ICONS = {
@@ -773,7 +767,8 @@ function renderSteps(active){
 
 function updateScore(bump=false){
   const el = $('#score');
-  el.textContent = '⭐ ' + (state.total + (cur&&!cur.ended ? Math.round(cur.score) : 0));
+  el.innerHTML = ic('star',16) + '<span>' + (state.total + (cur&&!cur.ended ? Math.round(cur.score) : 0)) + '</span>';
+  el.hidden = curTab!=='exam' || !(cur || state.results.length);
   if(bump){ el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); }
 }
 
@@ -781,7 +776,7 @@ function updateStreak(){
   const el = $('#streak');
   if(state.streak >= 2){
     el.style.display = '';
-    el.textContent = '🔥 ' + state.streak;
+    el.innerHTML = ic('flame',16) + '<span>' + state.streak + '</span>';
     el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump');
   } else {
     el.style.display = 'none';
@@ -814,7 +809,7 @@ function startExam(){
   exam.tick = setInterval(()=>{
     const ms = Math.max(0, exam.end-Date.now());
     exam.left = Math.ceil(ms/1000);
-    $('#timer').textContent = '⏱ '+fmt(exam.left);
+    $('#timer').innerHTML = ic('clock',16)+'<span>'+fmt(exam.left)+'</span>';
     $('#timer').classList.toggle('low', exam.left<=60);
     const pct = ms/(EXAM_TIME*1000)*100;
     const bf = $('#barFill');
@@ -1164,10 +1159,10 @@ function playRound(b, qs){
         ? `<div class="opts">${q.opts.map((o,i)=>`<button class="opt" data-k="${'ABCD'[i]}"><b>${'ABCD'[i]}</b><span class="opt-text">${o}</span></button>`).join('')}</div>
            <div class="kbd-hint">Mẹo: Nhấn phím <kbd>A</kbd> <kbd>B</kbd> <kbd>C</kbd> <kbd>D</kbd> hoặc <kbd>1</kbd>–<kbd>4</kbd> để chọn nhanh</div>`
         : `<div class="fill-wrap">
-             <input class="ans" id="ans" type="text" autocomplete="off" placeholder="Nhập đáp án...">
+             <input class="ans" id="ans" type="text" autocomplete="off" placeholder="Đáp án" aria-label="Nhập đáp án">
              <div class="fill-hint">Chấp nhận số nguyên <code>7</code>, thập phân <code>2.5</code>, hoặc phân số <code>-1/2026</code></div>
              <div class="row" style="justify-content:center;margin:8px 0 0">
-               <button class="btn" id="ok">Trả lời ✓</button>
+               <button class="btn" id="ok">Trả lời</button>
                <button class="btn alt" id="skip">Bỏ qua</button>
              </div>
            </div>`}
@@ -1188,7 +1183,7 @@ function playRound(b, qs){
         sfxCorrect(state.streak);
       } else {
         state.streak = 0;
-        pop('✘', '#ef4444', ev);
+        pop('+0', '#dc2626', ev);
         sfxWrong();
         const ansLabel = isMc ? `${q.ans}. ${q.opts['ABCD'.indexOf(q.ans)]||''}` : esc(q.ans);
         const givenLabel = isMc && /^[A-D]$/.test(given) ? `${given}. ${q.opts['ABCD'.indexOf(given)]||''}` : esc(given);
@@ -1200,7 +1195,7 @@ function playRound(b, qs){
       const pts = Math.round(qp*10)/10;
       const ansShow = isMc ? `${q.ans} (${q.opts['ABCD'.indexOf(q.ans)]||''})` : esc(q.ans);
       const fbSlot = $('#fbSlot');
-      fbSlot.innerHTML = `<div class="fb ${ok?'ok':'bad'}">${ok ? `✔ Chính xác! +${pts} điểm` : `✘ Chưa đúng — Đáp án đúng: ${ansShow}`}</div>`;
+      fbSlot.innerHTML = `<div class="fb ${ok?'ok':'bad'}">${ok ? `${ic('check',18)}<span>Chính xác! +${pts} điểm</span>` : `${ic('x',18)}<span>Chưa đúng. Đáp án đúng: ${ansShow}</span>`}</div>`;
       if(!ok) typeset(fbSlot);
       later(next, ok ? 850 : 1550);
     };
@@ -1274,72 +1269,62 @@ function showHome(){
   const lb = loadLB();
   const totalQ = Math.min(PER_ROUND_MAX, Math.floor(BANK.length/N_ROUNDS))*N_ROUNDS;
 
-  setStage(`<div class="card">
-    <div class="hero">
-      <div class="hero-copy">
-        <div class="hero-badge">✨ Luyện thi Olympic Toán học</div>
-        <h1>Chào mừng đến Violympic!</h1>
-        <p>Chinh phục 3 đấu trường thú vị để giành điểm tối đa. Cẩn thận từng bước tính và về đích thật nhanh nhé!</p>
-        <div class="hero-chips">
-          <span class="chip">🎮 ${N_ROUNDS} vòng chơi</span>
-          <span class="chip">📝 ${totalQ} câu hỏi</span>
-          <span class="chip">🏆 Tối đa ${ROUND_MAX*N_ROUNDS} điểm</span>
-          <span class="chip">⏱ 30 phút</span>
-        </div>
-      </div>
-      <div class="hero-art">${ICONS.trophy}</div>
-    </div>
+  const tile = e => { const i=EXAMS.indexOf(e); return `<button class="exam-btn" type="button" data-e="${i}" data-n="${esc(e.name)}"><b>${esc(e.name)}</b><span class="eb-st">${e.custom?esc(e.sub):''}</span></button>`; };
+  setStage(`<div class="home">
+    <div class="home-main">
+      <h1>Chào mừng đến Violympic!</h1>
+      <p class="lead">Chọn một đề, nhập tên rồi bắt đầu. Mỗi bài gồm ${N_ROUNDS} vòng chơi, tính cẩn thận từng bước và về đích thật nhanh nhé!</p>
 
-
-    <div class="exam-pick">
-      <div class="exam-pick-title">Chọn đề thi</div>
-      <div class="exam-btns">${EXAMS.filter(e=>!e.city).map(e=>{const i=EXAMS.indexOf(e);return `<button class="exam-btn ${i===examIdx?'on':''}" data-e="${i}" data-n="${esc(e.name)}"><b>${esc(e.name)}</b><span class="eb-st">${e.custom?esc(e.sub):''}</span></button>`}).join('')}</div>
-      <div class="exam-pick-title" style="margin-top:14px">🏙️ Ôn thi vòng thành phố</div>
-      <div class="exam-btns">${EXAMS.filter(e=>e.city).map(e=>{const i=EXAMS.indexOf(e);return `<button class="exam-btn ${i===examIdx?'on':''}" data-e="${i}" data-n="${esc(e.name)}"><b>${esc(e.name)}</b><span class="eb-st">${e.custom?esc(e.sub):''}</span></button>`}).join('')}</div>
-    </div>
+      <section class="exam-pick">
+        <h2>Đề luyện tập</h2>
+        <div class="exam-btns">${EXAMS.filter(e=>!e.city).map(tile).join('')}</div>
+        <h2>Ôn thi vòng thành phố</h2>
+        <div class="exam-btns city">${EXAMS.filter(e=>e.city).map(tile).join('')}</div>
+      </section>
 
     ${ADMIN ? `<div class="bank" id="dropZone">
       <div class="bank-head">
-        <b>🔧 Chế độ giáo viên</b>
+        <b>Chế độ giáo viên</b>
         <a href="#" id="exitadmin">Thoát chế độ GV</a>
       </div>
       <div id="binfo" style="font-size:14px;color:var(--ink-soft)">${bankInfo()}</div>
       <div class="row" style="margin-bottom:6px">
-        <button class="btn sm" id="load">📂 Nạp đề từ file</button>
-        <button class="btn alt sm" id="tpl">⬇ Tải file mẫu (.csv)</button>
-        <button class="btn alt sm" id="reset">↺ Dùng đề mặc định</button>
+        <button class="btn sm" id="load">${ic('upload',16)} Nạp đề từ file</button>
+        <button class="btn alt sm" id="tpl">${ic('download',16)} Tải file mẫu (.csv)</button>
+        <button class="btn alt sm" id="reset">${ic('redo',16)} Dùng đề mặc định</button>
         <input type="file" id="file" accept=".csv,.json,.txt,text/csv,application/json" hidden>
       </div>
       <div class="msg" id="imsg"></div>
       <div class="muted" style="font-size:12px">Kéo thả hoặc chọn file .csv (UTF-8) / .json. Cột: type (mc/fill), q, A, B, C, D, ans. Công thức viết trong $...$.</div>
     </div>` : ''}
 
-    <div class="start-panel">
-      <div class="input-wrap">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/>
-        </svg>
-        <input type="text" id="name" placeholder="Nhập tên thí sinh của bạn..." maxlength="24" value="${esc(state.name==='Thí sinh'?'':state.name)}">
-      </div>
-      <button class="btn gold lg" id="go">Bắt đầu thi ▶</button>
+      <section class="lb-box">
+        <h2>Bảng xếp hạng</h2>
+        ${lb.length
+          ? `<table class="lb-table">
+              <thead><tr><th>Hạng</th><th>Thí sinh</th><th>Điểm</th></tr></thead>
+              <tbody>${lb.map((e,i)=>`<tr class="${i<3?'rank-'+(i+1):''}">
+                <td><span class="rank-badge">${i+1}</span></td>
+                <td>${esc(e.name)}</td>
+                <td>${e.score} / ${ROUND_MAX*N_ROUNDS}</td>
+              </tr>`).join('')}</tbody>
+            </table>`
+          : '<p class="empty-lb">Chưa có kỷ lục nào. Hãy là người đầu tiên ghi tên lên bảng vàng!</p>'}
+      </section>
     </div>
 
-    <div class="lb-box">
-      <div class="lb-head">
-        <h2 style="margin:0">🏅 Bảng xếp hạng</h2>
-        ${lb.length ? `<span class="muted" style="font-size:13px">Top ${lb.length} cao thủ</span>` : ''}
-      </div>
-      ${lb.length
-        ? `<table class="lb-table">
-            <thead><tr><th>Hạng</th><th>Thí sinh</th><th style="text-align:right">Điểm số</th></tr></thead>
-            <tbody>${lb.map((e,i)=>`<tr class="${i<3?'rank-'+(i+1):''}">
-              <td><span class="rank-badge">${i===0?'🥇':i===1?'🥈':i===2?'🥉':i+1}</span></td>
-              <td>${esc(e.name)}</td>
-              <td>${e.score} / ${ROUND_MAX*N_ROUNDS}</td>
-            </tr>`).join('')}</tbody>
-          </table>`
-        : '<div class="empty-lb">Chưa có kỷ lục nào. Hãy là người đầu tiên ghi tên lên bảng vàng! 🌟</div>'}
-    </div>
+    <aside class="start-panel" aria-label="Bắt đầu thi">
+      <div class="sp-top"><h2 id="spName">${esc(bankName)}</h2><div class="sp-art">${ICONS.trophy}</div></div>
+      <ul class="sp-facts">
+        <li>${ic('pencil',18)}<span><b id="spQ">${totalQ}</b> câu hỏi</span></li>
+        <li>${ic('flag',18)}<span><b>${N_ROUNDS}</b> vòng chơi</span></li>
+        <li>${ic('clock',18)}<span><b>30</b> phút</span></li>
+        <li>${ic('star',18)}<span>Tối đa <b>${ROUND_MAX*N_ROUNDS}</b> điểm</span></li>
+      </ul>
+      <label for="name">Tên thí sinh</label>
+      <input type="text" id="name" placeholder="Ví dụ: Minh An 7A" maxlength="24" autocomplete="off" value="${esc(state.name==='Thí sinh'?'':state.name)}">
+      <button class="btn gold lg" id="go">Bắt đầu thi ${ic('right')}</button>
+    </aside>
   </div>`);
 
   const msg=(t,ok)=>{ const m=$('#imsg'); if(!m) return; m.textContent=t; m.className='msg '+(ok?'ok':'bad'); };
@@ -1350,8 +1335,8 @@ function showHome(){
       try{
         const r=importText(rd.result, f.name);
         $('#binfo').innerHTML=bankInfo();
-        msg(`✔ Đã nạp ${r.n} câu hỏi.`+(r.errs.length?`\n⚠ Bỏ qua ${r.errs.length} dòng lỗi:\n`+r.errs.slice(0,5).join('\n'):''), true);
-      }catch(err){ msg('✘ '+err.message, false); }
+        msg(`Đã nạp ${r.n} câu hỏi.`+(r.errs.length?`\nBỏ qua ${r.errs.length} dòng lỗi:\n`+r.errs.slice(0,5).join('\n'):''), true);
+      }catch(err){ msg(err.message, false); }
     };
     rd.readAsText(f,'utf-8');
   };
@@ -1376,10 +1361,18 @@ function showHome(){
     const best = {};
     if(nm) loadHist().forEach(a=>{ if((a.name||'').trim().toLowerCase()===nm) best[a.exam]=Math.max(best[a.exam]||0, a.total); });
     document.querySelectorAll('.exam-btn').forEach(b=>{ const v=best[b.dataset.n], done=v!==undefined; b.classList.toggle('done',done);
-      if(!EXAMS[+b.dataset.e].custom) b.querySelector('.eb-st').textContent = done ? `✓ Đã làm · ${v} đ` : ''; });
+      if(!EXAMS[+b.dataset.e].custom) b.querySelector('.eb-st').innerHTML = done ? `${ic('check',14)} ${v} điểm` : '';
+      b.setAttribute('aria-label', b.dataset.n + (done?`, đã làm, cao nhất ${v} điểm`:'')); });
   };
+  const markPick = () => {
+    document.querySelectorAll('.exam-btn').forEach(b=>{ const on=+b.dataset.e===examIdx; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); });
+    $('#spName').textContent = bankName;
+    $('#spQ').textContent = Math.min(PER_ROUND_MAX, Math.floor(BANK.length/N_ROUNDS))*N_ROUNDS;
+    if(ADMIN) $('#binfo').innerHTML = bankInfo();
+  };
+  markPick();
   markDone(); $('#name').addEventListener('input', markDone);
-  document.querySelectorAll('.exam-btn').forEach(b=>b.onclick=()=>{ const nm=$('#name').value; selectExam(+b.dataset.e); showHome(); $('#name').value=nm; });
+  document.querySelectorAll('.exam-btn').forEach(b=>b.onclick=()=>{ selectExam(+b.dataset.e); markPick(); });
   const startGame = () => { state.name = $('#name').value.trim() || 'Thí sinh'; try{ localStorage.setItem('tvo_name', state.name==='Thí sinh'?'':state.name); }catch(e){} state.log = []; pickGames(); state.plan = buildPlan(); introRound(0); };
   $('#go').onclick = startGame;
   $('#name').onkeydown = e => { if(e.key==='Enter') startGame(); };
@@ -1390,16 +1383,15 @@ function introRound(i){
   const r=RND(i); renderSteps(i);
   setStage(`<div class="card intro-card">
     <div class="intro-emblem ${r.cls}">${r.ico.replace(/width="32" height="32"/,'width="62" height="62"')}</div>
-    <div class="intro-round-pill">Vòng ${i+1} / ${N_ROUNDS}</div>
-    <h1>${r.name}</h1>
+    <h1>Vòng ${i+1}/${N_ROUNDS}: ${r.name}</h1>
     <p class="intro-desc">${r.intro}</p>
     <div class="stat-pills">
-      <span class="stat-pill">📝 ${state.plan[i].length} câu hỏi</span>
-      <span class="stat-pill">⭐ Tối đa ${ROUND_MAX} điểm</span>
-      <span class="stat-pill">🛡️ Không trừ điểm khi sai</span>
+      <span class="stat-pill">${ic('pencil',18)} ${state.plan[i].length} câu hỏi</span>
+      <span class="stat-pill">${ic('star',18)} Tối đa ${ROUND_MAX} điểm</span>
+      <span class="stat-pill">${ic('shield',18)} Không trừ điểm khi sai</span>
     </div>
     <p class="muted" style="font-size:14px;margin-bottom:22px">${i===0 ? 'Đồng hồ <b>30 phút</b> của cả bài thi sẽ bắt đầu đếm ngược ngay khi vòng 1 mở màn.' : 'Đồng hồ 30 phút của cả bài thi vẫn đang tiếp tục chạy.'}</p>
-    <button class="btn gold lg" id="start">Sẵn sàng! ▶</button>
+    <button class="btn gold lg" id="start">Sẵn sàng! ${ic('right')}</button>
   </div>`);
   $('#start').onclick = () => countdown(i);
   setKeyHandler(e => { if(e.key==='Enter'){ e.preventDefault(); countdown(i); } });
@@ -1455,7 +1447,7 @@ function endRound(completed){
       <div class="stat-card"><small>Độ chính xác</small><strong>${Math.round(ratio*100)}%</strong></div>
       <div class="stat-card"><small>Tổng điểm</small><strong style="color:var(--pri)">${state.total}</strong></div>
     </div>
-    <button class="btn gold lg" id="nx">${last?'Xem bảng tổng kết 🏁':'Vòng tiếp theo ▶'}</button>
+    <button class="btn gold lg" id="nx">${(last?'Xem bảng tổng kết ':'Vòng tiếp theo ')+ic(last?'flag':'right')}</button>
   </div>`);
   $('#nx').onclick = () => last ? showFinal() : introRound(i+1);
   setKeyHandler(e => { if(e.key==='Enter'){ e.preventDefault(); last ? showFinal() : introRound(i+1); } });
@@ -1466,19 +1458,18 @@ function showFinal(){
   renderSteps(-1); stopExam(); $('#timer').style.display='none'; $('#timer').classList.remove('low');
   state.streak = 0; updateStreak();
   const t = state.total, max = ROUND_MAX*N_ROUNDS;
-  const [badge,title] = t>=max*.9?['🏆','Quán quân Olympic!']
-                      : t>=max*.65?['🥈','Á quân xuất sắc!']
-                      : t>=max*.4?['🥉','Giải ba – Cố gắng tốt!']
-                      : ['🎖️','Hãy luyện tập thêm nhé!'];
+  const [badge,title] = t>=max*.9?['gold','Quán quân Olympic!']
+                      : t>=max*.65?['silver','Á quân xuất sắc!']
+                      : t>=max*.4?['bronze','Giải ba, cố gắng tốt!']
+                      : ['plain','Hãy luyện tập thêm nhé!'];
   const lb = loadLB(); lb.push({name:state.name, score:t, at:Date.now()}); lb.sort((a,b)=>b.score-a.score);
   try{ localStorage.setItem('tvo_lb', JSON.stringify(lb.slice(0,10))); }catch(e){}
   const saved = saveAttempt();
   if(t >= max*0.6){ confetti(64); sfxFanfare(); }
 
   setStage(`<div class="card center">
-    <div style="font-size:66px;line-height:1.1;margin-bottom:6px">${badge}</div>
-    <div class="intro-round-pill">Tổng kết bài thi</div>
-    <h1>${esc(state.name)} – ${title}</h1>
+    <div class="result-mark ${badge}">${ic(badge==='gold'?'trophy':'medal',44)}</div>
+    <h1>${esc(state.name)}: ${title}</h1>
     <div class="big">${t} / ${max}</div>
 
     <table class="res-table">
@@ -1497,22 +1488,22 @@ function showFinal(){
     </table>
 
     ${state.wrong.length ? `<div class="wrong-box" id="wrongBox">
-      <h2>📌 Xem lại ${state.wrong.length} câu làm chưa đúng</h2>
+      <h2>Xem lại ${state.wrong.length} câu làm chưa đúng</h2>
       <ul class="wrong-list">
         ${state.wrong.map(w=>`<li class="wrong-item">
-          <div class="wrong-q"><b>Câu ${w.id} (Vòng ${w.round}):</b> ${w.q}</div>
+          <div class="wrong-q"><b>Vòng ${w.round}, câu ${qNo(state.log,w)}:</b> ${w.q}</div>
           <div class="wrong-meta">
             <span class="badge-given">Bạn chọn: ${w.given}</span>
             <span class="badge-ans">Đáp án đúng: ${w.ans}</span>
           </div>
-          ${w.sol?`<div class="sol"><b>💡 Hướng dẫn giải:</b> ${w.sol}</div>`:''}
+          ${w.sol?`<div class="sol"><b>${ic('bulb',16)} Hướng dẫn giải:</b> ${w.sol}</div>`:''}
         </li>`).join('')}
       </ul>
-    </div>` : '<div class="summary-banner" style="background:var(--ok-soft);color:var(--ok-dark);border-color:#6ee7b7">🌟 Hoàn hảo! Bạn không sai câu nào!</div>'}
+    </div>` : '<div class="summary-banner perfect">Hoàn hảo! Bạn không sai câu nào!</div>'}
 
-    <div class="save-note">${saved ? '💾 Đã lưu bài làm vào máy này. Xem lại ở tab “🗂 Bài đã làm”.' : '⚠ Không lưu được bài làm (bộ nhớ trình duyệt đầy hoặc bị chặn).'}</div>
+    <div class="save-note">${saved ? 'Đã lưu bài làm vào máy này. Xem lại ở tab “Bài đã làm”.' : 'Không lưu được bài làm (bộ nhớ trình duyệt đầy hoặc bị chặn).'}</div>
     <div class="row" style="justify-content:center;margin-top:24px">
-      <button class="btn gold lg" id="again">Thi lại 🔁</button>
+      <button class="btn gold lg" id="again">${ic('redo')} Thi lại</button>
       <button class="btn alt lg" id="home">Trang chủ</button>
     </div>
   </div>`);
@@ -1572,13 +1563,13 @@ function showHist(openId){
   if(histName!=='' && !names.includes(histName)) histName='';
   const h = histName==='' ? all : all.filter(x=>x.name===histName);
   setStage(`<div class="card">
-    <h1>🗂 Bài đã làm</h1>
-    <p class="muted">Bài làm được lưu ngay trên máy và trình duyệt này (tối đa ${H_MAX} lần gần nhất). Xoá dữ liệu trình duyệt thì bài làm cũng mất.</p>
+    <h1>Bài đã làm</h1>
+    <p class="muted lead">Bài làm được lưu ngay trên máy và trình duyệt này (tối đa ${H_MAX} lần gần nhất). Xoá dữ liệu trình duyệt thì bài làm cũng mất.</p>
     ${names.length>1 ? `<div class="row" style="margin:8px 0"><label for="hname"><b>Xem bài của:</b></label>
         <select id="hname"><option value="">Tất cả (${all.length} bài)</option>${names.map(n=>`<option value="${esc(n)}" ${n===histName?'selected':''}>${esc(n)}</option>`).join('')}</select></div>` : ''}
     ${h.length ? `<div class="row" style="margin:8px 0">
-        <button class="btn alt sm" id="hcsv">⬇ Xuất bảng điểm (.csv)</button>
-        <button class="btn alt sm" id="hclear">🗑 Xoá tất cả</button>
+        <button class="btn alt sm" id="hcsv">${ic('download',16)} Xuất bảng điểm (.csv)</button>
+        <button class="btn alt sm" id="hclear">${ic('trash',16)} Xoá tất cả</button>
       </div>
       <div class="hist-list">${h.map(a=>{
         const ok=a.log.filter(x=>x.ok).length;
@@ -1587,7 +1578,7 @@ function showHist(openId){
           <span class="hist-main"><b>${esc(a.name)}</b><span>${esc(a.exam)} · ${fmtDate(a.at)}</span></span>
           <span class="hist-meta">${ok}/${a.log.length} câu đúng</span>
         </button>`; }).join('')}</div>`
-      : '<div class="empty-lb">Chưa có bài làm nào. Hoàn thành một bài thi ở tab “📝 Thi đấu” để được lưu lại tại đây.</div>'}
+      : '<div class="empty-lb">Chưa có bài làm nào. Hoàn thành một bài thi ở tab “Thi đấu” để được lưu lại tại đây.</div>'}
   </div>`);
   document.querySelectorAll('.hist-item').forEach(b=>b.onclick=()=>showHist(+b.dataset.id));
   const hn=$('#hname'); if(hn) hn.onchange=()=>{ histName=hn.value; showHist(); };
@@ -1605,18 +1596,18 @@ function showAttempt(a){
   const lab = (q,k) => q.type==='mc' && q.opts && /^[A-D]$/.test(k) ? `${k}. ${q.opts['ABCD'.indexOf(k)]||''}` : esc(k);
   setStage(`<div class="card" id="attempt">
     <div class="row" style="justify-content:space-between;margin:0 0 6px">
-      <button class="btn alt sm" id="hback">◀ Danh sách</button>
-      <button class="btn alt sm" id="hdel">🗑 Xoá bài này</button>
+      <button class="btn alt sm" id="hback">${ic('left',16)} Danh sách</button>
+      <button class="btn alt sm" id="hdel">${ic('trash',16)} Xoá bài này</button>
     </div>
-    <h1>${esc(a.name)} — ${a.total}/${a.max} điểm</h1>
+    <h1>${esc(a.name)}: ${a.total}/${a.max} điểm</h1>
     <p class="muted">${esc(a.exam)} · ${fmtDate(a.at)} · ${a.log.filter(x=>x.ok).length}/${a.log.length} câu đúng</p>
     <table class="res-table"><tbody>${a.results.map((r,i)=>`<tr><td><b>Vòng ${i+1}</b></td><td>${r.name}</td><td>${r.correct}/${r.n} câu</td><td>${r.score}/${ROUND_MAX}</td></tr>`).join('')}</tbody></table>
     <ul class="wrong-list">${a.log.map(l=>`<li class="wrong-item ${l.ok?'ok-item':''}">
-      <div class="wrong-q"><b>${l.ok?'✔':'✘'} Câu ${l.id} (Vòng ${l.round}):</b> ${l.q}</div>
+      <div class="wrong-q"><b class="${l.ok?'c-ok':'c-bad'}">${ic(l.ok?'check':'x',16)} Vòng ${l.round}, câu ${qNo(a.log,l)}:</b> ${l.q}</div>
       <div class="wrong-meta">
         <span class="${l.ok?'badge-ans':'badge-given'}">Bạn chọn: ${lab(l,l.given)}</span>
         ${l.ok?'':`<span class="badge-ans">Đáp án đúng: ${lab(l,l.ans)}</span>`}
-      </div>${!l.ok && solOf(a,l) ? `<div class="sol"><b>💡 Hướng dẫn giải:</b> ${solOf(a,l)}</div>` : ''}</li>`).join('')}</ul>
+      </div>${!l.ok && solOf(a,l) ? `<div class="sol"><b>${ic('bulb',16)} Hướng dẫn giải:</b> ${solOf(a,l)}</div>` : ''}</li>`).join('')}</ul>
   </div>`);
   typeset($('#attempt'));
   $('#hback').onclick = () => showHist();
@@ -1627,8 +1618,10 @@ function showAttempt(a){
 function toast(t){ const d=document.createElement('div'); d.className='toast'; d.textContent=t; document.body.appendChild(d); setTimeout(()=>d.remove(),2300); }
 function syncTabs(){
   const busy = !!exam.tick;   // đang trong giờ thi
-  document.querySelectorAll('.tab').forEach(b=>{ b.classList.toggle('on', b.dataset.t===curTab); b.classList.toggle('off', busy && b.dataset.t!=='exam'); });
+  document.body.classList.toggle('exam-on', busy);
+  document.querySelectorAll('.tab').forEach(b=>{ b.setAttribute('aria-current', b.dataset.t===curTab?'page':'false'); b.classList.toggle('on', b.dataset.t===curTab); b.classList.toggle('off', busy && b.dataset.t!=='exam'); });
 }
+const qNo = (log,x) => log.filter(l=>l.round===x.round).findIndex(l=>l.id===x.id)+1;   // thứ tự câu trong vòng
 function switchTab(t){
   if(t===curTab) return;
   if(exam.tick){ toast('Đang trong giờ thi, hãy làm xong bài trước nhé!'); return; }
@@ -1640,6 +1633,6 @@ setInterval(syncTabs, 500);
 
 showHome();
 </script>
-<script src="vocab.js"></script>
+<script src="vocab.js?v=20261223"></script>
 </body>
 </html>

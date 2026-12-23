@@ -1,14 +1,16 @@
-/* Từ vựng Toán tiếng Anh lớp 7: từ đầu năm đến hết chương Góc ở vị trí đặc biệt, hai đường thẳng song song.
- * Mỗi dòng: [nhóm, English, Tiếng Việt, ví dụ (có thể để trống)]. Thêm từ mới bằng cách thêm một dòng vào VOCAB_RAW.
+/* Từ vựng Toán tiếng Anh lớp 7: từ đầu năm đến hết chương Thu thập và biểu diễn dữ liệu.
+ * Mỗi dòng: [nhóm, English, Tiếng Việt, ví dụ, phiên âm, nhóm phụ]. Ba mục cuối có thể bỏ trống. Thêm từ mới bằng cách thêm một dòng vào VOCAB_RAW.
+ * "Nhóm phụ" dùng khi một từ xuất hiện ở hai bài: từ chỉ ghi một lần nhưng hiện ở cả hai nhóm.
  */
 const VOCAB_GROUPS = {
   g6:'Ôn lớp 6 (ước, bội, chữ số)',
   c1:'Chương 1 · Số hữu tỉ',
   c2:'Chương 2 · Số thực',
   c3:'Chương 3 · Góc & đường thẳng song song',
+  c5:'Chương 4 · Tam giác bằng nhau',
+  c6:'Chương 4 · Tam giác cân, đường trung trực',
+  c4:'Chương 5 · Thu thập & biểu diễn dữ liệu',
   kw:'Từ khóa trong đề bài',
-  c4:'Chương 4 · Thu thập & biểu diễn dữ liệu',
-  c5:'Chương 5 · Tam giác bằng nhau (c.g.c, g.c.g)',
 };
 const VOCAB_RAW = [
 /* ---- Ôn lớp 6 ---- */
@@ -93,7 +95,7 @@ const VOCAB_RAW = [
 ['c3','line','đường thẳng','Draw a line through two points.'],
 ['c3','line segment','đoạn thẳng','Measure the line segment AB.'],
 ['c3','ray','tia','Ray Ox starts at O.'],
-['c3','intersect (intersection)','cắt nhau (giao điểm)','Two lines intersect at O.'],
+['c3','intersect (intersection)','cắt nhau (giao điểm)','Two lines intersect at O.','/ˌɪntəˈsekt/','c6'],
 ['c3','collinear points','các điểm thẳng hàng','A, B and C are collinear points.'],
 ['c3','angle','góc','Angle xOy has vertex O.'],
 ['c3','vertex (plural: vertices)','đỉnh','O is the vertex of the angle.'],
@@ -113,7 +115,7 @@ const VOCAB_RAW = [
 ['c3','angle bisector','tia phân giác của góc','Om is the bisector of angle xOy.'],
 ['c3','bisect','chia đôi','Om bisects angle xOy.'],
 ['c3','perpendicular lines','hai đường thẳng vuông góc','Line a is perpendicular to line b.'],
-['c3','perpendicular bisector','đường trung trực','The perpendicular bisector of a segment.'],
+['c3','perpendicular bisector','đường trung trực','The perpendicular bisector of a segment.','/ˌpɜːpənˈdɪkjʊlə baɪˈsektə/','c6'],
 ['c3','parallel lines','hai đường thẳng song song','Parallel lines never intersect.'],
 ['c3','transversal','đường thẳng cắt (cát tuyến)','A transversal cuts two parallel lines.'],
 ['c3','corresponding angles','hai góc đồng vị','Corresponding angles are equal when lines are parallel.'],
@@ -123,7 +125,7 @@ const VOCAB_RAW = [
 ['c3','Euclid’s parallel postulate','tiên đề Euclid về đường thẳng song song','Through a point outside a line there is exactly one parallel line.'],
 ['c3','axiom (postulate)','tiên đề','An axiom is accepted without proof.'],
 ['c3','theorem','định lí','State the theorem.'],
-['c3','converse (of a theorem)','định lí đảo','Write the converse of the theorem.'],
+['c3','converse (of a theorem)','định lí đảo','Write the converse of the theorem.','/ˈkɒnvɜːs/','c6'],
 ['c3','hypothesis (given)','giả thiết','Write the hypothesis and the conclusion.'],
 ['c3','conclusion','kết luận','The conclusion is that the lines are parallel.'],
 ['c3','prove (proof)','chứng minh','Prove that the angles are equal.'],
@@ -161,7 +163,7 @@ const VOCAB_RAW = [
 ['g6','tens digit','chữ số hàng chục','The tens digit of 47 is 4.'],
 ['g6','set of natural numbers','tập hợp số tự nhiên','Write the set of natural numbers less than 5.'],
 ['g6','element of a set','phần tử của tập hợp','2 is an element of the set {1, 2, 3}.'],
-['g6','percentage (percent)','phần trăm','25 percent of 80 is 20.'],
+['g6','percentage (percent)','phần trăm','25 percent of 80 is 20.','/pəˈsentɪdʒ/','c4'],
 ['g6','ratio','tỉ số','The ratio of 2 to 3 is 2:3.'],
 ['g6','proportion','tỉ lệ thức','2/3 = 4/6 is a proportion.'],
 ['g6','total / altogether','tổng cộng','There are 36 heads altogether.'],
@@ -241,11 +243,11 @@ const VOCAB_RAW = [
 /* ---- Chương 3: Góc & đường thẳng song song ---- */
 ['c3','plane','mặt phẳng','Two lines in a plane may be parallel.'],
 ['c3','endpoint','đầu mút','A segment has two endpoints.'],
-['c3','midpoint','trung điểm','M is the midpoint of AB.'],
+['c3','midpoint','trung điểm','M is the midpoint of AB.','/ˈmɪdpɔɪnt/','c6'],
 ['c3','length of a segment','độ dài đoạn thẳng','The length of AB is 5 cm.'],
 ['c3','opposite rays','hai tia đối nhau','Ox and Oy are opposite rays.'],
 ['c3','common vertex','đỉnh chung','Two angles with a common vertex.'],
-['c3','common side','cạnh chung','The two angles share a common side.'],
+['c3','common side','cạnh chung','The two angles share a common side.','/ˈkɒmən/','c5'],
 ['c3','interior / exterior','bên trong / bên ngoài','Point C lies in the interior of the angle.'],
 ['c3','lies inside the angle','nằm trong góc','Ray Om lies inside angle xOy.'],
 ['c3','full angle (complete turn)','góc đầy (một vòng)','A full angle is 360°.'],
@@ -282,7 +284,7 @@ const VOCAB_RAW = [
 ['c3','through a point outside a line','qua một điểm nằm ngoài đường thẳng','Through a point outside a line, draw a parallel.'],
 ['c3','if … then …','nếu … thì …','If two lines are parallel, then alternate angles are equal.'],
 ['c3','true / false statement','mệnh đề đúng / sai','This statement is false.'],
-['c3','counterexample','phản ví dụ','Give a counterexample to the statement.'],
+['c3','counterexample','phản ví dụ','Give a counterexample to the statement.','/ˈkaʊntərɪɡzɑːmpl/','c5'],
 ['c3','reason (justify)','giải thích (lập luận)','Give a reason for each step.'],
 ['c3','denote (notation)','kí hiệu','Denote the angle by ∠ABC.'],
 ['c3','in the figure','trong hình vẽ','In the figure, Ax ∥ By.'],
@@ -320,53 +322,81 @@ const VOCAB_RAW = [
 ['kw','heads and legs','đầu và chân','36 heads and 100 legs.'],
 ['kw','score / points','điểm số','A correct answer scores 5 points.'],
 ['kw','a test has … questions','bài kiểm tra có … câu','A test has 20 questions.'],
-/* ---- Chương 4: Thu thập và biểu diễn dữ liệu ---- */
-['c4','data','dữ liệu','The data are numbers, so they are quantitative.'],
-['c4','collect (data)','thu thập (dữ liệu)','We collect data by asking our classmates.'],
-['c4','survey; questionnaire','cuộc khảo sát; phiếu hỏi','Class 7A made a survey about favourite sports.'],
-['c4','quantitative (numerical) data','dữ liệu định lượng (là số)','Heights and scores are quantitative data.'],
-['c4','qualitative (categorical) data','dữ liệu định tính (không là số)','Favourite colour is qualitative data.'],
-['c4','ordinal data','dữ liệu có thể sắp thứ tự','poor < good < excellent are ordinal data.'],
-['c4','sample','mẫu (nhóm được hỏi)','We asked a sample of 30 out of 600 students.'],
-['c4','representative','mang tính đại diện','The sample must be representative of the whole school.'],
-['c4','reasonable; unreasonable','hợp lí; không hợp lí','The data are unreasonable because the total is 110%.'],
-['c4','frequency table','bảng thống kê (bảng tần số)','Put the results in a frequency table.'],
-['c4','bar chart (column chart)','biểu đồ cột','The height of each bar shows the number of students.'],
-['c4','pie chart','biểu đồ hình quạt tròn','A pie chart shows the parts of one whole.'],
-['c4','sector','hình quạt','Mangoes make up the biggest sector.'],
-['c4','central angle','góc ở tâm','25% of the circle has a central angle of 90°.'],
-['c4','line graph','biểu đồ đoạn thẳng','A line graph shows changes over time.'],
-['c4','per cent (%)','phần trăm','35% is read thirty-five per cent.'],
-['c4','increase','tăng','The temperature increased by 3°C.'],
-['c4','decrease','giảm','The number of books decreased from 35 to 30.'],
-['c4','trend','xu hướng','The trend is going up.'],
-/* ---- Chương 5: Tam giác bằng nhau ---- */
-['c5','congruent','bằng nhau (hai hình)','Triangle ABC is congruent to triangle DEF.'],
-['c5','corresponding sides','các cạnh tương ứng','AB and DE are corresponding sides.'],
-['c5','included angle','góc xen giữa (hai cạnh)','Angle B is the included angle of AB and BC.'],
-['c5','included side','cạnh xen giữa (hai góc)','BC is the included side of angles B and C.'],
-['c5','adjacent','kề','Angles B and C are adjacent to side BC.'],
+/* ---- Chương 5: Thu thập và biểu diễn dữ liệu ---- */
+['c4','data','dữ liệu','The data are numbers, so they are quantitative.','/ˈdeɪtə/'],
+['c4','collect (data)','thu thập (dữ liệu)','We collect data by asking our classmates.','/kəˈlekt/'],
+['c4','survey','cuộc khảo sát','Class 7A made a survey about favourite sports.','/ˈsɜːveɪ/'],
+['c4','questionnaire','phiếu hỏi','Please fill in this questionnaire.','/ˌkwestʃəˈneə/'],
+['c4','quantitative (numerical) data','dữ liệu định lượng (là số)','Heights and scores are quantitative data.','/ˈkwɒntɪtətɪv/'],
+['c4','qualitative (categorical) data','dữ liệu định tính (không là số)','Favourite colour is qualitative data.','/ˈkwɒlɪtətɪv/'],
+['c4','ordinal data','dữ liệu có thể sắp thứ tự','poor < good < excellent are ordinal data.','/ˈɔːdɪnəl/'],
+['c4','sample','mẫu (nhóm được hỏi)','We asked a sample of 30 out of 600 students.','/ˈsɑːmpəl/'],
+['c4','representative','mang tính đại diện','The sample must be representative of the whole school.','/ˌreprɪˈzentətɪv/'],
+['c4','reasonable','hợp lí','A test score of 8 out of 10 is reasonable.','/ˈriːzənəbəl/'],
+['c4','unreasonable','không hợp lí','The data are unreasonable because the total is 110%.','/ʌnˈriːzənəbəl/'],
+['c4','frequency table','bảng thống kê (bảng tần số)','Put the results in a frequency table.','/ˈfriːkwənsi ˈteɪbəl/'],
+['c4','bar chart (column chart)','biểu đồ cột','The height of each bar shows the number of students.','/ˈbɑː tʃɑːt/'],
+['c4','pie chart','biểu đồ hình quạt tròn','A pie chart shows the parts of one whole.','/ˈpaɪ tʃɑːt/'],
+['c4','sector','hình quạt','Mangoes make up the biggest sector.','/ˈsektə/'],
+['c4','central angle','góc ở tâm','25% of the circle has a central angle of 90°.','/ˈsentrəl ˈæŋɡəl/'],
+['c4','line graph','biểu đồ đoạn thẳng','A line graph shows changes over time.','/ˈlaɪn ɡrɑːf/'],
+['c4','per cent (%)','phần trăm','35% is read thirty-five per cent.','/pəˈsent/'],
+['c4','increase','tăng','The temperature increased by 3°C.','/ɪnˈkriːs/'],
+['c4','decrease','giảm','The number of books decreased from 35 to 30.','/dɪˈkriːs/'],
+['c4','trend','xu hướng','The trend is going up.','/trend/'],
+['c4','observation','quan sát','We count the cars by observation.'],
+['c4','interview','phỏng vấn','We did an interview with the school librarian.'],
+['c4','existing sources','nguồn có sẵn','Books and the Internet are existing sources.'],
+['c4','horizontal axis','trục nằm ngang','The horizontal axis shows the time.'],
+['c4','vertical axis','trục thẳng đứng','The vertical axis shows the quantity.'],
+['c4','make up … %','chiếm … %','Mangoes make up 35% of the pie chart.'],
+/* ---- Chương 4: Tam giác cân, đường trung trực ---- */
+['c6','isosceles triangle','tam giác cân','Triangle ABC with AB = AC is an isosceles triangle.','/aɪˈsɒsəliːz/'],
+['c6','isosceles at A','cân tại A','Triangle ABC is isosceles at A, so A is the vertex.'],
+['c6','legs (of an isosceles triangle)','hai cạnh bên','AB and AC are the legs.','/leɡz/'],
+['c6','base (of an isosceles triangle)','cạnh đáy','BC is the base.','/beɪs/'],
+['c6','vertex angle (apex angle)','góc ở đỉnh','Angle A is the vertex angle.','/ˈvɜːteks/, /ˈeɪpeks/'],
+['c6','base angles','các góc ở đáy','The two base angles are equal.'],
+['c6','equilateral triangle','tam giác đều','Each angle of an equilateral triangle is 60°.','/ˌiːkwɪˈlætərəl/'],
+['c6','right isosceles triangle','tam giác vuông cân','A right isosceles triangle has angles 90°, 45°, 45°.'],
+['c6','scalene triangle','tam giác thường (ba cạnh khác nhau)','A triangle with sides 3, 4, 6 is scalene.','/ˈskeɪliːn/'],
+['c6','perpendicular','vuông góc','Line d is perpendicular to AB.','/ˌpɜːpənˈdɪkjʊlə/'],
+['c6','equidistant (from)','cách đều','M is equidistant from A and B, so MA = MB.','/ˌiːkwɪˈdɪstənt/'],
+['c6','axis of symmetry','trục đối xứng','An isosceles triangle has an axis of symmetry.','/ˈæksɪs/, /ˈsɪmətri/'],
+['c6','symmetric (about a line)','đối xứng (qua một đường thẳng)','A and B are symmetric about d.'],
+['c6','compass','com-pa','Use a compass to draw the arcs.','/ˈkʌmpəs/'],
+['c6','arc','cung tròn','Draw an arc with centre A.','/ɑːk/'],
+['c6','straightedge','thước thẳng','Use a straightedge to draw line MN.'],
+/* ---- Chương 4: Tam giác bằng nhau ---- */
+['c5','corresponding angles (of congruent triangles)','các góc tương ứng','Angle A and angle D are corresponding angles.','/ˌkɒrəˈspɒndɪŋ/'],
+['c5','congruent','bằng nhau (hai hình)','Triangle ABC is congruent to triangle DEF.','/ˈkɒŋɡruənt/'],
+['c5','corresponding sides','các cạnh tương ứng','AB and DE are corresponding sides.','/ˌkɒrəˈspɒndɪŋ/'],
+['c5','included angle','góc xen giữa (hai cạnh)','Angle B is the included angle of AB and BC.','/ɪnˈkluːdɪd/'],
+['c5','included side','cạnh xen giữa (hai góc)','BC is the included side of angles B and C.','/ɪnˈkluːdɪd/'],
+['c5','adjacent','kề','Angles B and C are adjacent to side BC.','/əˈdʒeɪsnt/'],
 ['c5','Side–Angle–Side (SAS)','cạnh – góc – cạnh (c.g.c)','Triangles are congruent by SAS.'],
 ['c5','Angle–Side–Angle (ASA)','góc – cạnh – góc (g.c.g)','Triangles are congruent by ASA.'],
 ['c5','Angle–Angle–Angle (AAA)','góc – góc – góc (g.g.g): không phải trường hợp bằng nhau','AAA is not a congruence test.'],
-['c5','criterion (plural: criteria)','trường hợp (dấu hiệu) bằng nhau','SAS is a congruence criterion.'],
-['c5','leg','cạnh góc vuông','The two legs of a right triangle are equal.'],
-['c5','hypotenuse','cạnh huyền','The hypotenuse is opposite the right angle.'],
-['c5','similar','đồng dạng (cùng hình dạng)','Two equilateral triangles are similar but not congruent.'],
+['c5','criterion (plural: criteria)','trường hợp (dấu hiệu) bằng nhau','SAS is a congruence criterion.','/kraɪˈtɪəriən/'],
+['c5','leg','cạnh góc vuông','The two legs of a right triangle are equal.','/leɡ/'],
+['c5','hypotenuse','cạnh huyền','The hypotenuse is opposite the right angle.','/haɪˈpɒtənjuːz/'],
+['c5','similar','đồng dạng (cùng hình dạng)','Two equilateral triangles are similar but not congruent.','/ˈsɪmələ/'],
 ['c5','Therefore … (⇒)','Do đó …','Therefore triangle ABC = triangle DEF (SAS).'],
 ['c5','Consider triangles … and …','Xét tam giác … và …','Consider triangles OAC and OBD.'],
 ];
-const VOCAB = VOCAB_RAW.map(([g,en,vi,ex])=>({g,en,vi,ex}));
+const VOCAB = VOCAB_RAW.map(([g,en,vi,ex,ipa,also])=>({g,en,vi,ex,ipa,also}));
 
 /* ===== Giao diện tab Ôn từ vựng ===== */
 const vs = { only:null, game:null, mode:'game', group:'all', unknownOnly:false, idx:0, flipped:false, q:'', deck:[], quiz:null };
 function vKnownSet(){ try{ return new Set(JSON.parse(localStorage.getItem('tvo_known')||'[]')); }catch(e){ return new Set(); } }
 function vSaveKnown(s){ try{ localStorage.setItem('tvo_known', JSON.stringify([...s])); }catch(e){} }
 const vKey = w => w.g+'|'+w.en;
+const vIn = (w,g) => w.g===g || w.also===g;
 function vPool(){
   if(vs.only) return vs.only;
   const known = vKnownSet();
-  return VOCAB.filter(w => (vs.group==='all' || w.g===vs.group) && (!vs.unknownOnly || !known.has(vKey(w))));
+  const list = VOCAB.filter(w => (vs.group==='all' || vIn(w,vs.group)) && (!vs.unknownOnly || !known.has(vKey(w))));
+  return vs.group==='all' ? list : [...list.filter(w=>w.g===vs.group), ...list.filter(w=>w.g!==vs.group)];   // từ chính của bài đứng trước, từ học lại đứng sau
 }
 function speak(text){
   try{
@@ -379,27 +409,46 @@ function showVocab(){
   if(vs.game){ clearInterval(vs.game.timer); vs.game=null; }
   cur=null; stopExam(); $('#timer').style.display='none'; $('#bar i').style.width='100%'; renderSteps(-1); updateScore();
   const known = vKnownSet();
-  const chip = (k,t) => `<button class="vchip ${vs.group===k?'on':''}" data-g="${k}">${t}</button>`;
-  setStage(`<div class="card">
-    <h1>📚 Ôn từ vựng Toán tiếng Anh</h1>
-    <p class="muted">Từ đầu lớp 7 đến hết chương <i>Góc ở vị trí đặc biệt – Hai đường thẳng song song</i>. Đã thuộc <b>${VOCAB.filter(w=>known.has(vKey(w))).length}/${VOCAB.length}</b> từ.</p>
-    ${vs.only?`<div class="muted" style="margin:8px 0">🎯 Đang ôn <b>${vs.only.length}</b> từ vừa làm sai. Chọn một nhóm bên dưới để quay về tất cả.</div>`:''}
-    <div class="vchips">${chip('all','Tất cả')}${Object.entries(VOCAB_GROUPS).map(([k,t])=>chip(k,t)).join('')}</div>
-    <div class="row" style="margin:6px 0">
-      <div class="seg">${[['game','🎮 Trò chơi tổng hợp'],['cards','🃏 Thẻ ghi nhớ'],['list','📋 Danh sách'],['quiz','🎯 Trắc nghiệm']].map(([m,t])=>`<button class="${vs.mode===m?'on':''}" data-m="${m}">${t}</button>`).join('')}</div>
-      <label class="muted" style="font-size:14px"><input type="checkbox" id="unk" ${vs.unknownOnly?'checked':''}> Chỉ từ chưa thuộc</label>
+  const knownIn = k => { const ws=VOCAB.filter(w=>k==='all'||vIn(w,k)); return [ws.filter(w=>known.has(vKey(w))).length, ws.length]; };
+  const groups = [['all','Tất cả từ vựng'],...Object.entries(VOCAB_GROUPS)];
+  const [kn,all] = knownIn('all');
+  setStage(`<div class="vocab">
+    <div class="vhead">
+      <div><h1>Ôn từ vựng Toán tiếng Anh</h1>
+      <p class="lead">Từ đầu lớp 7 đến hết chương Thu thập và biểu diễn dữ liệu.</p></div>
+      <div class="vprog"><span>Đã thuộc <b id="vkn">${kn}/${all}</b> từ</span><div class="track"><i id="vkb" style="width:${kn/all*100}%"></i></div></div>
     </div>
-    <div id="vbody"></div>
+    <div class="vlayout">
+      <nav class="vgroups" aria-label="Nhóm từ vựng">
+        ${groups.map(([k,t])=>{ const [a,b]=knownIn(k); return `<button class="vchip ${!vs.only&&vs.group===k?'on':''}" data-g="${k}" aria-pressed="${!vs.only&&vs.group===k}"><span>${t}</span><small>${a?a+'/'+b:b}</small></button>`; }).join('')}
+      </nav>
+      <div class="vselect"><label for="vgsel">Nhóm từ</label><select id="vgsel">${vs.only?'<option value="" selected>Các từ vừa làm sai</option>':''}${groups.map(([k,t])=>`<option value="${k}" ${!vs.only&&vs.group===k?'selected':''}>${t} (${knownIn(k)[1]})</option>`).join('')}</select></div>
+      <div class="card vcard">
+        ${vs.only?`<p class="vnote">Đang ôn <b>${vs.only.length}</b> từ vừa làm sai. Chọn một nhóm từ để quay về bình thường.</p>`:''}
+        <div class="vtools">
+          <div class="seg">${[['game','game','Trò chơi'],['cards','cards','Thẻ ghi nhớ'],['list','list','Danh sách'],['quiz','target','Trắc nghiệm']].map(([m,i,t])=>`<button class="${vs.mode===m?'on':''}" data-m="${m}" aria-pressed="${vs.mode===m}">${ic(i,18)}<span>${t}</span></button>`).join('')}</div>
+          <label class="chk"><input type="checkbox" id="unk" ${vs.unknownOnly?'checked':''}> Chỉ từ chưa thuộc</label>
+        </div>
+        <div id="vbody"></div>
+      </div>
+    </div>
   </div>`);
-  document.querySelectorAll('.vchip').forEach(b=>b.onclick=()=>{ vs.only=null; vs.group=b.dataset.g; vs.idx=0; vs.flipped=false; vs.quiz=null; showVocab(); });
+  const pickG = g => { if(!g) return; vs.only=null; vs.group=g; vs.idx=0; vs.flipped=false; vs.quiz=null; showVocab(); };
+  document.querySelectorAll('.vchip').forEach(b=>b.onclick=()=>pickG(b.dataset.g));
+  $('#vgsel').onchange = e => pickG(e.target.value);
   document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{ vs.mode=b.dataset.m; vs.idx=0; vs.flipped=false; vs.quiz=null; showVocab(); });
   $('#unk').onchange = e => { vs.only=null; vs.unknownOnly=e.target.checked; vs.idx=0; vs.flipped=false; vs.quiz=null; showVocab(); };
   vRenderBody();
 }
 
+function vSyncKnown(){
+  const s=vKnownSet(), n=VOCAB.filter(w=>s.has(vKey(w))).length;
+  if($('#vkn')){ $('#vkn').textContent=n+'/'+VOCAB.length; $('#vkb').style.width=n/VOCAB.length*100+'%'; }
+  document.querySelectorAll('.vchip').forEach(b=>{ const ws=VOCAB.filter(w=>b.dataset.g==='all'||vIn(w,b.dataset.g)), k=ws.filter(w=>s.has(vKey(w))).length; b.querySelector('small').textContent = k?k+'/'+ws.length:ws.length; });
+}
 function vRenderBody(){
   const body=$('#vbody'), pool=vPool();
-  if(!pool.length){ body.innerHTML = `<p class="center muted" style="padding:30px">Không có từ nào trong bộ lọc này. 🎉 Bạn đã thuộc hết!</p>`; return; }
+  if(!pool.length){ body.innerHTML = `<p class="center muted" style="padding:30px">Bạn đã thuộc hết các từ trong nhóm này.</p>`; return; }
   if(vs.mode==='game')  return vGame(body,pool);
   if(vs.mode==='cards') return vCards(body,pool);
   if(vs.mode==='list')  return vList(body,pool);
@@ -409,38 +458,40 @@ function vRenderBody(){
 function vCards(body,pool){
   if(vs.deck.length!==pool.length || vs.idx>=pool.length || !vs.deck.every(w=>pool.includes(w))) vs.deck = pool;
   const deck=vs.deck, w=deck[vs.idx], known=vKnownSet(), isK=known.has(vKey(w));
-  body.innerHTML = `<div class="qno">Thẻ ${vs.idx+1}/${deck.length} · <span class="tag">${esc(VOCAB_GROUPS[w.g])}</span></div>
-    <div class="fc ${vs.flipped?'flip':''}" id="fc"><div class="fc-in">
-      <div class="fc-face fc-front"><div class="fc-en">${esc(w.en)}</div><button class="spk" id="spk" title="Nghe phát âm">🔊</button><div class="muted" style="font-size:13px">Bấm vào thẻ để lật</div></div>
-      <div class="fc-face fc-back"><div class="fc-vi">${esc(w.vi)}</div>${w.ex?`<div class="fc-ex">“${esc(w.ex)}”</div>`:''}<div class="muted" style="font-size:13px">${esc(w.en)}</div></div>
+  body.innerHTML = `<div class="qno"><span class="fc-count">Thẻ ${vs.idx+1}/${deck.length}</span><span class="tag">${esc(VOCAB_GROUPS[vs.group!=='all'&&vIn(w,vs.group)?vs.group:w.g])}</span></div>
+    <div class="fc ${vs.flipped?'flip':''}" id="fc" role="button" tabindex="0" aria-label="Lật thẻ"><div class="fc-in">
+      <div class="fc-face fc-front"><div class="fc-en">${esc(w.en)}</div>${w.ipa?`<div class="ipa">${esc(w.ipa)}</div>`:''}<button class="spk" id="spk" aria-label="Nghe phát âm">${ic('sound')}</button><div class="fc-tip">Bấm vào thẻ để xem nghĩa</div></div>
+      <div class="fc-face fc-back"><div class="fc-vi">${esc(w.vi)}</div>${w.ex?`<div class="fc-ex">${esc(w.ex)}</div>`:''}<div class="fc-tip">${esc(w.en)}</div></div>
     </div></div>
-    <div class="row" style="justify-content:center">
-      <button class="btn alt sm" id="prev">◀ Trước</button>
-      <button class="btn sm ${isK?'':'alt'}" id="know">${isK?'✔ Đã thuộc':'Đánh dấu đã thuộc'}</button>
-      <button class="btn alt sm" id="next">Sau ▶</button>
-      <button class="btn alt sm" id="shuf">🔀 Trộn thẻ</button>
-    </div><div class="muted center" style="font-size:12px">Phím tắt: ← → chuyển thẻ · Space lật thẻ</div>`;
+    <div class="row fc-ctl">
+      <button class="btn alt" id="prev" aria-label="Thẻ trước">${ic('left')}</button>
+      <button class="btn ${isK?'done':''}" id="know">${isK?ic('check')+' Đã thuộc':'Đánh dấu đã thuộc'}</button>
+      <button class="btn alt" id="next" aria-label="Thẻ sau">${ic('right')}</button>
+      <button class="btn alt" id="shuf">${ic('shuffle')} Trộn thẻ</button>
+    </div><div class="kbd-hint">Phím tắt: <kbd>←</kbd> <kbd>→</kbd> chuyển thẻ, <kbd>Space</kbd> lật thẻ</div>`;
   const go = d => { vs.idx=(vs.idx+d+deck.length)%deck.length; vs.flipped=false; vCards(body,pool); };
-  $('#fc').onclick = e => { if(e.target.id==='spk') return; vs.flipped=!vs.flipped; $('#fc').classList.toggle('flip'); };
+  $('#fc').onclick = e => { if(e.target.closest('#spk')) return; vs.flipped=!vs.flipped; $('#fc').classList.toggle('flip'); };
   $('#spk').onclick = () => speak(w.en);
   $('#prev').onclick=()=>go(-1); $('#next').onclick=()=>go(1);
   $('#shuf').onclick=()=>{ vs.deck=shuffle(pool); vs.idx=0; vs.flipped=false; vCards(body,pool); };
-  $('#know').onclick=()=>{ const s=vKnownSet(); s.has(vKey(w))?s.delete(vKey(w)):s.add(vKey(w)); vSaveKnown(s); vCards(body,pool); document.querySelector('.card p.muted b').textContent=VOCAB.filter(x=>s.has(vKey(x))).length+'/'+VOCAB.length; };
+  $('#know').onclick=()=>{ const s=vKnownSet(); s.has(vKey(w))?s.delete(vKey(w)):s.add(vKey(w)); vSaveKnown(s); vCards(body,pool); vSyncKnown(); };
 }
 document.addEventListener('keydown', e => {
   if(typeof curTab==='undefined' || curTab!=='vocab' || vs.mode!=='cards' || !$('#fc') || /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
-  if(e.key==='ArrowRight') $('#next').click(); else if(e.key==='ArrowLeft') $('#prev').click(); else if(e.key===' '){ e.preventDefault(); $('#fc').click(); }
+  if(e.key==='ArrowRight') $('#next').click(); else if(e.key==='ArrowLeft') $('#prev').click(); else if((e.key===' '||e.key==='Enter') && !(document.activeElement.tagName==='BUTTON')){ e.preventDefault(); $('#fc').click(); }
 });
 
 function vList(body,pool){
   const known=vKnownSet(), q=vs.q.trim().toLowerCase();
   const rows = pool.filter(w=>!q || w.en.toLowerCase().includes(q) || w.vi.toLowerCase().includes(q));
-  body.innerHTML = `<input type="text" id="vq" placeholder="🔎 Tìm từ (tiếng Anh hoặc tiếng Việt)" value="${esc(vs.q)}" style="width:100%;margin-bottom:10px">
-    <table class="vt"><tr><th></th><th>English</th><th>Tiếng Việt</th><th>Thuộc</th></tr>
-    ${rows.map((w,i)=>`<tr><td><button class="spk" data-s="${i}">🔊</button></td><td><b>${esc(w.en)}</b>${w.ex?`<div class="muted" style="font-size:12px">${esc(w.ex)}</div>`:''}</td><td>${esc(w.vi)}</td><td><input type="checkbox" data-k="${i}" ${known.has(vKey(w))?'checked':''}></td></tr>`).join('') || '<tr><td colspan="4" class="muted center">Không tìm thấy.</td></tr>'}</table>`;
+  body.innerHTML = `<div class="input-wrap">${ic('search')}<input type="text" id="vq" placeholder="Tìm từ tiếng Anh hoặc tiếng Việt" aria-label="Tìm từ" value="${esc(vs.q)}"></div>
+    ${rows.length?`<ul class="vlist">${rows.map((w,i)=>`<li><button class="spk" data-s="${i}" aria-label="Nghe ${esc(w.en)}">${ic('sound',18)}</button>
+      <div class="vl-en"><b>${esc(w.en)}</b>${w.ipa?`<span class="ipa">${esc(w.ipa)}</span>`:''}${w.ex?`<p>${esc(w.ex)}</p>`:''}</div>
+      <div class="vl-vi">${esc(w.vi)}</div>
+      <label class="chk"><input type="checkbox" data-k="${i}" ${known.has(vKey(w))?'checked':''}><span>Thuộc</span></label></li>`).join('')}</ul>`:'<p class="empty-lb">Không tìm thấy từ nào. Thử gõ ngắn hơn hoặc chọn “Tất cả từ vựng”.</p>'}`;
   const inp=$('#vq'); inp.oninput=()=>{ vs.q=inp.value; const p=inp.selectionStart; vList(body,pool); const n=$('#vq'); n.focus(); n.setSelectionRange(p,p); };
   body.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>speak(rows[+b.dataset.s].en));
-  body.querySelectorAll('[data-k]').forEach(c=>c.onchange=()=>{ const s=vKnownSet(), k=vKey(rows[+c.dataset.k]); c.checked?s.add(k):s.delete(k); vSaveKnown(s); });
+  body.querySelectorAll('[data-k]').forEach(c=>c.onchange=()=>{ const s=vKnownSet(), k=vKey(rows[+c.dataset.k]); c.checked?s.add(k):s.delete(k); vSaveKnown(s); vSyncKnown(); });
 }
 
 function vQuiz(body,pool){
@@ -455,16 +506,16 @@ function vQuiz(body,pool){
   }
   const Q=vs.quiz;
   if(Q.n>=Q.items.length){
-    body.innerHTML = `<div class="center"><div class="medal">${Q.score>=Q.items.length*.8?'🏆':'📘'}</div><div class="big">${Q.score}/${Q.items.length}</div>
-      ${Q.wrong.length?`<div style="text-align:left"><h2>Cần ôn lại</h2><ul class="wrong">${Q.wrong.map(w=>`<li><b>${esc(w.en)}</b> — ${esc(w.vi)}</li>`).join('')}</ul></div>`:'<p>Xuất sắc, bạn nhớ hết rồi! 🎉</p>'}
-      <button class="btn" id="again">Làm bộ khác 🔁</button></div>`;
+    body.innerHTML = `<div class="center"><div class="result-mark ${Q.score>=Q.items.length*.8?'gold':'plain'}">${ic(Q.score>=Q.items.length*.8?'trophy':'book',44)}</div><div class="big">${Q.score}/${Q.items.length}</div>
+      ${Q.wrong.length?`<div style="text-align:left"><h2>Cần ôn lại</h2><ul class="wrong">${Q.wrong.map(w=>`<li><b>${esc(w.en)}</b>: ${esc(w.vi)}</li>`).join('')}</ul></div>`:'<p>Xuất sắc, bạn nhớ hết rồi!</p>'}
+      <button class="btn" id="again">${ic('redo')} Làm bộ khác</button></div>`;
     $('#again').onclick=()=>{ vs.quiz=null; vQuiz(body,pool); };
     if(Q.score>=Q.items.length*.8) confetti();
     return;
   }
   const it=Q.items[Q.n], lab = o => it.rev ? o.en : o.vi;
   body.innerHTML = `<div class="qno">Câu ${Q.n+1}/${Q.items.length} · ${it.rev?'Chọn từ tiếng Anh đúng':'Chọn nghĩa tiếng Việt đúng'}</div>
-    <div class="q" style="font-size:28px"><b>${esc(it.rev?it.w.vi:it.w.en)}</b> ${it.rev?'':'<button class="spk" id="qs">🔊</button>'}</div>
+    <div class="q vq"><b>${esc(it.rev?it.w.vi:it.w.en)}</b> ${it.rev?'':`<button class="spk" id="qs" aria-label="Nghe phát âm">${ic('sound')}</button>`}</div>
     <div class="opts">${it.opts.map((o,i)=>`<button class="opt" data-i="${i}"><b>${'ABCD'[i]}</b><span>${esc(lab(o))}</span></button>`).join('')}</div><div class="fb" id="fb"></div>`;
   const qs=$('#qs'); if(qs) qs.onclick=()=>speak(it.w.en);
   let locked=false;
@@ -478,12 +529,12 @@ function vQuiz(body,pool){
 /* ===== Trò chơi tổng hợp: gộp 6 minigame trong một lượt chơi ===== */
 const VG_N = 15, VG_LIVES = 3;
 const VG_TYPES = {
-  mean:    {name:'Chọn nghĩa',          icon:'🔤', t:20},
-  word:    {name:'Chọn từ tiếng Anh',   icon:'🇬🇧', t:20},
-  listen:  {name:'Nghe & chọn nghĩa',   icon:'🎧', t:20},
-  type:    {name:'Gõ từ tiếng Anh',     icon:'⌨️', t:35},
-  scramble:{name:'Sắp xếp lại',         icon:'🧩', t:40},
-  match:   {name:'Ghép cặp',            icon:'🔗', t:45},
+  mean:    {name:'Chọn nghĩa',          icon:'letters', t:20},
+  word:    {name:'Chọn từ tiếng Anh',   icon:'translate', t:20},
+  listen:  {name:'Nghe & chọn nghĩa',   icon:'headphones', t:20},
+  type:    {name:'Gõ từ tiếng Anh',     icon:'keyboard', t:35},
+  scramble:{name:'Sắp xếp lại',         icon:'puzzle', t:40},
+  match:   {name:'Ghép cặp',            icon:'link', t:45},
 };
 const vgMain  = en => en.replace(/\(.*?\)/g,'').replace(/\s+/g,' ').trim();
 const vgNorm  = s  => s.toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
@@ -525,17 +576,17 @@ function vGame(body,pool){
   if(pool.length<5){ body.innerHTML='<p class="center muted" style="padding:30px">Cần ít nhất 5 từ trong bộ lọc để chơi trò chơi.</p>'; return; }
   const best = +(localStorage.getItem('tvo_vbest')||0);
   body.innerHTML = `<div class="vg-intro">
-    <div class="vg-types">${Object.values(VG_TYPES).map(t=>`<span class="vg-type">${t.icon} ${t.name}</span>`).join('')}</div>
-    <p>Trộn <b>${Object.keys(VG_TYPES).length} minigame</b> trong một lượt chơi: <b>${VG_N} thử thách</b> từ <b>${pool.length}</b> từ bạn đang chọn.<br>
-    Bạn có <b>${'❤️'.repeat(VG_LIVES)}</b>. Sai hoặc hết giờ mất 1 mạng. Trả lời nhanh và đúng liên tiếp để nhận thêm điểm!</p>
-    ${best?`<p class="muted">🏅 Điểm cao nhất của bạn: <b>${best}</b></p>`:''}
-    <button class="btn lg" id="gstart">Bắt đầu chơi ▶</button></div>`;
+    <h2>${VG_N} thử thách từ ${pool.length} từ đang chọn</h2>
+    <p>Mỗi lượt trộn ${Object.keys(VG_TYPES).length} trò chơi nhỏ. Bạn có <span class="hearts">${ic('heart',18).repeat(VG_LIVES)}</span>, sai hoặc hết giờ mất 1 mạng. Trả lời nhanh và đúng liên tiếp để nhận thêm điểm.</p>
+    ${best?`<p class="muted">Điểm cao nhất của bạn: <b>${best}</b></p>`:''}
+    <div class="vg-types">${Object.values(VG_TYPES).map(t=>`<span class="vg-type">${ic(t.icon,18)} ${t.name}</span>`).join('')}</div>
+    <button class="btn gold lg" id="gstart">Bắt đầu chơi ${ic('right')}</button></div>`;
   $('#gstart').onclick = () => { vs.game={list:vgBuild(pool), i:0, lives:VG_LIVES, score:0, streak:0, bestStreak:0, stats:{}, wrong:[], timer:null, done:false}; vgShow(body,pool); };
 }
 
 function vgHud(G){
-  $('#vgl').textContent = '❤️'.repeat(Math.max(0,G.lives)) + '🖤'.repeat(Math.max(0,VG_LIVES-G.lives));
-  $('#vgs').textContent = '⭐ '+G.score; $('#vgk').textContent = '🔥 '+G.streak;
+  $('#vgl').innerHTML = ic('heart').repeat(Math.max(0,G.lives)) + `<span class="lost">${ic('heart').repeat(Math.max(0,VG_LIVES-G.lives))}</span>`; $('#vgl').setAttribute('aria-label','Còn '+Math.max(0,G.lives)+' mạng');
+  $('#vgs').innerHTML = ic('star',18)+' '+G.score; $('#vgk').innerHTML = ic('flame',18)+' '+G.streak;
   $('#vgn').textContent = Math.min(G.i+1,G.list.length)+'/'+G.list.length;
 }
 
@@ -543,22 +594,22 @@ function vgShow(body,pool){
   const G=vs.game; clearInterval(G.timer);
   if(G.lives<=0 || G.i>=G.list.length) return vgEnd(body,pool);
   const ch=G.list[G.i], T=VG_TYPES[ch.type];
-  body.innerHTML = `<div class="vg-hud"><span id="vgl"></span><span id="vgs"></span><span id="vgk"></span><span id="vgn"></span></div>
+  body.innerHTML = `<div class="vg-hud"><span id="vgl" class="hearts" role="img"></span><span id="vgs"></span><span id="vgk"></span><span id="vgn"></span></div>
     <div class="vg-bar"><i id="vgb"></i></div>
-    <div class="vg-badge">${T.icon} ${T.name}</div><div id="vgc"></div><div class="fb" id="vgfb"></div>`;
+    <div class="vg-badge">${ic(T.icon,18)} ${T.name}</div><div id="vgc"></div><div class="fb" id="vgfb"></div>`;
   vgHud(G);
   const area=$('#vgc'), fb=$('#vgfb'); let locked=false;
   const t0=Date.now(), total=T.t*1000;
   G.timer=setInterval(()=>{
     if(!document.body.contains(area) || curTab!=='vocab'){ clearInterval(G.timer); return; }
     const left=Math.max(0,total-(Date.now()-t0)), b=$('#vgb'); if(b){ b.style.width=(left/total*100)+'%'; b.classList.toggle('low', left<6000); }
-    if(left<=0) resolve(false,'⏰ Hết giờ!');
+    if(left<=0) resolve(false,'Hết giờ!');
   },150);
   const frac = () => Math.max(0, 1-(Date.now()-t0)/total);
   const stat = ok => { const s=G.stats[ch.type]||(G.stats[ch.type]={ok:0,n:0}); s.n++; if(ok) s.ok++; };
   function resolve(ok, msg, wrongWords){
     if(locked) return; locked=true; clearInterval(G.timer); stat(ok);
-    if(ok){ G.streak++; G.bestStreak=Math.max(G.bestStreak,G.streak); const gain=10+Math.round(frac()*5)+Math.min(G.streak-1,5); G.score+=gain; sfxCorrect(G.streak); msg=(msg||'✔ Chính xác!')+`  +${gain}`; }
+    if(ok){ G.streak++; G.bestStreak=Math.max(G.bestStreak,G.streak); const gain=10+Math.round(frac()*5)+Math.min(G.streak-1,5); G.score+=gain; sfxCorrect(G.streak); msg=(msg||'Chính xác!')+`  +${gain}`; }
     else { G.streak=0; G.lives--; sfxWrong(); (wrongWords||(ch.w?[ch.w]:[])).forEach(w=>{ if(!G.wrong.includes(w)) G.wrong.push(w); }); }
     fb.className='fb '+(ok?'ok':'bad'); fb.textContent=msg; vgHud(G);
     setTimeout(()=>{ if(!document.body.contains(area)) return; G.i++; vgShow(body,pool); }, ok?800:1700);
@@ -568,26 +619,26 @@ function vgShow(body,pool){
   if(ch.type==='mean'||ch.type==='word'||ch.type==='listen'){
     const w=ch.w, ansField = ch.type==='word' ? 'en' : 'vi';
     const opts=shuffle([w,...vgDistract(w,ansField)]);
-    const prompt = ch.type==='word' ? `<b>${esc(w.vi)}</b>` : ch.type==='mean' ? `<b>${esc(w.en)}</b> <button class="spk" id="vsp">🔊</button>` : `<button class="spk big-spk" id="vsp">🔊</button><div class="muted" style="font-size:14px">Nghe và chọn nghĩa đúng</div>${('speechSynthesis' in window)?'':`<b>${esc(w.en)}</b>`}`;
-    area.innerHTML=`<div class="q" style="font-size:28px">${prompt}</div><div class="opts">${opts.map((o,i)=>`<button class="opt" data-i="${i}"><b>${'ABCD'[i]}</b><span>${esc(o[ansField])}</span></button>`).join('')}</div>`;
+    const prompt = ch.type==='word' ? `<b>${esc(w.vi)}</b>` : ch.type==='mean' ? `<b>${esc(w.en)}</b> <button class="spk" id="vsp" aria-label="Nghe phát âm">${ic('sound')}</button>` : `<button class="spk big-spk" id="vsp" aria-label="Nghe phát âm">${ic('sound')}</button><div class="muted" style="font-size:14px">Nghe và chọn nghĩa đúng</div>${('speechSynthesis' in window)?'':`<b>${esc(w.en)}</b>`}`;
+    area.innerHTML=`<div class="q vq">${prompt}</div><div class="opts">${opts.map((o,i)=>`<button class="opt" data-i="${i}"><b>${'ABCD'[i]}</b><span>${esc(o[ansField])}</span></button>`).join('')}</div>`;
     const sp=$('#vsp'); if(sp) sp.onclick=()=>speak(w.en);
     if(ch.type==='listen') setTimeout(()=>speak(w.en),250);
     area.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
       if(locked) return; const ok=opts[+b.dataset.i]===w; b.classList.add(ok?'ok':'bad');
       if(!ok) area.querySelectorAll('.opt')[opts.indexOf(w)].classList.add('ok');
-      resolve(ok, ok?'':'✘ Đáp án đúng: '+w[ansField]);
+      resolve(ok, ok?'':'Đáp án đúng: '+w[ansField]);
     });
   }
 
   /* ----- gõ từ ----- */
   if(ch.type==='type'){
     const w=ch.w, main=vgMain(w.en), hint=main.split('').map((c,i)=>/[A-Za-z]/.test(c)?(i===0?c:'_'):c).join(' ');
-    area.innerHTML=`<div class="q" style="font-size:28px">Gõ từ tiếng Anh có nghĩa: <b>${esc(w.vi)}</b></div>
+    area.innerHTML=`<div class="q vq">Gõ từ tiếng Anh có nghĩa: <b>${esc(w.vi)}</b></div>
       <div class="vg-hint">${esc(hint)}</div>
       <div class="center"><input type="text" id="vgi" class="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Gõ đáp án...">
       <div class="row" style="justify-content:center"><button class="btn" id="vgok">Trả lời</button></div></div>`;
     const inp=$('#vgi'); inp.focus();
-    const submit=()=>{ if(locked||!inp.value.trim()) return; const ok=vgAnswers(w).has(vgNorm(inp.value)); inp.disabled=true; inp.style.background=ok?'#bbf7d0':'#fecaca'; resolve(ok, ok?'':'✘ Đáp án đúng: '+main); };
+    const submit=()=>{ if(locked||!inp.value.trim()) return; const ok=vgAnswers(w).has(vgNorm(inp.value)); inp.disabled=true; inp.style.background=ok?'#bbf7d0':'#fecaca'; resolve(ok, ok?'':'Đáp án đúng: '+main); };
     $('#vgok').onclick=submit; inp.onkeydown=e=>{ if(e.key==='Enter') submit(); };
   }
 
@@ -595,30 +646,30 @@ function vgShow(body,pool){
   if(ch.type==='scramble'){
     const w=ch.w, isWords=ch.tokens.length<=5 && vgMain(w.en).includes(' '), target=vgNorm(vgMain(w.en)), picked=[];
     const draw=()=>{
-      area.innerHTML=`<div class="q" style="font-size:26px">Sắp xếp ${isWords?'các từ':'các chữ cái'} thành từ có nghĩa: <b>${esc(w.vi)}</b></div>
+      area.innerHTML=`<div class="q vq">Sắp xếp ${isWords?'các từ':'các chữ cái'} thành từ có nghĩa: <b>${esc(w.vi)}</b></div>
         <div class="vg-slots" id="vgsl">${picked.map((k,i)=>`<button class="tile on" data-s="${i}">${esc(ch.tokens[k])}</button>`).join('')||'<span class="muted">Bấm vào các ô bên dưới theo đúng thứ tự…</span>'}</div>
         <div class="vg-tiles">${ch.tokens.map((t,k)=>`<button class="tile" data-k="${k}" ${picked.includes(k)?'disabled':''}>${esc(t)}</button>`).join('')}</div>
-        <div class="row" style="justify-content:center"><button class="btn alt sm" id="vgclr">↺ Làm lại</button></div>`;
+        <div class="row" style="justify-content:center"><button class="btn alt sm" id="vgclr">${ic('redo',16)} Làm lại</button></div>`;
       area.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{ if(locked) return; picked.push(+b.dataset.k); draw(); if(picked.length===ch.tokens.length) check(); });
       area.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{ if(locked) return; picked.splice(+b.dataset.s,1); draw(); });
       $('#vgclr').onclick=()=>{ if(!locked){ picked.length=0; draw(); } };
     };
-    const check=()=>{ const got=vgNorm(picked.map(k=>ch.tokens[k]).join(isWords?' ':'')); const ok=got===target||vgAnswers(w).has(got); area.querySelectorAll('.vg-slots .tile').forEach(t=>t.classList.add(ok?'okt':'badt')); resolve(ok, ok?'':'✘ Đáp án đúng: '+vgMain(w.en)); };
+    const check=()=>{ const got=vgNorm(picked.map(k=>ch.tokens[k]).join(isWords?' ':'')); const ok=got===target||vgAnswers(w).has(got); area.querySelectorAll('.vg-slots .tile').forEach(t=>t.classList.add(ok?'okt':'badt')); resolve(ok, ok?'':'Đáp án đúng: '+vgMain(w.en)); };
     draw();
   }
 
   /* ----- ghép cặp ----- */
   if(ch.type==='match'){
     const ws=ch.pairs, left=shuffle(ws), right=shuffle(ws); let selL=null, done=0, mistakes=0; const missed=[];
-    area.innerHTML=`<div class="q" style="font-size:22px">Ghép từ tiếng Anh với nghĩa tiếng Việt (sai tối đa 2 lần)</div>
+    area.innerHTML=`<div class="q vq sm">Ghép từ tiếng Anh với nghĩa tiếng Việt (sai tối đa 2 lần)</div>
       <div class="vg-match"><div>${left.map((w,i)=>`<button class="mcell" data-l="${i}">${esc(w.en)}</button>`).join('')}</div>
       <div>${right.map((w,i)=>`<button class="mcell vi" data-r="${i}">${esc(w.vi)}</button>`).join('')}</div></div>`;
     area.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{ if(locked||b.classList.contains('okc')) return; area.querySelectorAll('[data-l]').forEach(x=>x.classList.remove('sel')); b.classList.add('sel'); selL=+b.dataset.l; speak(left[selL].en); });
     area.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{
       if(locked||selL===null||b.classList.contains('okc')) return; const lw=left[selL], rw=right[+b.dataset.r], lb=area.querySelector(`[data-l="${selL}"]`);
-      if(lw===rw){ lb.classList.remove('sel'); lb.classList.add('okc'); b.classList.add('okc'); selL=null; if(++done===ws.length) resolve(true,'✔ Ghép đúng hết!'); }
+      if(lw===rw){ lb.classList.remove('sel'); lb.classList.add('okc'); b.classList.add('okc'); selL=null; if(++done===ws.length) resolve(true,'Ghép đúng hết!'); }
       else { mistakes++; if(!missed.includes(lw)) missed.push(lw); b.classList.add('shake'); lb.classList.add('shake'); setTimeout(()=>{ b.classList.remove('shake'); lb.classList.remove('shake'); },380); sfxWrong();
-        if(mistakes>2) resolve(false,'✘ Sai quá 2 lần', missed); }
+        if(mistakes>2) resolve(false,'Sai quá 2 lần', missed); }
     });
   }
 }
@@ -629,14 +680,14 @@ function vgEnd(body,pool){
   if(isBest){ try{ localStorage.setItem('tvo_vbest', String(G.score)); }catch(e){} }
   const s=vKnownSet(); G.wrong.forEach(w=>s.delete(vKey(w))); vSaveKnown(s);
   const totalN=Object.values(G.stats).reduce((a,x)=>a+x.n,0), okN=Object.values(G.stats).reduce((a,x)=>a+x.ok,0);
-  body.innerHTML=`<div class="center"><div class="medal">${won?(okN===totalN?'🏆':'🎉'):'💔'}</div>
+  body.innerHTML=`<div class="center"><div class="result-mark ${won?'gold':'plain'}">${ic(won?'trophy':'heart',44)}</div>
     <h2>${won?'Hoàn thành thử thách!':'Hết mạng rồi!'}</h2>
     <div class="big">${G.score}</div>
-    ${isBest?'<p><b>🏅 Kỷ lục mới!</b></p>':`<p class="muted">Điểm cao nhất: ${Math.max(prevBest,G.score)}</p>`}
-    <p class="muted">Đúng ${okN}/${totalN} thử thách · chuỗi đúng dài nhất 🔥 ${G.bestStreak}</p>
-    <div class="vg-types" style="justify-content:center">${Object.entries(VG_TYPES).filter(([k])=>G.stats[k]).map(([k,t])=>`<span class="vg-type">${t.icon} ${t.name}: <b>${G.stats[k].ok}/${G.stats[k].n}</b></span>`).join('')}</div>
-    ${G.wrong.length?`<div style="text-align:left"><h2>Cần ôn lại</h2><ul class="wrong">${G.wrong.map(w=>`<li><b>${esc(w.en)}</b> — ${esc(w.vi)}</li>`).join('')}</ul></div>`:'<p>Không sai từ nào, quá xuất sắc! 🎉</p>'}
-    <div class="row" style="justify-content:center"><button class="btn" id="gagain">Chơi lại 🔁</button>${G.wrong.length?'<button class="btn alt" id="greview">Ôn các từ sai 🃏</button>':''}</div></div>`;
+    ${isBest?'<p><b>Kỷ lục mới!</b></p>':`<p class="muted">Điểm cao nhất: ${Math.max(prevBest,G.score)}</p>`}
+    <p class="muted">Đúng ${okN}/${totalN} thử thách · chuỗi đúng dài nhất ${G.bestStreak}</p>
+    <div class="vg-types" style="justify-content:center">${Object.entries(VG_TYPES).filter(([k])=>G.stats[k]).map(([k,t])=>`<span class="vg-type">${ic(t.icon,18)} ${t.name}: <b>${G.stats[k].ok}/${G.stats[k].n}</b></span>`).join('')}</div>
+    ${G.wrong.length?`<div style="text-align:left"><h2>Cần ôn lại</h2><ul class="wrong">${G.wrong.map(w=>`<li><b>${esc(w.en)}</b>: ${esc(w.vi)}</li>`).join('')}</ul></div>`:'<p>Không sai từ nào, quá xuất sắc!</p>'}
+    <div class="row" style="justify-content:center"><button class="btn" id="gagain">${ic('redo')} Chơi lại</button>${G.wrong.length?`<button class="btn alt" id="greview">${ic('cards')} Ôn các từ sai</button>`:''}</div></div>`;
   if(won) confetti();
   $('#gagain').onclick=()=>{ vs.game=null; vGame(body,pool); };
   const r=$('#greview'); if(r) r.onclick=()=>{ vs.mode='cards'; vs.only=[...G.wrong]; vs.idx=0; vs.flipped=false; vs.deck=[]; showVocab(); };
