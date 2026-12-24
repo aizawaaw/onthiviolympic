@@ -7,8 +7,8 @@
 <link rel="stylesheet" href="katex/katex.min.css">
 <meta name="theme-color" content="#26236b">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="scenes.css?v=20261223">
-<link rel="stylesheet" href="styles.css?v=20261223">
+<link rel="stylesheet" href="scenes.css?v=20261224">
+<link rel="stylesheet" href="styles.css?v=20261224">
 </head>
 <body>
 <header>
@@ -48,19 +48,20 @@
 
 <script src="katex/katex.min.js"></script>
 <script src="katex/auto-render.min.js"></script>
-<script src="icons.js?v=20261223"></script>
-<script src="config.js?v=20261223"></script>
-<script src="questions.js?v=20261223"></script>
-<script src="questions2.js?v=20261223"></script>
-<script src="questions3.js?v=20261223"></script>
-<script src="questions4.js?v=20261223"></script>
-<script src="questions5.js?v=20261223"></script>
-<script src="questions6.js?v=20261223"></script>
-<script src="questions7.js?v=20261223"></script>
-<script src="questions8.js?v=20261223"></script>
-<script src="solutions.js?v=20261223"></script>
-<script src="games.js?v=20261223"></script>
-<script src="levels.js?v=20261223"></script>
+<script src="icons.js?v=20261224"></script>
+<script src="config.js?v=20261224"></script>
+<script src="questions.js?v=20261224"></script>
+<script src="questions2.js?v=20261224"></script>
+<script src="questions3.js?v=20261224"></script>
+<script src="questions4.js?v=20261224"></script>
+<script src="questions5.js?v=20261224"></script>
+<script src="questions6.js?v=20261224"></script>
+<script src="questions7.js?v=20261224"></script>
+<script src="questions8.js?v=20261224"></script>
+<script src="questions9.js?v=20261224"></script>
+<script src="solutions.js?v=20261224"></script>
+<script src="games.js?v=20261224"></script>
+<script src="levels.js?v=20261224"></script>
 <script>
 /* ===== Tiện ích ===== */
 const $ = s => document.querySelector(s);
@@ -603,6 +604,9 @@ const EXAMS = [
   { name:'Vòng TP – Đề 1', sub:'', qs:QUESTIONS_C1, city:true },
   { name:'Vòng TP – Đề 2', sub:'', qs:QUESTIONS_C2, city:true },
   { name:'Vòng TP – Đề 3', sub:'', qs:QUESTIONS_C3, city:true },
+  { name:'Vòng trường – Đề 1', sub:'', qs:QUESTIONS_S1, school:true },
+  { name:'Vòng trường – Đề 2', sub:'', qs:QUESTIONS_S2, school:true },
+  { name:'Vòng trường – Đề 3', sub:'', qs:QUESTIONS_S3, school:true },
 ];
 let examIdx = 0, BANK = EXAMS[0].qs, bankName = EXAMS[0].name;
 function selectExam(i){
@@ -1269,7 +1273,7 @@ function showHome(){
   const lb = loadLB();
   const totalQ = Math.min(PER_ROUND_MAX, Math.floor(BANK.length/N_ROUNDS))*N_ROUNDS;
 
-  const tile = e => { const i=EXAMS.indexOf(e); return `<button class="exam-btn" type="button" data-e="${i}" data-n="${esc(e.name)}"><b>${esc(e.name)}</b><span class="eb-st">${e.custom?esc(e.sub):''}</span></button>`; };
+  const tile = e => { const i=EXAMS.indexOf(e); return `<button class="exam-btn" type="button" data-e="${i}" data-n="${esc(e.name)}"><b>${esc(e.name).replace(/ (\d+)$/,'&nbsp;$1')}</b><span class="eb-st">${e.custom?esc(e.sub):''}</span></button>`; };
   setStage(`<div class="home">
     <div class="home-main">
       <h1>Chào mừng đến Violympic!</h1>
@@ -1277,7 +1281,9 @@ function showHome(){
 
       <section class="exam-pick">
         <h2>Đề luyện tập</h2>
-        <div class="exam-btns">${EXAMS.filter(e=>!e.city).map(tile).join('')}</div>
+        <div class="exam-btns">${EXAMS.filter(e=>!e.city&&!e.school).map(tile).join('')}</div>
+        <h2>Ôn thi vòng trường</h2>
+        <div class="exam-btns school">${EXAMS.filter(e=>e.school).map(tile).join('')}</div>
         <h2>Ôn thi vòng thành phố</h2>
         <div class="exam-btns city">${EXAMS.filter(e=>e.city).map(tile).join('')}</div>
       </section>
@@ -1633,6 +1639,6 @@ setInterval(syncTabs, 500);
 
 showHome();
 </script>
-<script src="vocab.js?v=20261223"></script>
+<script src="vocab.js?v=20261224"></script>
 </body>
 </html>

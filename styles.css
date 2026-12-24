@@ -184,7 +184,7 @@ input[type="text"]:focus, select:focus { outline: none; border-color: var(--pri)
 .exam-pick h2 { margin: 30px 0 12px; }
 .exam-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 .exam-btn {
-  min-height: 64px; padding: 9px 16px;
+  min-height: 64px; padding: 9px 12px;
   display: flex; flex-direction: column; justify-content: center; gap: 2px;
   border: 1.5px solid var(--border); border-radius: var(--radius-md);
   background: var(--surface); color: var(--ink); text-align: left; cursor: pointer;
@@ -352,6 +352,8 @@ input[type="text"].ans.bad-inp { background: var(--bad-soft); border-color: var(
 .badge-ans { background: var(--ok-soft); color: #065f46; }
 .sol { margin-top: 10px; padding: 12px 14px; border-radius: var(--radius-md); background: #fff8e6; color: #3f3420; font-size: 15px; line-height: 1.75; text-align: left; }
 .sol b { color: var(--gold-dark); }
+.sol-step { display: block; margin-top: 8px; }
+.sol-ref { display: block; margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(146, 84, 14, .18); font-size: 13.5px; font-weight: 600; color: #713a0c; }
 .save-note { margin-top: 22px; font-size: 14px; color: var(--ink-soft); }
 .conf-piece { position: fixed; top: -20px; z-index: 60; pointer-events: none; border-radius: 3px; animation: confFall var(--dur, 2.6s) cubic-bezier(.25, .46, .45, .94) forwards; }
 @keyframes confFall { 85% { opacity: 1; } 100% { transform: translateY(112vh) translateX(var(--drift, 40px)) rotate(720deg); opacity: 0; } }
