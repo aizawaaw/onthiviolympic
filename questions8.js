@@ -37,7 +37,7 @@ const D1 = [
 ['mc',R`Maths test scores (out of $10$) are recorded. Which value is unreasonable?`,'C',R`Điểm tối đa là $10$ nên $11$ không hợp lí.`,[R`$8.5$`,R`$10$`,R`$11$`,R`$0$`]],
 ['fill',R`The temperatures in six months are $16, 17, 20, 23, 28, 29$ (in $^\circ$C). What is the biggest increase between two consecutive months?`,'5',R`Các mức tăng: $1,3,3,5,1$. Lớn nhất là $5$ (từ tháng 4 đến tháng 5).`],
 ['fill',R`The mean of five numbers is $12$. Four of them are $10, 11, 13, 15$. Find the fifth number.`,'11',R`Tổng $=5\cdot12=60$. Số còn lại $=60-(10+11+13+15)=11$.`],
-['fill',R`If $a+b=7$ and $ab=10$, find $a^2+b^2$.`,'29',R`$a^2+b^2=(a+b)^2-2ab=49-20=29$.`],
+['fill',R`If $a+b=7$ and $ab=10$, find $a^2+b^2$.`,'29',R`Dùng tính chất phân phối của phép nhân đối với phép cộng:<span class="sol-step">$(a+b)\cdot(a+b)=a\cdot(a+b)+b\cdot(a+b)=a^2+ab+ab+b^2$.</span><span class="sol-step">Thay $a+b=7$ và $ab=10$: $7\cdot7=a^2+b^2+10+10$.</span><span class="sol-step">Vậy $a^2+b^2=49-20=29$.</span>`],
 ];
 
 const D2 = [
@@ -45,8 +45,8 @@ const D2 = [
 ['fill',R`Calculate $\dfrac{3^{10}\cdot9^4}{27^5}$.`,'27',R`$\dfrac{3^{10}\cdot3^8}{3^{15}}=3^{3}=27$.`],
 ['mc',R`Find $x$ if $|x+2|=|x-4|$.`,'B',R`$x+2=x-4$ (vô nghiệm) hoặc $x+2=-(x-4)\Rightarrow2x=2\Rightarrow x=1$.`,[R`$0$`,R`$1$`,R`$2$`,R`$3$`]],
 ['fill',R`Find the product of all values of $x$ such that $\dfrac{x+1}{4}=\dfrac{9}{x+1}$.`,'-35',R`$(x+1)^2=36\Rightarrow x+1=\pm6\Rightarrow x=5$ hoặc $x=-7$. Tích $=-35$.`],
-['fill',R`Find the last two digits of $2^{100}$.`,'76',R`$2^{10}=1024\to24$; $24^2=576\to76$ nên $2^{20}\equiv76$. Số $76$ nhân với chính nó vẫn tận cùng $76$, nên $2^{100}$ tận cùng $76$.`],
-['fill',R`How many zeros are at the end of $50!$?`,'12',R`Số thừa số $5$: $\lfloor50/5\rfloor+\lfloor50/25\rfloor=10+2=12$.`],
+['fill',R`Find the last two digits of $2^{100}$.`,'76',R`$2^{10}=1024$ có hai chữ số tận cùng là $24$.<span class="sol-step">$2^{20}=2^{10}\cdot2^{10}$. Hai chữ số tận cùng của tích chỉ phụ thuộc hai chữ số tận cùng của các thừa số: $24\cdot24=576$, nên $2^{20}$ tận cùng là $76$.</span><span class="sol-step">$76\cdot76=5776$ nên nhân các số tận cùng $76$ với nhau vẫn được số tận cùng $76$.</span><span class="sol-step">$2^{100}=(2^{20})^5$ là tích của $5$ thừa số tận cùng $76$, nên tận cùng là $76$.</span>`],
+['fill',R`How many zeros are at the end of $50!$?`,'12',R`$50!=1\cdot2\cdot3\cdots50$. Mỗi chữ số $0$ tận cùng ứng với một cặp thừa số $2\cdot5=10$.<span class="sol-step">Từ $1$ đến $50$ có $50:5=10$ số chia hết cho $5$: $5,10,15,\ldots,50$. Riêng $25=5\cdot5$ và $50=2\cdot5\cdot5$ có hai thừa số $5$, nên có tất cả $10+2=12$ thừa số $5$.</span><span class="sol-step">Có $25$ số chẵn nên có ít nhất $25$ thừa số $2$, đủ để ghép cặp với $12$ thừa số $5$.</span><span class="sol-step">Vậy có $12$ chữ số $0$ tận cùng.</span>`],
 ['fill',R`How many two-digit numbers are divisible by both $3$ and $4$?`,'8',R`Chia hết cho 3 và 4 tức chia hết cho $12$: $12,24,\ldots,96$, có $8$ số.`],
 ['fill',R`Find the smallest three-digit number divisible by $4$, $5$ and $6$.`,'120',R`BCNN$(4,5,6)=60$; số có ba chữ số nhỏ nhất là $2\cdot60=120$.`],
 ['mc',R`What is the sum of all prime numbers less than $20$?`,'B',R`$2+3+5+7+11+13+17+19=77$.`,[R`$75$`,R`$77$`,R`$78$`,R`$81$`]],
