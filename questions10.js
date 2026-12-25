@@ -1,4 +1,4 @@
-/* Ôn thi vòng thành phố – Đề 4, 5, 6: các dạng lạ (phép toán mới, tìm lỗi sai, gấp giấy, bật tắt đèn, thêm thẻ, đọc biểu đồ...).
+/* Ôn thi vòng thành phố – Đề 4, 5, 6: form đề Violympic (10 trắc nghiệm + 20 điền, câu hỏi ngắn), ý tưởng lạ nằm ở cách giải.
  * Phạm vi: Toán 6 và hết học kì 1 Toán 7 (SGK Kết nối tri thức, tập 1). Câu hỏi tự soạn. Nạp SAU questions9.js (dùng mkExam).
  * Mỗi dòng: [mức, loại, câu hỏi, đáp án, bài, lời giải, phương án, hình]. Mỗi mức có 9-9-9-3 câu.
  */
@@ -35,22 +35,15 @@ const zigzag = (() => {   // Ax // By, đường gấp khúc A-C-D-B
     tx(26,20,'A',IT)+tx(266,27,'x',IT)+tx(C[0]+8,C[1]+5,'C',IT)+tx(D[0]-18,D[1]+5,'D',IT)+tx(B[0]+7,B[1]+5,'B',IT)+tx(38,B[1]+5,'y',IT)
     +tx(86,36,'25°','font-size="12"')+tx(C[0]-46,C[1]+5,'60°','font-size="12"')+tx(D[0]+25,D[1]-1,'50°','font-size="12"')+tx(B[0]-66,B[1]-3,'?','font-size="13" font-weight="700"'), 'Zigzag line between two parallel rays');
 })();
-const foldFig = (() => {   // gấp dải giấy ABCD theo EF, góc EFC = 65°
-  const F=[170,170], h=70, E=[F[0]+h/Math.tan(rad(65)),F[1]-h], C2=go(F,130,130), D=[300,100], ED=D[0]-E[0], D2=go(E,130,ED), G=[F[0]-h/Math.tan(rad(50)),100];
-  const dash='stroke-dasharray="5 4" opacity=".55"';
-  return svg(330,200, ln([20,100],E)+ln([20,100],[20,170])+ln([20,170],F)+ln(E,D,dash)+ln(D,[300,170],dash)+ln(F,[300,170],dash)+ln(E,F,'stroke="#4f46e5" stroke-width="2.2"')+ln(F,C2)+ln(C2,D2)+ln(D2,E)+arc(F,0,65,24)+arc(G,-50,0,18),
-    tx(6,98,'A',IT)+tx(6,182,'B',IT)+tx(304,186,'C',IT)+tx(304,98,'D',IT)+tx(E[0]+6,94,'E',IT)+tx(F[0]-4,188,'F',IT)+tx(G[0]-13,116,'G',IT)+tx(C2[0]-20,C2[1]+2,"C'",IT)+tx(D2[0]+4,D2[1]-4,"D'",IT)+tx(F[0]+28,F[1]-10,'65°','font-size="12"')+tx(G[0]+21,G[1]+14,'?','font-size="13" font-weight="700"'), 'Folded paper strip');
+const bisFig = (() => {   // AD // BC, FE là phân giác góc GFC, góc EFC = 65°
+  const F=[130,130], h=105, G=[F[0]-h/Math.tan(rad(50)),25], E=[F[0]+h/Math.tan(rad(65)),25];
+  return svg(290,155, ln([14,25],[262,25])+ln([14,130],[262,130])+ln(F,G)+ln(F,E,'stroke="#4f46e5" stroke-width="2.2"')+arc(F,0,65,24)+arc(F,65,130,29)+arc(G,-50,0,20),
+    tx(2,20,'A',IT)+tx(266,20,'D',IT)+tx(2,146,'B',IT)+tx(266,146,'C',IT)+tx(G[0]-6,17,'G',IT)+tx(E[0]-3,17,'E',IT)+tx(F[0]-4,148,'F',IT)+tx(F[0]+29,F[1]-10,'65°','font-size="12"')+tx(G[0]+23,G[1]+17,'?','font-size="13" font-weight="700"'), 'AD parallel to BC, FE bisects angle GFC');
 })();
 const squareFig = (() => {
   const A=[30,180], B=[190,180], C=[190,20], D=[30,20], E=[110,180-80*Math.sqrt(3)];
   return svg(220,205, `<rect x="30" y="20" width="160" height="160"/>`+ln(A,E)+ln(B,E)+ln(C,E)+ln(D,E),
     tx(14,194,'A',IT)+tx(196,194,'B',IT)+tx(196,20,'C',IT)+tx(12,20,'D',IT)+tx(105,E[1]+20,'E',IT), 'Square ABCD with equilateral triangle ABE inside');
-})();
-const magicFig = (() => {
-  const v=[['1/4','3/2','−1/4'],['','1/2',''],['x','','']]; let g='', t='';
-  for(let i=0;i<=3;i++) g+=ln([10+i*56,10],[10+i*56,178])+ln([10,10+i*56],[178,10+i*56]);
-  v.forEach((row,r)=>row.forEach((c,k)=>{ if(c) t+=tx(38+k*56,43+r*56,c,MID+' font-size="16" font-weight="600"'+(c==='x'?' '+IT:'')); }));
-  return svg(188,188,g,t,'Magic square with some numbers missing');
 })();
 const bowFig = (() => {   // AB // CD, AD cắt BC tại O
   const A=[40,24], B=[250,24], w=210, h1=w/(1/Math.tan(rad(40))+1/Math.tan(rad(65))), O=[A[0]+h1/Math.tan(rad(40)),24+h1], k=.55;
@@ -61,34 +54,35 @@ const bowFig = (() => {   // AB // CD, AD cắt BC tại O
 
 const D4 = [
 /* ----- mức 1 ----- */
-[1,'mc',R`Three of these four numbers are equal. Which one is different?`,'D',5,R`$\dfrac34=0.75$ và $-\left(\dfrac{-6}8\right)=\dfrac68=0.75$.
+[1,'mc',R`Which of the following numbers is not equal to $0.75$?`,'D',5,R`$\dfrac34=0.75$ và $-\left(\dfrac{-6}8\right)=\dfrac68=0.75$.
 Còn $0.7(5)=0.7555\ldots$ khác $0.75$.`,[R`$0.75$`,R`$\dfrac34$`,R`$-\left(\dfrac{-6}{8}\right)$`,R`$0.7(5)$`]],
-[1,'fill',R`A new operation is defined by $a\star b=a\cdot b-(a+b)$. Calculate $\left(-\dfrac12\right)\star4$.`,'-11/2',2,R`Thay $a=-\dfrac12$, $b=4$ vào công thức: $\left(-\dfrac12\right)\cdot4-\left(-\dfrac12+4\right)$.
-$=-2-\dfrac72=-\dfrac{11}2$.`],
-[1,'fill',R`On a number line, point $A$ represents $-\dfrac34$ and point $B$ represents $\dfrac54$. Which number does the midpoint $M$ of $AB$ represent?`,'1/4',1,R`Độ dài $AB=\dfrac54-\left(-\dfrac34\right)=2$ (đơn vị), nên $AM=1$.
+[1,'fill',R`Given $x=-\dfrac12$ and $y=4$. Find the value of $xy-(x+y)$. Write your answer as a fraction.`,'-11/2',2,R`$xy=\left(-\dfrac12\right)\cdot4=-2$ và $x+y=-\dfrac12+4=\dfrac72$.
+$xy-(x+y)=-2-\dfrac72=-\dfrac{11}2$.`],
+[1,'fill',R`On a number line, point $A$ represents $-\dfrac34$ and point $B$ represents $\dfrac54$. Which number does the midpoint $M$ of $AB$ represent? Write your answer as a fraction.`,'1/4',1,R`Độ dài $AB=\dfrac54-\left(-\dfrac34\right)=2$ (đơn vị), nên $AM=1$.
 $M$ nằm bên phải $A$ và cách $A$ một đơn vị: $-\dfrac34+1=\dfrac14$.`],
-[1,'mc',R`Lan calculates $(-2)^2\cdot(-2)^3$ as follows.<br>Step 1: $=(-2)^{2+3}$ &nbsp; Step 2: $=(-2)^5$ &nbsp; Step 3: $=32$<br>In which step is the first mistake?`,'C',3,R`Nhân hai luỹ thừa cùng cơ số thì cộng số mũ nên bước 1 và bước 2 đúng.
-Luỹ thừa bậc lẻ của số âm là số âm: $(-2)^5=-32$. Bước 3 sai.`,[R`Step 1`,R`Step 2`,R`Step 3`,R`There is no mistake.`]],
-[1,'fill',R`What is the angle, in degrees, between the hour hand and the minute hand of a clock at $5$ o'clock?`,'150','Toán 6. Góc và số đo góc',R`Mặt đồng hồ có $12$ khoảng giờ bằng nhau, mỗi khoảng ứng với góc $360^\circ:12=30^\circ$.
-Lúc $5$ giờ hai kim cách nhau $5$ khoảng: $5\cdot30^\circ=150^\circ$.`],
+[1,'mc',R`Which of the following numbers is negative?`,'A',3,R`Luỹ thừa bậc chẵn của số âm là số dương, bậc lẻ là số âm.
+$(-4)^{2026}>0$ nên $-(-4)^{2026}<0$.
+Các số còn lại đều dương: $(-3)^{2025}<0$ nên $-(-3)^{2025}>0$; $(-2)^{2026}>0$; $(-5)^{2025}\cdot(-2)^3$ là tích của hai số âm.`,[R`$-(-4)^{2026}$`,R`$-(-3)^{2025}$`,R`$(-2)^{2026}$`,R`$(-5)^{2025}\cdot(-2)^3$`]],
+[1,'fill',R`Two lines intersect at $O$. The sum of three of the four angles formed is $290^\circ$. Find the measure of each acute angle in degrees.`,'70',8,R`Bốn góc quanh điểm $O$ có tổng $360^\circ$, nên góc thứ tư bằng $360^\circ-290^\circ=70^\circ$.
+Đó là góc nhọn; góc đối đỉnh với nó cũng bằng $70^\circ$.`],
 [1,'fill',R`What is the $100$th digit after the decimal point of $0.(36)$?`,'6',5,R`$0.(36)=0.363636\ldots$: các chữ số ở vị trí lẻ là $3$, ở vị trí chẵn là $6$.
 $100$ là số chẵn nên chữ số cần tìm là $6$.`],
-[1,'fill',R`Calculate $\sqrt{\sqrt{81}+7}$.`,'4',6,R`$\sqrt{81}=9$ nên biểu thức bằng $\sqrt{9+7}=\sqrt{16}=4$.`],
+[1,'fill',R`Find the value of $\sqrt{\sqrt{81}+7}$.`,'4',6,R`$\sqrt{81}=9$ nên biểu thức bằng $\sqrt{9+7}=\sqrt{16}=4$.`],
 [1,'mc',R`If $|x|=-x$, what can you say about $x$?`,'B',7,R`$|x|\ge0$ nên $-x\ge0$, tức là $x\le0$.
 Ngược lại, nếu $x\le0$ thì $|x|=-x$ (đúng cả khi $x=0$).`,[R`$x$ is positive.`,R`$x$ is negative or zero.`,R`$x$ must be zero.`,R`$x$ can be any number.`]],
 [1,'mc',R`In a triangle, one angle is equal to the sum of the other two angles. What kind of triangle is it?`,'C',12,R`Gọi góc đó là $\widehat A$: $\widehat A=\widehat B+\widehat C$.
 Mà $\widehat A+\widehat B+\widehat C=180^\circ$ nên $2\widehat A=180^\circ$, $\widehat A=90^\circ$. Tam giác đó là tam giác vuông.`,[R`An acute triangle`,R`An obtuse triangle`,R`A right triangle`,R`An equilateral triangle`]],
 /* ----- mức 2 ----- */
-[2,'fill',R`A number machine multiplies the input by $-\dfrac23$ and then adds $\dfrac56$. The output is $\dfrac12$. What is the input?`,'1/2',4,R`Gọi số đưa vào là $x$: $-\dfrac23x+\dfrac56=\dfrac12$.
+[2,'fill',R`When a number is multiplied by $-\dfrac23$ and then $\dfrac56$ is added, the result is $\dfrac12$. Find the number. Write your answer as a fraction.`,'1/2',4,R`Gọi số cần tìm là $x$: $-\dfrac23x+\dfrac56=\dfrac12$.
 Chuyển vế: $-\dfrac23x=\dfrac12-\dfrac56=-\dfrac13$.
 $x=-\dfrac13:\left(-\dfrac23\right)=\dfrac12$.`],
-[2,'fill',R`A palindrome reads the same from left to right and from right to left, for example $373$. How many three-digit palindromes are divisible by $9$?`,'10','Toán 6. Dấu hiệu chia hết cho 9',R`Số có dạng $\overline{aba}$, chia hết cho $9$ khi $2a+b$ chia hết cho $9$.
+[2,'fill',R`How many three-digit numbers of the form $\overline{aba}$ are divisible by $9$?`,'10','Toán 6. Dấu hiệu chia hết cho 9',R`Số có dạng $\overline{aba}$, chia hết cho $9$ khi $2a+b$ chia hết cho $9$.
 Với mỗi $a$ từ $1$ đến $8$ có đúng một chữ số $b$: $171,252,333,414,585,666,747,828$.
 Với $a=9$ có hai số: $909$ và $999$. Tất cả có $8+2=10$ số.`],
-[2,'fill',R`How many digits does the number $2^{10}\cdot5^{12}$ have?`,'12',3,R`$2^{10}\cdot5^{12}=(2\cdot5)^{10}\cdot5^2=25\cdot10^{10}$.
-Số này gồm $25$ và $10$ chữ số $0$ phía sau, nên có $12$ chữ số.`],
-[2,'mc',R`A sheet of paper is $0.1$ mm thick. Each time it is folded in half, the thickness doubles. What is the least number of folds needed for a thickness of more than $10$ mm?`,'C',3,R`Sau $n$ lần gấp, độ dày là $0.1\cdot2^n$ (mm). Cần $0.1\cdot2^n>10$, tức $2^n>100$.
-$2^6=64<100$ và $2^7=128>100$ nên cần ít nhất $7$ lần.`,[R`$5$`,R`$6$`,R`$7$`,R`$100$`]],
+[2,'mc',R`How many digits does the number $2^{10}\cdot5^{12}$ have?`,'B',3,R`$2^{10}\cdot5^{12}=(2\cdot5)^{10}\cdot5^2=25\cdot10^{10}$.
+Số này gồm $25$ và $10$ chữ số $0$ phía sau, nên có $12$ chữ số.`,[R`$10$`,R`$12$`,R`$13$`,R`$22$`]],
+[2,'mc',R`How many natural numbers $n$ satisfy $2^{10}<4^n<2^{25}$?`,'C',3,R`$4^n=(2^2)^n=2^{2n}$ nên $10<2n<25$.
+$2n$ là số chẵn: $12,14,16,18,20,22,24$, tức $n\in\{6,7,8,9,10,11,12\}$. Có $7$ số.`,[R`$14$`,R`$8$`,R`$7$`,R`$6$`]],
 [2,'fill',R`$|x|=5$, $|y|=2$ and $xy<0$. Find $|x-y|$.`,'7',7,R`$xy<0$ nên $x$ và $y$ trái dấu: $x=5$, $y=-2$ hoặc $x=-5$, $y=2$.
 $x-y=7$ hoặc $x-y=-7$, nên $|x-y|=7$.`],
 [2,'fill',R`The pie chart shows the pets in a shop. There are $12$ more cats than birds. How many fish are there?`,'15',18,R`Số cá chiếm $100\%-35\%-25\%-15\%=25\%$.
@@ -97,16 +91,16 @@ Số cá: $60\cdot25\%=15$ (con).`,null,pieFig([['Cats',35,'35%'],['Dogs',25,'25
 [2,'fill',R`$\triangle ABC=\triangle DEF$ with $AB=5$, $BC=x+2$, $CA=9$, $DE=y-1$, $EF=8$ and $FD=z+3$. Find $x+y+z$.`,'18',13,R`Các cạnh tương ứng bằng nhau: $AB=DE$, $BC=EF$, $CA=FD$.
 $y-1=5$ nên $y=6$; $x+2=8$ nên $x=6$; $z+3=9$ nên $z=6$.
 $x+y+z=18$.`],
-[2,'fill',R`Calculate $\dfrac{1}{1+\dfrac{1}{1+\dfrac{1}{1+\dfrac12}}}$.`,'5/8',4,R`Tính từ dưới lên: $1+\dfrac12=\dfrac32$; $1+1:\dfrac32=1+\dfrac23=\dfrac53$; $1+1:\dfrac53=1+\dfrac35=\dfrac85$.
-Kết quả: $1:\dfrac85=\dfrac58$.`],
+[2,'mc',R`Find the value of $\dfrac{1}{1+\dfrac{1}{1+\dfrac{1}{1+\dfrac12}}}$.`,'B',4,R`Tính từ dưới lên: $1+\dfrac12=\dfrac32$; $1+1:\dfrac32=1+\dfrac23=\dfrac53$; $1+1:\dfrac53=1+\dfrac35=\dfrac85$.
+Kết quả: $1:\dfrac85=\dfrac58$.`,[R`$\dfrac35$`,R`$\dfrac58$`,R`$\dfrac85$`,R`$\dfrac23$`]],
 [2,'fill',R`The line graph shows the number of bikes repaired each day. Find the difference between the total for the two busiest days and the total for the two quietest days.`,'32',19,R`Đọc biểu đồ: thứ Hai $24$, thứ Ba $16$, thứ Tư $28$, thứ Năm $12$, thứ Sáu $32$.
 Hai ngày nhiều nhất: $32+28=60$. Hai ngày ít nhất: $12+16=28$.
 Hiệu: $60-28=32$.`,null,lineFig(['Mon','Tue','Wed','Thu','Fri'],[24,16,28,12,32],4,32,'Line graph of bikes repaired from Monday to Friday')],
 /* ----- mức 3 ----- */
-[3,'fill',R`An isosceles triangle has an exterior angle of $100^\circ$. Find the sum of all possible values of its vertex angle (the angle between the two equal sides), in degrees.`,'100',16,R`Góc trong kề bù với góc ngoài đó bằng $180^\circ-100^\circ=80^\circ$.
+[3,'mc',R`An isosceles triangle has an exterior angle of $100^\circ$. Find the sum of all possible values of its vertex angle (the angle between the two equal sides), in degrees.`,'C',16,R`Góc trong kề bù với góc ngoài đó bằng $180^\circ-100^\circ=80^\circ$.
 Nếu góc ở đỉnh bằng $80^\circ$: có một giá trị là $80^\circ$.
 Nếu góc ở đáy bằng $80^\circ$: góc ở đỉnh bằng $180^\circ-2\cdot80^\circ=20^\circ$.
-Tổng: $80^\circ+20^\circ=100^\circ$.`],
+Tổng: $80^\circ+20^\circ=100^\circ$.`,[R`$20^\circ$`,R`$80^\circ$`,R`$100^\circ$`,R`$160^\circ$`]],
 [3,'fill',R`In the figure, $Ax\parallel By$, $\widehat{xAC}=25^\circ$, $\widehat{ACD}=60^\circ$ and $\widehat{CDB}=50^\circ$. Find $\widehat{DBy}$ in degrees.`,'15',10,R`Qua $C$ và $D$ kẻ các đường thẳng song song với $Ax$ (cũng song song với $By$).
 Đường thẳng qua $C$ chia góc $ACD$ thành hai phần; phần trên so le trong với $\widehat{xAC}$ nên bằng $25^\circ$, phần dưới bằng $60^\circ-25^\circ=35^\circ$.
 Đường thẳng qua $D$ chia góc $CDB$ thành hai phần; phần trên so le trong với góc $35^\circ$, phần dưới bằng $50^\circ-35^\circ=15^\circ$.
@@ -115,66 +109,67 @@ $\widehat{DBy}$ so le trong với góc $15^\circ$ đó nên $\widehat{DBy}=15^\c
 $A$ lớn nhất khi $|x|-5$ là số dương nhỏ nhất, tức $|x|-5=1$ ($x=\pm6$): $A=12$.
 $A$ nhỏ nhất khi $|x|-5$ là số âm lớn nhất, tức $|x|-5=-1$ ($x=\pm4$): $A=-12$.
 Hiệu: $12-(-12)=24$.`,[R`$0$`,R`$12$`,R`$14.4$`,R`$24$`]],
-[3,'fill',R`The four-digit number $\overline{3a7b}$ is divisible by $45$. Find the sum of all possible values of the digit $a$.`,'11','Toán 6. Dấu hiệu chia hết cho 5 và cho 9',R`Chia hết cho $45$ tức là chia hết cho cả $5$ và $9$, nên $b=0$ hoặc $b=5$.
+[3,'mc',R`The four-digit number $\overline{3a7b}$ is divisible by $45$. Find the sum of all possible values of the digit $a$.`,'A','Toán 6. Dấu hiệu chia hết cho 5 và cho 9',R`Chia hết cho $45$ tức là chia hết cho cả $5$ và $9$, nên $b=0$ hoặc $b=5$.
 $b=0$: tổng các chữ số $10+a$ chia hết cho $9$ nên $a=8$.
 $b=5$: tổng các chữ số $15+a$ chia hết cho $9$ nên $a=3$.
-Tổng: $8+3=11$.`],
-[3,'fill',R`Eight identical robots can finish a job in $9$ hours. After $3$ hours, two robots stop working. How many more hours do the other six robots need to finish the job?`,'8',2,R`Coi cả công việc là $1$. Mỗi robot trong $1$ giờ làm được $\dfrac1{8\cdot9}=\dfrac1{72}$ công việc.
-Sau $3$ giờ, $8$ robot làm được $\dfrac{24}{72}=\dfrac13$, còn lại $\dfrac23$ công việc.
-$6$ robot mỗi giờ làm $\dfrac6{72}=\dfrac1{12}$ nên cần $\dfrac23:\dfrac1{12}=8$ (giờ).`],
-[3,'fill',R`A paper strip $ABCD$ ($AD\parallel BC$) is folded along $EF$ so that $C$ and $D$ move to $C'$ and $D'$. $FC'$ cuts $AD$ at $G$ and $\widehat{EFC}=65^\circ$. Find $\widehat{EGF}$ in degrees.`,'50',10,R`Khi gấp giấy, góc không đổi nên $\widehat{EFG}=\widehat{EFC}=65^\circ$.
-$\widehat{BFC}$ là góc bẹt nên $\widehat{BFG}=180^\circ-65^\circ-65^\circ=50^\circ$.
-$AD\parallel BC$ nên $\widehat{EGF}=\widehat{BFG}=50^\circ$ (hai góc so le trong).`,null,foldFig],
+Tổng: $8+3=11$.`,[R`$11$`,R`$8$`,R`$3$`,R`$10$`]],
+[3,'fill',R`$8$ workers can finish a job in $9$ hours. After $3$ hours, $2$ workers leave. How many more hours do the other workers need to finish the job? (All workers work at the same rate.)`,'8',2,R`Coi cả công việc là $1$. Mỗi người trong $1$ giờ làm được $\dfrac1{8\cdot9}=\dfrac1{72}$ công việc.
+Sau $3$ giờ, $8$ người làm được $\dfrac{24}{72}=\dfrac13$, còn lại $\dfrac23$ công việc.
+$6$ người mỗi giờ làm $\dfrac6{72}=\dfrac1{12}$ nên cần $\dfrac23:\dfrac1{12}=8$ (giờ).`],
+[3,'fill',R`In the figure, $AD\parallel BC$, $FE$ is the bisector of $\widehat{GFC}$ and $\widehat{EFC}=65^\circ$. Find $\widehat{EGF}$ in degrees.`,'50',10,R`$FE$ là tia phân giác của $\widehat{GFC}$ nên $\widehat{GFC}=2\cdot65^\circ=130^\circ$.
+$\widehat{BFG}$ kề bù với $\widehat{GFC}$: $\widehat{BFG}=180^\circ-130^\circ=50^\circ$.
+$AD\parallel BC$ nên $\widehat{EGF}=\widehat{BFG}=50^\circ$ (hai góc so le trong).`,null,bisFig],
 [3,'fill',R`In quadrilateral $ABCD$, $AB=AD$ and $CB=CD$. $\widehat{ABC}=112^\circ$ and $\widehat{BAD}=62^\circ$. Find $\widehat{BCD}$ in degrees.`,'74',13,R`Xét $\triangle ABC$ và $\triangle ADC$: $AB=AD$, $CB=CD$, $AC$ là cạnh chung. Vậy $\triangle ABC=\triangle ADC$ (c.c.c).
 Suy ra $\widehat{BAC}=\widehat{DAC}=62^\circ:2=31^\circ$ và $\widehat{ACB}=\widehat{ACD}$.
 $\widehat{ACB}=180^\circ-112^\circ-31^\circ=37^\circ$, nên $\widehat{BCD}=2\cdot37^\circ=74^\circ$.`],
-[3,'fill',R`Each student joins exactly one club. A report says: Reading $35\%$, Music $20\%$, Sport $40\%$, Chess $15\%$. Only the figure for Chess is wrong. If $8$ students are in the Chess club, how many students are there altogether?`,'160',18,R`Tổng các tỉ lệ phải bằng $100\%$, nên tỉ lệ đúng của câu lạc bộ Cờ là $100\%-35\%-20\%-40\%=5\%$.
+[3,'fill',R`A pie chart has four sectors $A$, $B$, $C$ and $D$. Sectors $A$, $B$ and $C$ show $35\%$, $20\%$ and $40\%$ of the students. Sector $D$ shows $8$ students. How many students are there altogether?`,'160',18,R`Hình quạt $D$ biểu diễn $100\%-35\%-20\%-40\%=5\%$ số học sinh.
 Số học sinh: $8:5\%=8\cdot20=160$.`],
-[3,'fill',R`Calculate $\sqrt{1+3+5+\cdots+99}$ (the sum of all odd numbers from $1$ to $99$).`,'50',6,R`Từ $1$ đến $99$ có $(99-1):2+1=50$ số lẻ.
+[3,'fill',R`Find the value of $\sqrt{1+3+5+\cdots+99}$ (the sum of all odd numbers from $1$ to $99$).`,'50',6,R`Từ $1$ đến $99$ có $(99-1):2+1=50$ số lẻ.
 Tổng: $(1+99)\cdot50:2=2500=50^2$.
 Vậy $\sqrt{2500}=50$.`],
 /* ----- mức 4 ----- */
-[4,'fill',R`Three boxes contain $2$, $6$ and $7$ tokens. In each move you add one token to each of two different boxes. What is the least number of moves needed so that all three boxes contain the same number of tokens?`,'9','Toán 6. Số tự nhiên, suy luận',R`Thêm $1$ thẻ vào hai hộp thì so với hai hộp đó, hộp còn lại "kém đi" $1$ thẻ. Ta chỉ cần quan tâm đến độ chênh lệch giữa các hộp.
-Để chênh lệch bằng $0$, hộp $6$ phải "kém đi" ít nhất $6-2=4$ lần và hộp $7$ ít nhất $7-2=5$ lần. Cần ít nhất $4+5=9$ lượt.
-Làm được: $4$ lượt thêm vào hộp thứ nhất và thứ ba, $5$ lượt thêm vào hộp thứ nhất và thứ hai. Khi đó các hộp có $2+9=11$, $6+5=11$, $7+4=11$ thẻ.`],
+[4,'fill',R`Find the remainder when $A=1+2+2^2+2^3+\cdots+2^{99}$ is divided by $7$.`,'1',3,R`$A$ có $100$ số hạng. Giữ lại số $1$, nhóm $99$ số hạng còn lại thành $33$ nhóm, mỗi nhóm $3$ số hạng:
+$A=1+(2+2^2+2^3)+(2^4+2^5+2^6)+\cdots+(2^{97}+2^{98}+2^{99})$.
+$A=1+2\cdot(1+2+2^2)+2^4\cdot(1+2+2^2)+\cdots+2^{97}\cdot(1+2+2^2)$.
+Vì $1+2+2^2=7$ nên mỗi nhóm chia hết cho $7$. Vậy $A$ chia cho $7$ dư $1$.`],
 [4,'fill',R`Point $E$ lies inside square $ABCD$ and $\triangle ABE$ is equilateral. Find $\widehat{CED}$ in degrees.`,'150',16,R`$\widehat{DAE}=90^\circ-60^\circ=30^\circ$ và $AD=AB=AE$ nên tam giác $ADE$ cân tại $A$: $\widehat{AED}=(180^\circ-30^\circ):2=75^\circ$.
 Tương tự, tam giác $BCE$ cân tại $B$ và $\widehat{BEC}=75^\circ$.
 Bốn góc quanh điểm $E$ có tổng $360^\circ$: $\widehat{CED}=360^\circ-60^\circ-75^\circ-75^\circ=150^\circ$.`,null,squareFig],
-[4,'fill',R`Calculate $\left(1-\dfrac1{2^2}\right)\cdot\left(1-\dfrac1{3^2}\right)\cdot\left(1-\dfrac1{4^2}\right)\cdot\ldots\cdot\left(1-\dfrac1{10^2}\right)$.`,'11/20',2,R`Tính từng thừa số: $\dfrac34=\dfrac{1\cdot3}{2\cdot2}$; $\dfrac89=\dfrac{2\cdot4}{3\cdot3}$; $\dfrac{15}{16}=\dfrac{3\cdot5}{4\cdot4}$; …; $\dfrac{99}{100}=\dfrac{9\cdot11}{10\cdot10}$.
+[4,'fill',R`Find the value of $\left(1-\dfrac1{2^2}\right)\cdot\left(1-\dfrac1{3^2}\right)\cdot\left(1-\dfrac1{4^2}\right)\cdot\ldots\cdot\left(1-\dfrac1{10^2}\right)$. Write your answer as a fraction.`,'11/20',2,R`Tính từng thừa số: $\dfrac34=\dfrac{1\cdot3}{2\cdot2}$; $\dfrac89=\dfrac{2\cdot4}{3\cdot3}$; $\dfrac{15}{16}=\dfrac{3\cdot5}{4\cdot4}$; …; $\dfrac{99}{100}=\dfrac{9\cdot11}{10\cdot10}$.
 Tách thành hai tích: $\left(\dfrac12\cdot\dfrac23\cdot\dfrac34\cdots\dfrac9{10}\right)\cdot\left(\dfrac32\cdot\dfrac43\cdot\dfrac54\cdots\dfrac{11}{10}\right)$.
 Rút gọn từng tích: $\dfrac1{10}\cdot\dfrac{11}2=\dfrac{11}{20}$.`],
 ];
 
 const D5 = [
 /* ----- mức 1 ----- */
-[1,'mc',R`Which pair of numbers lies at equal distances from $0$, on opposite sides of a number line?`,'B',1,R`Hai số đó phải là hai số đối nhau. $0.4=\dfrac25$ là số đối của $-\dfrac25$.
+[1,'mc',R`Which of the following is a pair of opposite numbers?`,'B',1,R`$0.4=\dfrac25$ là số đối của $-\dfrac25$.
 Các cặp khác: $\dfrac23$ và $\dfrac32$ cùng dương; $-\dfrac12=-0.5$ là cùng một số; $\dfrac14=0.25$ và $-0.4$ cách $0$ không bằng nhau.`,[R`$\dfrac23$ and $\dfrac32$`,R`$-\dfrac25$ and $0.4$`,R`$-\dfrac12$ and $-0.5$`,R`$\dfrac14$ and $-0.4$`]],
-[1,'fill',R`The sum of a number and $-\dfrac34$ is the opposite of $\dfrac12$. Find the number.`,'1/4',4,R`Gọi số cần tìm là $x$: $x+\left(-\dfrac34\right)=-\dfrac12$.
+[1,'fill',R`The sum of a number and $-\dfrac34$ is the opposite of $\dfrac12$. Find the number. Write your answer as a fraction.`,'1/4',4,R`Gọi số cần tìm là $x$: $x+\left(-\dfrac34\right)=-\dfrac12$.
 Chuyển vế: $x=-\dfrac12+\dfrac34=\dfrac14$.`],
 [1,'mc',R`Which of the following is NOT the square of a natural number?`,'D',3,R`$2^4\cdot3^2=(2^2\cdot3)^2$; $5^6=(5^3)^2$; $4^3=64=8^2$.
 $2^5\cdot3^2=288$, mà $16^2=256<288<289=17^2$ nên $288$ không là số chính phương.`,[R`$2^4\cdot3^2$`,R`$5^6$`,R`$4^3$`,R`$2^5\cdot3^2$`]],
-[1,'fill',R`Calculate $\sqrt{12^2+5^2}$.`,'13',6,R`Tính trong căn trước: $12^2+5^2=144+25=169$.
+[1,'fill',R`Find the value of $\sqrt{12^2+5^2}$.`,'13',6,R`Tính trong căn trước: $12^2+5^2=144+25=169$.
 $\sqrt{169}=13$. Chú ý: không được tách thành $12+5$.`],
-[1,'mc',R`An infinite decimal that never repeats represents`,'C',6,R`Số vô tỉ là số viết được dưới dạng số thập phân vô hạn không tuần hoàn.
+[1,'mc',R`An infinite non-repeating decimal represents:`,'C',6,R`Số vô tỉ là số viết được dưới dạng số thập phân vô hạn không tuần hoàn.
 Số hữu tỉ (kể cả số nguyên, phân số) viết được dưới dạng số thập phân hữu hạn hoặc vô hạn tuần hoàn.`,[R`an integer.`,R`a rational number.`,R`an irrational number.`,R`a fraction.`]],
-[1,'fill',R`Calculate $|3-\pi|+|4-\pi|$.`,'1',7,R`$\pi=3.14\ldots$ nên $3-\pi<0$ và $4-\pi>0$.
+[1,'fill',R`Find the value of $|3-\pi|+|4-\pi|$.`,'1',7,R`$\pi=3.14\ldots$ nên $3-\pi<0$ và $4-\pi>0$.
 $|3-\pi|=\pi-3$ và $|4-\pi|=4-\pi$. Tổng: $\pi-3+4-\pi=1$.`],
 [1,'fill',R`In a right triangle, one acute angle is $5$ times the other. Find the larger acute angle in degrees.`,'75',12,R`Hai góc nhọn của tam giác vuông có tổng $90^\circ$. Gọi góc nhỏ là $x$: $x+5x=90^\circ$ nên $x=15^\circ$.
 Góc nhọn lớn: $5\cdot15^\circ=75^\circ$.`],
-[1,'mc',R`You want to show how the temperature of a city changes from January to December. Which chart is the most suitable?`,'A',19,R`Biểu đồ đoạn thẳng biểu diễn sự thay đổi của một đại lượng theo thời gian.
+[1,'mc',R`Which chart is the most suitable for showing the change in the temperature of a city over $12$ months?`,'A',19,R`Biểu đồ đoạn thẳng biểu diễn sự thay đổi của một đại lượng theo thời gian.
 Biểu đồ hình quạt tròn dùng để so sánh các phần trong toàn bộ dữ liệu.`,[R`A line graph`,R`A pie chart`,R`A list of city names`,R`A number line`]],
 [1,'fill',R`How many integers lie between $-\pi$ and $\sqrt5$?`,'6',7,R`$-\pi=-3.14\ldots$ và $\sqrt5=2.23\ldots$ (vì $2^2<5<3^2$).
 Các số nguyên nằm giữa: $-3,-2,-1,0,1,2$. Có $6$ số.`],
 /* ----- mức 2 ----- */
-[2,'fill',R`In a magic square, the three numbers in every row, every column and both diagonals have the same sum. Find $x$.`,'5/4',2,R`Tổng của hàng thứ nhất: $\dfrac14+\dfrac32+\left(-\dfrac14\right)=\dfrac32$.
-Đường chéo chứa $x$ gồm $-\dfrac14$, $\dfrac12$ và $x$ cũng có tổng $\dfrac32$.
-$x=\dfrac32-\dfrac12+\dfrac14=\dfrac54$.`,null,magicFig],
+[2,'fill',R`Given $x+y=\dfrac14$, $y+z=\dfrac32$ and $z+x=-\dfrac14$. Find the value of $x+y+z$. Write your answer as a fraction.`,'3/4',2,R`Cộng ba đẳng thức, mỗi số $x,y,z$ xuất hiện hai lần:
+$2\cdot(x+y+z)=\dfrac14+\dfrac32+\left(-\dfrac14\right)=\dfrac32$.
+$x+y+z=\dfrac32:2=\dfrac34$.`],
 [2,'mc',R`In a plane, four distinct lines satisfy $a\perp b$, $b\perp c$ and $c\perp d$. Which statement is correct?`,'B',10,R`$a\perp b$ và $c\perp b$ nên $a\parallel c$.
 $d\perp c$ mà $a\parallel c$ nên $d\perp a$.`,[R`$a\parallel d$`,R`$a\perp d$`,R`$b\perp d$`,R`$a\perp c$`]],
-[2,'fill',R`Find the units digit of $2^{2026}+3^{2026}$.`,'3',3,R`Chữ số tận cùng của $2^n$ lặp lại theo nhóm $4$: $2,4,8,6$; của $3^n$: $3,9,7,1$.
+[2,'mc',R`Find the units digit of $2^{2026}+3^{2026}$.`,'A',3,R`Chữ số tận cùng của $2^n$ lặp lại theo nhóm $4$: $2,4,8,6$; của $3^n$: $3,9,7,1$.
 $2026=4\cdot506+2$ nên $2^{2026}$ tận cùng là $4$, $3^{2026}$ tận cùng là $9$.
-$4+9=13$ nên tổng có chữ số tận cùng là $3$.`],
-[2,'fill',R`Calculate $0.(1)+0.(2)+0.(3)+\cdots+0.(8)$.`,'4',5,R`$1:9=0.111\ldots$ nên $0.(1)=\dfrac19$, $0.(2)=\dfrac29$, …, $0.(8)=\dfrac89$.
+$4+9=13$ nên tổng có chữ số tận cùng là $3$.`,[R`$3$`,R`$5$`,R`$7$`,R`$9$`]],
+[2,'fill',R`Find the value of $0.(1)+0.(2)+0.(3)+\cdots+0.(8)$.`,'4',5,R`$1:9=0.111\ldots$ nên $0.(1)=\dfrac19$, $0.(2)=\dfrac29$, …, $0.(8)=\dfrac89$.
 Tổng: $\dfrac{1+2+\cdots+8}9=\dfrac{36}9=4$.`],
 [2,'fill',R`A taxi charges $12$ thousand dong for the first kilometre and $9.5$ thousand dong for each kilometre after that. Hoa pays $59.5$ thousand dong. How many kilometres does she travel?`,'6',4,R`Gọi $x$ là số ki-lô-mét đi sau ki-lô-mét đầu tiên: $12+9.5x=59.5$.
 $9.5x=59.5-12=47.5$ nên $x=5$.
@@ -186,44 +181,43 @@ Hiệu: $3549-3450=99$.`],
 Số này có $15$ chữ số sau dấu phẩy thập phân, chữ số cuối là $1$, nên có $14$ chữ số $0$ đứng trước nó.`],
 [2,'fill',R`$ABCD$ is a quadrilateral with $\triangle ABC=\triangle CDA$. $AB=6$ cm, $BC=9$ cm and $AC=7$ cm. Find the perimeter of $ABCD$ in cm.`,'30',13,R`Các cạnh tương ứng: $AB=CD=6$ cm, $BC=DA=9$ cm. ($AC$ là đường chéo, không tính vào chu vi.)
 Chu vi: $6+9+6+9=30$ (cm).`],
-[2,'fill',R`The exterior angles at $A$ and $B$ of $\triangle ABC$ are $125^\circ$ and $140^\circ$. Find the exterior angle at $C$ in degrees.`,'95',12,R`$\widehat A=180^\circ-125^\circ=55^\circ$, $\widehat B=180^\circ-140^\circ=40^\circ$.
-Góc ngoài tại $C$ bằng tổng hai góc trong không kề với nó: $55^\circ+40^\circ=95^\circ$.`],
+[2,'mc',R`The exterior angles at $A$ and $B$ of $\triangle ABC$ are $125^\circ$ and $140^\circ$. Find the exterior angle at $C$ in degrees.`,'D',12,R`$\widehat A=180^\circ-125^\circ=55^\circ$, $\widehat B=180^\circ-140^\circ=40^\circ$.
+Góc ngoài tại $C$ bằng tổng hai góc trong không kề với nó: $55^\circ+40^\circ=95^\circ$.`,[R`$85^\circ$`,R`$105^\circ$`,R`$55^\circ$`,R`$95^\circ$`]],
 /* ----- mức 3 ----- */
 [3,'fill',R`A pie chart shows that $20\%$ of the $100$ members of a sports centre play chess. Then $25$ new members join and all of them play chess. What percentage of the members play chess now?`,'36',18,R`Lúc đầu có $100\cdot20\%=20$ người chơi cờ.
 Sau đó có $20+25=45$ người chơi cờ trong tổng số $100+25=125$ người.
 Tỉ lệ: $\dfrac{45}{125}\cdot100\%=36\%$.`],
-[3,'mc',R`A snail is at the bottom of a well $5$ m deep. Each day it climbs $\dfrac32$ m, and each night it slips down $\dfrac12$ m. On which day does it reach the top?`,'B',2,R`Sau mỗi ngày đêm ốc lên được $\dfrac32-\dfrac12=1$ (m).
-Sau $4$ ngày đêm ốc ở độ cao $4$ m; ngày thứ $5$ leo thêm $\dfrac32$ m, được $5.5$ m $>5$ m nên ra khỏi giếng.
-Ngày thứ $4$ chưa tới vì chỉ đạt $3+\dfrac32=4.5$ (m).`,[R`Day $4$`,R`Day $5$`,R`Day $6$`,R`Day $10$`]],
+[3,'mc',R`Given $-1<x<0$. Which of the following numbers is the greatest?`,'B',7,R`$x$ và $x^3$ là số âm; $x^2$ và $-x$ là số dương, nên chỉ cần so sánh $x^2$ với $-x$.
+$-x=|x|$ và $x^2=|x|\cdot|x|$. Vì $0<|x|<1$ nên $|x|\cdot|x|<|x|$, tức là $x^2<-x$.
+Vậy $-x$ lớn nhất. Chẳng hạn $x=-\dfrac12$: $x^2=\dfrac14$, $-x=\dfrac12$.`,[R`$x^2$`,R`$-x$`,R`$x^3$`,R`$x$`]],
 [3,'fill',R`How many pairs of integers $(x,y)$ satisfy $|x|+|y|=3$?`,'12',7,R`$|x|=0$, $|y|=3$: $y=\pm3$, có $2$ cặp.
 $|x|=1$, $|y|=2$: có $2\cdot2=4$ cặp. $|x|=2$, $|y|=1$: có $4$ cặp.
 $|x|=3$, $|y|=0$: có $2$ cặp. Tất cả: $2+4+4+2=12$ cặp.`],
-[3,'fill',R`How many natural numbers $x$ satisfy $|x-6|=6-x$?`,'7',7,R`$|x-6|=6-x=-(x-6)$ xảy ra khi $x-6\le0$, tức là $x\le6$.
-Các số tự nhiên: $0,1,2,3,4,5,6$. Có $7$ số.`],
+[3,'mc',R`How many natural numbers $x$ satisfy $|x-6|=6-x$?`,'C',7,R`$|x-6|=6-x=-(x-6)$ xảy ra khi $x-6\le0$, tức là $x\le6$.
+Các số tự nhiên: $0,1,2,3,4,5,6$. Có $7$ số.`,[R`$5$`,R`$6$`,R`$7$`,R`Infinitely many`]],
 [3,'fill',R`How many positive divisors of $144$ are perfect squares?`,'6','Toán 6. Ước số; phân tích ra thừa số nguyên tố',R`$144=2^4\cdot3^2$. Ước là số chính phương thì số mũ của $2$ là $0,2,4$ và số mũ của $3$ là $0,2$.
 Các ước đó: $1,4,16,9,36,144$. Có $6$ ước.`],
 [3,'fill',R`Rays $Ax$ and $By$ are parallel and point in the same direction, and $\widehat{ABy}=40^\circ$. The bisector of $\widehat{xAB}$ meets $By$ at $I$. Find $\widehat{AIB}$ in degrees.`,'70',10,R`Vẽ tia $Ax'$ là tia đối của tia $Ax$. $Ax\parallel By$ nên $\widehat{x'AB}=\widehat{ABy}=40^\circ$ (hai góc so le trong).
 $\widehat{xAB}=180^\circ-40^\circ=140^\circ$ (kề bù), nên $\widehat{xAI}=140^\circ:2=70^\circ$.
 $\widehat{AIB}=\widehat{xAI}=70^\circ$ (hai góc so le trong).`],
-[3,'fill',R`Two ladders of equal length lean against a vertical wall and reach the same height. The foot of the first ladder is $2.4$ m from the wall and the foot of the second is $(3x-0.6)$ m from the wall. Find $x$.`,'1',15,R`Mỗi chiếc thang cùng với tường và mặt đất tạo thành một tam giác vuông. Hai tam giác vuông có cạnh huyền (thang) bằng nhau và một cạnh góc vuông (độ cao) bằng nhau.
-Hai tam giác bằng nhau (cạnh huyền – cạnh góc vuông) nên hai cạnh còn lại bằng nhau: $3x-0.6=2.4$.
+[3,'fill',R`$\triangle ABC$ has a right angle at $A$ and $\triangle MNP$ has a right angle at $M$. Given $BC=NP$, $AB=MN$, $AC=2.4$ cm and $MP=(3x-0.6)$ cm. Find $x$.`,'1',15,R`Hai tam giác vuông $ABC$ và $MNP$ có $BC=NP$, $AB=MN$ nên $\triangle ABC=\triangle MNP$ (cạnh huyền – cạnh góc vuông).
+Suy ra $MP=AC$: $3x-0.6=2.4$.
 $3x=3$, $x=1$.`],
-[3,'fill',R`$\triangle ABC$ has a right angle at $A$ and $AB=AC$. $\triangle BCD$ is equilateral, and $A$ and $D$ lie on opposite sides of $BC$. Find $\widehat{ABD}$ in degrees.`,'105',16,R`Tam giác $ABC$ vuông cân tại $A$ nên $\widehat{ABC}=45^\circ$.
+[3,'mc',R`$\triangle ABC$ has a right angle at $A$ and $AB=AC$. $\triangle BCD$ is equilateral, and $A$ and $D$ lie on opposite sides of $BC$. Find $\widehat{ABD}$ in degrees.`,'C',16,R`Tam giác $ABC$ vuông cân tại $A$ nên $\widehat{ABC}=45^\circ$.
 Tam giác $BCD$ đều nên $\widehat{CBD}=60^\circ$.
-$A$ và $D$ nằm khác phía đối với $BC$ nên $\widehat{ABD}=45^\circ+60^\circ=105^\circ$.`],
-[3,'fill',R`Each pulse turns a lamp by $\dfrac1{48}$ of a revolution. The number of pulses is a positive multiple of $10$, and the total number of revolutions can be written as a terminating decimal. Find the least possible number of pulses.`,'30',5,R`Sau $n$ xung, đèn quay $\dfrac n{48}$ vòng, với $48=2^4\cdot3$.
-Để $\dfrac n{48}$ viết được thành số thập phân hữu hạn, sau khi rút gọn mẫu không còn thừa số $3$, nên $n$ chia hết cho $3$.
+$A$ và $D$ nằm khác phía đối với $BC$ nên $\widehat{ABD}=45^\circ+60^\circ=105^\circ$.`,[R`$15^\circ$`,R`$75^\circ$`,R`$105^\circ$`,R`$120^\circ$`]],
+[3,'fill',R`Find the smallest positive multiple $n$ of $10$ such that $\dfrac n{48}$ can be written as a terminating decimal.`,'30',5,R`$48=2^4\cdot3$. Để $\dfrac n{48}$ viết được thành số thập phân hữu hạn thì sau khi rút gọn, mẫu không còn thừa số $3$, nên $n$ chia hết cho $3$.
 $n$ chia hết cho cả $10$ và $3$ nên $n$ nhỏ nhất là BCNN$(10,3)=30$. Thử lại: $\dfrac{30}{48}=0.625$.`],
 /* ----- mức 4 ----- */
-[4,'fill',R`Calculate $\dfrac12+\left(\dfrac13+\dfrac23\right)+\left(\dfrac14+\dfrac24+\dfrac34\right)+\cdots+\left(\dfrac1{20}+\dfrac2{20}+\cdots+\dfrac{19}{20}\right)$.`,'95',2,R`Tính từng nhóm: $\dfrac12$; $\dfrac{1+2}3=1=\dfrac22$; $\dfrac{1+2+3}4=\dfrac64=\dfrac32$; …; $\dfrac{1+2+\cdots+19}{20}=\dfrac{190}{20}=\dfrac{19}2$.
+[4,'fill',R`Find the value of $\dfrac12+\left(\dfrac13+\dfrac23\right)+\left(\dfrac14+\dfrac24+\dfrac34\right)+\cdots+\left(\dfrac1{20}+\dfrac2{20}+\cdots+\dfrac{19}{20}\right)$.`,'95',2,R`Tính từng nhóm: $\dfrac12$; $\dfrac{1+2}3=1=\dfrac22$; $\dfrac{1+2+3}4=\dfrac64=\dfrac32$; …; $\dfrac{1+2+\cdots+19}{20}=\dfrac{190}{20}=\dfrac{19}2$.
 Tổng: $\dfrac{1+2+3+\cdots+19}2=\dfrac{190}2=95$.`],
 [4,'fill',R`In $\triangle ABC$, $\widehat{BAC}=99^\circ$. Point $D$ lies on side $BC$ such that $DA=DB=AC$. Find $\widehat{ABC}$ in degrees.`,'27',16,R`Đặt $\widehat{ABC}=x$. $DA=DB$ nên tam giác $ABD$ cân tại $D$: $\widehat{BAD}=x$.
 $\widehat{ADC}$ là góc ngoài của tam giác $ABD$ nên $\widehat{ADC}=x+x=2x$.
 $AD=AC$ nên tam giác $ADC$ cân tại $A$: $\widehat C=\widehat{ADC}=2x$.
 Trong tam giác $ABC$: $99^\circ+x+2x=180^\circ$, $3x=81^\circ$, $x=27^\circ$.`],
-[4,'fill',R`Three houses stand on a straight road at the $1$ km, $4$ km and $9$ km marks. A well is dug somewhere on the road. What is the least possible sum of the distances from the well to the three houses, in km?`,'8',7,R`Gọi giếng ở vị trí $x$. Tổng khoảng cách là $|x-1|+|x-4|+|x-9|$.
-Tổng khoảng cách từ giếng đến hai nhà ở vị trí $1$ và $9$ nhỏ nhất bằng $9-1=8$ (km), khi giếng nằm giữa hai nhà này. Khoảng cách đến nhà ở vị trí $4$ nhỏ nhất là $0$.
-Cả hai điều xảy ra khi giếng ở đúng vị trí $4$ km: $3+0+5=8$ (km).`],
+[4,'fill',R`Find the smallest value of $A=|x-1|+|x-4|+|x-9|$.`,'8',7,R`Trên trục số, $|x-1|$, $|x-4|$, $|x-9|$ là khoảng cách từ điểm $x$ đến các điểm $1$, $4$, $9$.
+Tổng khoảng cách từ $x$ đến $1$ và $9$ nhỏ nhất bằng $9-1=8$, khi $x$ nằm giữa $1$ và $9$. Khoảng cách từ $x$ đến $4$ nhỏ nhất bằng $0$, khi $x=4$.
+Khi $x=4$ cả hai điều cùng xảy ra: $A=3+0+5=8$.`],
 ];
 
 const D6 = [
@@ -231,7 +225,7 @@ const D6 = [
 [1,'mc',R`Which number lies between $-\dfrac12$ and $-\dfrac13$?`,'B',1,R`$-\dfrac12=-0.5$ và $-\dfrac13=-0.(3)$.
 $-\dfrac25=-0.4$ và $-0.5<-0.4<-0.(3)$. Còn $-\dfrac35=-0.6$; $-\dfrac14=-0.25$; $-\dfrac23=-0.(6)$ không nằm giữa.`,[R`$-\dfrac35$`,R`$-\dfrac25$`,R`$-\dfrac14$`,R`$-\dfrac23$`]],
 [1,'fill',R`At $6$ a.m. the temperature on a mountain is $-3.5^\circ$C. It rises by $7.2^\circ$C by noon and then falls by $9.1^\circ$C by midnight. Find the temperature at midnight in $^\circ$C.`,'-5.4',2,R`$-3.5+7.2-9.1=3.7-9.1=-5.4$ ($^\circ$C).`],
-[1,'mc',R`What is half of $2^{20}$?`,'C',3,R`$2^{20}:2=2^{20-1}=2^{19}$.`,[R`$1^{20}$`,R`$2^{10}$`,R`$2^{19}$`,R`$4^{19}$`]],
+[1,'mc',R`Which of the following is equal to half of $2^{20}$?`,'C',3,R`$2^{20}:2=2^{20-1}=2^{19}$.`,[R`$1^{20}$`,R`$2^{10}$`,R`$2^{19}$`,R`$4^{19}$`]],
 [1,'fill',R`A cube has a volume of $\dfrac{27}{64}$ m$^3$. Find the length of its edge in metres. Write your answer as a fraction.`,'3/4',3,R`Thể tích hình lập phương cạnh $a$ là $a^3$.
 $\dfrac{27}{64}=\left(\dfrac34\right)^3$ nên $a=\dfrac34$ (m).`],
 [1,'mc',R`Which expression is equal to $\dfrac12-\left(\dfrac13-\dfrac14\right)$?`,'B',4,R`Bỏ dấu ngoặc có dấu "−" đằng trước thì đổi dấu tất cả các số hạng trong ngoặc:
@@ -244,31 +238,32 @@ $PA=23:2=11.5$ (cm).`],
 [1,'mc',R`Two angles of a triangle are both $30^\circ$. What kind of triangle is it?`,'A',16,R`Hai góc bằng nhau nên tam giác cân. Góc còn lại: $180^\circ-30^\circ-30^\circ=120^\circ$, là góc tù.
 Vậy đó là tam giác cân có một góc tù.`,[R`An obtuse isosceles triangle`,R`An equilateral triangle`,R`A right isosceles triangle`,R`An acute isosceles triangle`]],
 /* ----- mức 2 ----- */
-[2,'fill',R`The number of bacteria in a dish doubles every $20$ minutes. There are $5$ bacteria now. How many will there be after $2$ hours?`,'320',3,R`$2$ giờ $=120$ phút, gồm $120:20=6$ lần nhân đôi.
-Số vi khuẩn: $5\cdot2^6=5\cdot64=320$.`],
+[2,'fill',R`Find the value of $\dfrac{2^{12}+2^{10}}{2^{11}-2^9}$. Write your answer as a fraction.`,'10/3',3,R`Đặt thừa số chung ở tử và mẫu:
+$2^{12}+2^{10}=2^{10}\cdot(2^2+1)=2^{10}\cdot5$ và $2^{11}-2^9=2^9\cdot(2^2-1)=2^9\cdot3$.
+$\dfrac{2^{10}\cdot5}{2^9\cdot3}=\dfrac{2\cdot5}3=\dfrac{10}3$.`],
 [2,'fill',R`How many of the fractions $\dfrac12,\dfrac13,\dfrac14,\ldots,\dfrac1{20}$ can be written as terminating decimals?`,'7',5,R`Các phân số đều tối giản, nên mẫu chỉ được có ước nguyên tố $2$ và $5$.
 Các mẫu thoả mãn: $2,4,5,8,10,16,20$. Có $7$ phân số.`],
 [2,'fill',R`A pole is $10$ m long. $\dfrac14$ of the pole is underground, and $\dfrac25$ of the part above the ground is painted red. The rest of the part above the ground is painted white. How many metres are painted white?`,'4.5',2,R`Phần trên mặt đất: $10\cdot\left(1-\dfrac14\right)=7.5$ (m).
 Phần sơn trắng chiếm $1-\dfrac25=\dfrac35$ phần trên mặt đất: $7.5\cdot\dfrac35=4.5$ (m).`],
-[2,'fill',R`Nine identical square tiles form a large square with an area of $2.25$ m$^2$. Find the side of one tile in metres.`,'0.5',6,R`Cạnh hình vuông lớn: $\sqrt{2.25}=1.5$ (m).
-$9$ viên gạch xếp thành $3$ hàng, mỗi hàng $3$ viên, nên cạnh một viên là $1.5:3=0.5$ (m).`],
-[2,'fill',R`Three lines $AB$, $CD$ and $EF$ meet at $O$. Rays $OC$ and $OE$ lie on the same side of $AB$, $\widehat{AOC}=35^\circ$ and $\widehat{BOE}=65^\circ$. Find $\widehat{DOF}$ in degrees.`,'80',8,R`$\widehat{AOB}$ là góc bẹt nên $\widehat{COE}=180^\circ-35^\circ-65^\circ=80^\circ$.
-$\widehat{DOF}$ đối đỉnh với $\widehat{COE}$ nên $\widehat{DOF}=80^\circ$.`],
+[2,'fill',R`A square with an area of $2.25$ m$^2$ is divided into $9$ equal small squares. Find the side of each small square in metres.`,'0.5',6,R`Cạnh hình vuông lớn: $\sqrt{2.25}=1.5$ (m).
+$9$ hình vuông nhỏ xếp thành $3$ hàng, mỗi hàng $3$ hình, nên cạnh mỗi hình là $1.5:3=0.5$ (m).`],
+[2,'mc',R`Three lines $AB$, $CD$ and $EF$ meet at $O$. Rays $OC$ and $OE$ lie on the same side of $AB$, $\widehat{AOC}=35^\circ$ and $\widehat{BOE}=65^\circ$. Find $\widehat{DOF}$ in degrees.`,'A',8,R`$\widehat{AOB}$ là góc bẹt nên $\widehat{COE}=180^\circ-35^\circ-65^\circ=80^\circ$.
+$\widehat{DOF}$ đối đỉnh với $\widehat{COE}$ nên $\widehat{DOF}=80^\circ$.`,[R`$80^\circ$`,R`$100^\circ$`,R`$65^\circ$`,R`$35^\circ$`]],
 [2,'fill',R`Find the sum of all natural numbers $n$ such that $\sqrt{10}<\sqrt n<4$.`,'65',7,R`$4=\sqrt{16}$ nên $\sqrt{10}<\sqrt n<\sqrt{16}$, tức là $10<n<16$.
 $11+12+13+14+15=65$.`],
 [2,'fill',R`The line graph shows the number of members of a maths club. In how many months was the number greater than in the month before?`,'3',19,R`Đọc biểu đồ: tháng 1 đến tháng 6 lần lượt là $8,12,10,14,18,16$.
 Số thành viên tăng so với tháng trước ở tháng 2 ($8\to12$), tháng 4 ($10\to14$), tháng 5 ($14\to18$). Có $3$ tháng.`,null,lineFig(['Jan','Feb','Mar','Apr','May','Jun'],[8,12,10,14,18,16],2,18,'Line graph of club members from January to June')],
 [2,'mc',R`Class $7$A has $40$ students and $30\%$ of them cycle to school. Class $7$B has $50$ students and $24\%$ of them cycle to school. Which class has more students who cycle?`,'C',18,R`Lớp 7A: $40\cdot30\%=12$ học sinh. Lớp 7B: $50\cdot24\%=12$ học sinh.
 Hai lớp có số học sinh đi xe đạp bằng nhau. Không thể chỉ so sánh hai tỉ lệ phần trăm vì sĩ số khác nhau.`,[R`Class $7$A`,R`Class $7$B`,R`Both classes have the same number.`,R`There is not enough information.`]],
-[2,'fill',R`$a$ and $b$ are chosen from $\{1,2,3,4\}$ ($a$ and $b$ may be equal). How many different rational numbers $\dfrac ab$ can be formed?`,'11',1,R`Mẫu $1$: $1,2,3,4$ (có $4$ số).
+[2,'mc',R`$a$ and $b$ are chosen from $\{1,2,3,4\}$ ($a$ and $b$ may be equal). How many different rational numbers $\dfrac ab$ can be formed?`,'C',1,R`Mẫu $1$: $1,2,3,4$ (có $4$ số).
 Mẫu $2$, các số mới: $\dfrac12,\dfrac32$. Mẫu $3$, các số mới: $\dfrac13,\dfrac23,\dfrac43$. Mẫu $4$, các số mới: $\dfrac14,\dfrac34$ (vì $\dfrac24=\dfrac12$).
-Tất cả: $4+2+3+2=11$ số.`],
+Tất cả: $4+2+3+2=11$ số.`,[R`$16$`,R`$12$`,R`$11$`,R`$10$`]],
 /* ----- mức 3 ----- */
 [3,'fill',R`$\triangle ABC=\triangle BAD$, and $C$, $D$ lie on the same side of $AB$. $AC$ and $BD$ meet at $I$. If $\widehat{CAB}=35^\circ$, find $\widehat{AIB}$ in degrees.`,'110',13,R`Các đỉnh tương ứng: $A\leftrightarrow B$, $B\leftrightarrow A$, $C\leftrightarrow D$. Suy ra $\widehat{DBA}=\widehat{CAB}=35^\circ$.
 Trong tam giác $AIB$: $\widehat{AIB}=180^\circ-35^\circ-35^\circ=110^\circ$.`],
 [3,'fill',R`Find the natural number $x$ such that $2^{x+1}\cdot3^x=432$.`,'3',3,R`$2^{x+1}\cdot3^x=2\cdot2^x\cdot3^x=2\cdot(2\cdot3)^x=2\cdot6^x$.
 $2\cdot6^x=432$ nên $6^x=216=6^3$. Vậy $x=3$.`],
-[3,'fill',R`Find $x$ if $|x|+x=9$.`,'9/2',7,R`Nếu $x<0$ thì $|x|+x=-x+x=0$, không bằng $9$.
+[3,'fill',R`Find $x$ if $|x|+x=9$. Write your answer as a fraction.`,'9/2',7,R`Nếu $x<0$ thì $|x|+x=-x+x=0$, không bằng $9$.
 Nếu $x\ge0$ thì $|x|+x=2x=9$ nên $x=\dfrac92$.`],
 [3,'fill',R`The pages of a book are numbered $1,2,3,\ldots$ and $222$ digits are used altogether. How many pages does the book have?`,'110','Toán 6. Số tự nhiên',R`Từ trang $1$ đến $9$ dùng $9$ chữ số; từ trang $10$ đến $99$ dùng $90\cdot2=180$ chữ số.
 Còn $222-9-180=33$ chữ số cho các trang có ba chữ số, tức $33:3=11$ trang (từ $100$ đến $110$).
@@ -280,20 +275,19 @@ Suy ra $OK=OH=12$ cm, $MH=MK=5$ cm.
 Chu vi: $2\cdot(12+5)=34$ (cm).`],
 [3,'fill',R`In the figure, $AB\parallel CD$ and $AD$ meets $BC$ at $O$. $\widehat{OAB}=40^\circ$ and $\widehat{OCD}=65^\circ$. Find $\widehat{AOB}$ in degrees.`,'75',10,R`$AB\parallel CD$ nên $\widehat{OBA}=\widehat{OCD}=65^\circ$ (hai góc so le trong).
 Trong tam giác $AOB$: $\widehat{AOB}=180^\circ-40^\circ-65^\circ=75^\circ$.`,null,bowFig],
-[3,'mc',R`Today is Friday. What day of the week will it be in $100$ days?`,'C','Toán 6. Phép chia có dư',R`Một tuần có $7$ ngày: $100=7\cdot14+2$.
-Sau $14$ tuần vẫn là thứ Sáu, thêm $2$ ngày nữa là Chủ nhật.`,[R`Friday`,R`Saturday`,R`Sunday`,R`Monday`]],
-[3,'fill',R`The length of a rectangle is increased by $20\%$ and its width is decreased by $25\%$. The new area is what percentage of the old area?`,'90',2,R`Gọi chiều dài là $a$, chiều rộng là $b$. Chiều dài mới $1.2a$, chiều rộng mới $0.75b$.
-Diện tích mới: $1.2a\cdot0.75b=0.9ab$, bằng $90\%$ diện tích cũ.`],
+[3,'mc',R`There are $8$ different points on a circle. How many triangles have all three vertices at these points?`,'B','Toán 6. Điểm, đoạn thẳng; bài toán đếm',R`Chọn lần lượt ba đỉnh: $8$ cách, rồi $7$ cách, rồi $6$ cách, được $8\cdot7\cdot6=336$ cách.
+Mỗi tam giác được đếm $6$ lần (đổi thứ tự ba đỉnh), nên có $336:6=56$ tam giác.`,[R`$24$`,R`$56$`,R`$168$`,R`$336$`]],
+[3,'mc',R`The length of a rectangle is increased by $20\%$ and its width is decreased by $25\%$. The new area is what percentage of the old area?`,'D',2,R`Gọi chiều dài là $a$, chiều rộng là $b$. Chiều dài mới $1.2a$, chiều rộng mới $0.75b$.
+Diện tích mới: $1.2a\cdot0.75b=0.9ab$, bằng $90\%$ diện tích cũ.`,[R`$95\%$`,R`$100\%$`,R`$105\%$`,R`$90\%$`]],
 /* ----- mức 4 ----- */
 [4,'fill',R`Points $D$ and $E$ lie on side $BC$ of $\triangle ABC$ such that $BD=BA$ and $CE=CA$. If $\widehat{BAC}=100^\circ$, find $\widehat{DAE}$ in degrees.`,'40',16,R`Tam giác $ABD$ cân tại $B$: $\widehat{BAD}=(180^\circ-\widehat B):2$. Tam giác $ACE$ cân tại $C$: $\widehat{CAE}=(180^\circ-\widehat C):2$.
 $\widehat{BAD}+\widehat{CAE}=180^\circ-(\widehat B+\widehat C):2=180^\circ-80^\circ:2=140^\circ$.
 Hai góc này phủ kín góc $BAC$ và chồng lên nhau ở phần góc $DAE$, nên $\widehat{DAE}=140^\circ-100^\circ=40^\circ$.`],
-[4,'fill',R`Calculate $1+\dfrac1{1+2}+\dfrac1{1+2+3}+\cdots+\dfrac1{1+2+3+\cdots+19}$.`,'19/10',2,R`$1+2+\cdots+n=\dfrac{n(n+1)}2$ nên mỗi số hạng có dạng $\dfrac2{n(n+1)}=2\cdot\left(\dfrac1n-\dfrac1{n+1}\right)$.
+[4,'fill',R`Find the value of $1+\dfrac1{1+2}+\dfrac1{1+2+3}+\cdots+\dfrac1{1+2+3+\cdots+19}$. Write your answer as a fraction.`,'19/10',2,R`$1+2+\cdots+n=\dfrac{n(n+1)}2$ nên mỗi số hạng có dạng $\dfrac2{n(n+1)}=2\cdot\left(\dfrac1n-\dfrac1{n+1}\right)$.
 Các hiệu cộng lại: $1-\dfrac12+\dfrac12-\dfrac13+\cdots+\dfrac1{19}-\dfrac1{20}=1-\dfrac1{20}=\dfrac{19}{20}$.
 Tổng cần tính: $2\cdot\dfrac{19}{20}=\dfrac{19}{10}$.`],
-[4,'fill',R`$100$ lamps are numbered from $1$ to $100$ and all are off. Student number $1$ presses the switch of every lamp, student $2$ presses the switches of lamps $2,4,6,\ldots$, student $3$ those of lamps $3,6,9,\ldots$, and so on up to student $100$. How many lamps are on at the end?`,'10',6,R`Đèn số $n$ được bấm bởi các bạn có số là ước của $n$, nên số lần bấm bằng số ước của $n$. Đèn sáng khi số lần bấm là số lẻ.
-Các ước của $n$ ghép thành từng cặp có tích bằng $n$. Chỉ khi $n=k^2$ thì ước $k$ ghép với chính nó, và số ước là số lẻ.
-Các số chính phương từ $1$ đến $100$: $1^2,2^2,\ldots,10^2$. Có $10$ đèn sáng.`],
+[4,'fill',R`How many natural numbers from $1$ to $100$ have an odd number of positive divisors?`,'10',6,R`Các ước của $n$ ghép thành từng cặp có tích bằng $n$. Chỉ khi $n=k^2$ thì ước $k$ ghép với chính nó, và số ước là số lẻ.
+Vậy ta đếm các số chính phương từ $1$ đến $100$: $1^2,2^2,\ldots,10^2$. Có $10$ số.`],
 ];
 
 return [D4,D5,D6].map(a => mkExam(a)); })();
