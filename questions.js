@@ -25,7 +25,7 @@ const QUESTIONS = [
   note:'Đáp án trong file (100) thuộc đề khác; hai tia phân giác của cặp góc kề bù vuông góc nhau.' },
 { id:10, type:'mc', q:R`How many integers $x$ satisfy $-\dfrac53<x<\dfrac{17}{4}$?`,
   opts:[R`$6$`,R`$5$`,R`$7$`,R`$8$`], ans:'A' },
-{ id:11, type:'fill', q:R`How many of the following numbers are irrational?<br>$\sqrt4,\quad \sqrt5,\quad 0.(3),\quad \pi,\quad \sqrt{\dfrac{9}{16}},\quad -\sqrt{11}$`, ans:'3',
+{ id:11, type:'fill', q:R`How many of the following numbers are irrational?<br>$\sqrt4$; &nbsp;$\sqrt5$; &nbsp;$0.(3)$; &nbsp;$\pi$; &nbsp;$\sqrt{\dfrac{9}{16}}$; &nbsp;$-\sqrt{11}$`, ans:'3',
   note:'Đáp án trong file (-1.25) thuộc đề khác; vô tỉ: √5, π, −√11.' },
 { id:12, type:'mc', q:R`How many positive divisors does $360$ have?`,
   opts:[R`$24$`,R`$18$`,R`$12$`,R`$36$`], ans:'A' },
@@ -54,7 +54,7 @@ const QUESTIONS = [
 { id:25, type:'fill', q:R`Six different lines pass through the same point $O$. How many pairs of vertical angles are formed? (Do not count straight angles.)`, ans:'30' },
 { id:26, type:'fill', q:R`Find the value of $0.(3)+0.(12)\cdot 3.3$. Write your answer as a fraction in simplest form.`, ans:'11/15' },
 { id:27, type:'fill', q:R`There are $15$ points in a plane. Exactly $5$ of them lie on one line, and no other three of the points lie on a line. How many different lines can be drawn through pairs of these points?`, ans:'96' },
-{ id:28, type:'fill', q:R`Find the value of $\left(\dfrac12-1\right)\left(\dfrac13-1\right)\left(\dfrac14-1\right)\cdots\left(\dfrac1{2026}-1\right)$. Write your answer as a fraction.`, ans:'-1/2026' },
+{ id:28, type:'fill', q:R`Find the value of $\left(\dfrac12-1\right)\cdot\left(\dfrac13-1\right)\cdot\left(\dfrac14-1\right)\cdot\ldots\cdot\left(\dfrac1{2026}-1\right)$. Write your answer as a fraction.`, ans:'-1/2026' },
 { id:29, type:'fill', q:R`In $\triangle ABC$, $\widehat{A}=80^\circ$. The bisectors of the exterior angles at $B$ and $C$ meet at $K$. Find $\widehat{BKC}$ in degrees.`, ans:'50' },
 { id:30, type:'fill', q:R`What is the units digit of $1+3+3^2+3^3+\cdots+3^{2025}$?`, ans:'4' },
 ];

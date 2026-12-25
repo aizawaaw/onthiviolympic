@@ -2,7 +2,8 @@
  * Lời giải chỉ dùng kiến thức học sinh đã học tới lúc đó: KHÔNG dùng đồng dư, hằng đẳng thức, Pythagore, tỉ lệ thức / dãy tỉ số bằng nhau.
  * Mỗi dòng: [mức, loại, câu hỏi, đáp án, số bài trong SGK, lời giải, phương án]. Mỗi mức có 9-9-9-3 câu nên 3 vòng chia đều.
  */
-const [QUESTIONS_S1, QUESTIONS_S2, QUESTIONS_S3] = (() => { const R = String.raw;
+/* Dựng đề từ mảng dòng; dùng chung cho questions10.js. Cột "bài" là số bài trong SGK Toán 7 tập 1, hoặc chuỗi ghi kiến thức Toán 6. Cột cuối (nếu có) là hình SVG. */
+const mkExam = (() => {
 const BAI = {
   1:'Bài 1. Tập hợp các số hữu tỉ', 2:'Bài 2. Cộng, trừ, nhân, chia số hữu tỉ', 3:'Bài 3. Luỹ thừa với số mũ tự nhiên của một số hữu tỉ',
   4:'Bài 4. Thứ tự thực hiện các phép tính. Quy tắc chuyển vế', 5:'Bài 5. Làm quen với số thập phân vô hạn tuần hoàn', 6:'Bài 6. Số vô tỉ. Căn bậc hai số học',
@@ -13,11 +14,15 @@ const BAI = {
   17:'Bài 17. Thu thập và phân loại dữ liệu', 18:'Bài 18. Biểu đồ hình quạt tròn', 19:'Bài 19. Biểu đồ đoạn thẳng',
 };
 const safe = s => String(s).replace(/\$[^$]+\$/g, m => m.replace(/</g,'&lt;'));
-const mk = arr => arr.map(([lv,type,q,ans,bai,sol,opts],i) => {
-  const o = { id:i+1, type, lv, bai, q:safe(q), ans, sol:`${safe(sol).split('\n').map((l,k)=>k?`<span class="sol-step">${l}</span>`:l).join('')}<span class="sol-ref">Kiến thức: ${BAI[bai]}</span>` };
+return arr => arr.map(([lv,type,q,ans,bai,sol,opts,fig],i) => {
+  const o = { id:i+1, type, lv, bai, q:safe(q), ans, sol:`${safe(sol).split('\n').map((l,k)=>k?`<span class="sol-step">${l}</span>`:l).join('')}<span class="sol-ref">Kiến thức: ${BAI[bai]||bai}</span>` };
   if(opts) o.opts = opts.map(safe);
+  if(fig) o.fig = fig;
   return o;
 });
+})();
+
+const [QUESTIONS_S1, QUESTIONS_S2, QUESTIONS_S3] = (() => { const R = String.raw;
 
 const S1 = [
 /* ----- mức 1 ----- */
@@ -216,4 +221,4 @@ $AD$ là tia phân giác của góc vuông nên $\widehat{BAD}=45^\circ$.
 Vì $32^\circ<45^\circ$ nên tia $AH$ nằm giữa $AB$ và $AD$: $\widehat{HAD}=45^\circ-32^\circ=13^\circ$.`],
 ];
 
-return [S1,S2,S3].map(mk); })();
+return [S1,S2,S3].map(a => mkExam(a)); })();

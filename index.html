@@ -7,8 +7,8 @@
 <link rel="stylesheet" href="katex/katex.min.css">
 <meta name="theme-color" content="#26236b">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="scenes.css?v=20261224">
-<link rel="stylesheet" href="styles.css?v=20261224">
+<link rel="stylesheet" href="scenes.css?v=20261225">
+<link rel="stylesheet" href="styles.css?v=20261225">
 </head>
 <body>
 <header>
@@ -48,20 +48,21 @@
 
 <script src="katex/katex.min.js"></script>
 <script src="katex/auto-render.min.js"></script>
-<script src="icons.js?v=20261224"></script>
-<script src="config.js?v=20261224"></script>
-<script src="questions.js?v=20261224"></script>
-<script src="questions2.js?v=20261224"></script>
-<script src="questions3.js?v=20261224"></script>
-<script src="questions4.js?v=20261224"></script>
-<script src="questions5.js?v=20261224"></script>
-<script src="questions6.js?v=20261224"></script>
-<script src="questions7.js?v=20261224"></script>
-<script src="questions8.js?v=20261224b"></script>
-<script src="questions9.js?v=20261224"></script>
-<script src="solutions.js?v=20261224"></script>
-<script src="games.js?v=20261224"></script>
-<script src="levels.js?v=20261224"></script>
+<script src="icons.js?v=20261225"></script>
+<script src="config.js?v=20261225"></script>
+<script src="questions.js?v=20261225"></script>
+<script src="questions2.js?v=20261225"></script>
+<script src="questions3.js?v=20261225"></script>
+<script src="questions4.js?v=20261225"></script>
+<script src="questions5.js?v=20261225"></script>
+<script src="questions6.js?v=20261225"></script>
+<script src="questions7.js?v=20261225"></script>
+<script src="questions8.js?v=20261225"></script>
+<script src="questions9.js?v=20261225"></script>
+<script src="questions10.js?v=20261225"></script>
+<script src="solutions.js?v=20261225"></script>
+<script src="games.js?v=20261225"></script>
+<script src="levels.js?v=20261225"></script>
 <script>
 /* ===== Tiện ích ===== */
 const $ = s => document.querySelector(s);
@@ -607,6 +608,9 @@ const EXAMS = [
   { name:'Vòng trường – Đề 1', sub:'', qs:QUESTIONS_S1, school:true },
   { name:'Vòng trường – Đề 2', sub:'', qs:QUESTIONS_S2, school:true },
   { name:'Vòng trường – Đề 3', sub:'', qs:QUESTIONS_S3, school:true },
+  { name:'Vòng TP – Đề 4', sub:'', qs:QUESTIONS_C4, city:true },
+  { name:'Vòng TP – Đề 5', sub:'', qs:QUESTIONS_C5, city:true },
+  { name:'Vòng TP – Đề 6', sub:'', qs:QUESTIONS_C6, city:true },
 ];
 let examIdx = 0, BANK = EXAMS[0].qs, bankName = EXAMS[0].name;
 function selectExam(i){
@@ -1191,7 +1195,7 @@ function playRound(b, qs){
         sfxWrong();
         const ansLabel = isMc ? `${q.ans}. ${q.opts['ABCD'.indexOf(q.ans)]||''}` : esc(q.ans);
         const givenLabel = isMc && /^[A-D]$/.test(given) ? `${given}. ${q.opts['ABCD'.indexOf(given)]||''}` : esc(given);
-        state.wrong.push({id:q.id, round:cur.i+1, q:q.q, given:givenLabel, ans:ansLabel, sol:q.sol});
+        state.wrong.push({id:q.id, round:cur.i+1, q:q.q, given:givenLabel, ans:ansLabel, sol:q.sol, fig:q.fig});
       }
       updateScore(ok);
       updateStreak();
@@ -1497,7 +1501,7 @@ function showFinal(){
       <h2>Xem lại ${state.wrong.length} câu làm chưa đúng</h2>
       <ul class="wrong-list">
         ${state.wrong.map(w=>`<li class="wrong-item">
-          <div class="wrong-q"><b>Vòng ${w.round}, câu ${qNo(state.log,w)}:</b> ${w.q}</div>
+          <div class="wrong-q"><b>Vòng ${w.round}, câu ${qNo(state.log,w)}:</b> ${w.q}</div>${w.fig?`<div class="fig">${w.fig}</div>`:''}
           <div class="wrong-meta">
             <span class="badge-given">Bạn chọn: ${w.given}</span>
             <span class="badge-ans">Đáp án đúng: ${w.ans}</span>
@@ -1593,11 +1597,12 @@ function showHist(openId){
 }
 
 /* Tra lời giải theo đề + số câu (không cần lưu trong lịch sử) */
-function solOf(a,l){
+function qOf(a,l){
   const e = EXAMS.find(x=>x.name===a.exam && !x.custom);
-  const q = e && e.qs.find(x=>x.id===l.id && x.ans===l.ans);
-  return q ? q.sol : '';
+  return e && e.qs.find(x=>x.id===l.id && x.ans===l.ans);
 }
+const solOf = (a,l) => { const q = qOf(a,l); return q ? q.sol : ''; };
+const figOf = (a,l) => { const q = qOf(a,l); return q && q.fig ? `<div class="fig">${q.fig}</div>` : ''; };
 function showAttempt(a){
   const lab = (q,k) => q.type==='mc' && q.opts && /^[A-D]$/.test(k) ? `${k}. ${q.opts['ABCD'.indexOf(k)]||''}` : esc(k);
   setStage(`<div class="card" id="attempt">
@@ -1609,7 +1614,7 @@ function showAttempt(a){
     <p class="muted">${esc(a.exam)} · ${fmtDate(a.at)} · ${a.log.filter(x=>x.ok).length}/${a.log.length} câu đúng</p>
     <table class="res-table"><tbody>${a.results.map((r,i)=>`<tr><td><b>Vòng ${i+1}</b></td><td>${r.name}</td><td>${r.correct}/${r.n} câu</td><td>${r.score}/${ROUND_MAX}</td></tr>`).join('')}</tbody></table>
     <ul class="wrong-list">${a.log.map(l=>`<li class="wrong-item ${l.ok?'ok-item':''}">
-      <div class="wrong-q"><b class="${l.ok?'c-ok':'c-bad'}">${ic(l.ok?'check':'x',16)} Vòng ${l.round}, câu ${qNo(a.log,l)}:</b> ${l.q}</div>
+      <div class="wrong-q"><b class="${l.ok?'c-ok':'c-bad'}">${ic(l.ok?'check':'x',16)} Vòng ${l.round}, câu ${qNo(a.log,l)}:</b> ${l.q}</div>${figOf(a,l)}
       <div class="wrong-meta">
         <span class="${l.ok?'badge-ans':'badge-given'}">Bạn chọn: ${lab(l,l.given)}</span>
         ${l.ok?'':`<span class="badge-ans">Đáp án đúng: ${lab(l,l.ans)}</span>`}
@@ -1639,6 +1644,6 @@ setInterval(syncTabs, 500);
 
 showHome();
 </script>
-<script src="vocab.js?v=20261224"></script>
+<script src="vocab.js?v=20261225"></script>
 </body>
 </html>
