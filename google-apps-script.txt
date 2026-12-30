@@ -1,18 +1,114 @@
 /** @OnlyCurrentDoc */
+/* Nhận kết quả từ trang luyện thi và trình bày thành 2 trang:
+ *  - "Kết quả": mỗi bài làm một dòng, bài mới nhất ở trên cùng.
+ *  - "Câu sai": mỗi câu sai một dòng, có câu trả lời của học sinh và đáp án đúng.
+ * Chạy hàm trinhBay() nếu muốn dựng lại định dạng (không mất dữ liệu). */
+var KQ = 'Kết quả', CS = 'Câu sai';
+var COT_KQ = ['Thời gian', 'Học sinh', 'Đề', 'Điểm (/300)', 'Vòng 1', 'Vòng 2', 'Vòng 3', 'Câu đúng', 'Đã làm', 'Các câu sai'];
+var COT_CS = ['Thời gian', 'Học sinh', 'Đề', 'Vòng', 'Câu', 'Câu hỏi', 'Học sinh trả lời', 'Đáp án đúng'];
+
 function doPost(e) {
   var lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
-    var d = JSON.parse(e.postData.contents);
-    var sh = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
-    if (sh.getLastRow() === 0) {
-      sh.appendRow(['Thời gian', 'Tên học sinh', 'Đề', 'Điểm', 'Tối đa', 'Số câu đúng', 'Tổng câu', 'Điểm 3 vòng', 'Các câu sai']);
-    }
-    var t = function (s) { return "'" + String(s || '').slice(0, 20000); };
-    var n = function (x) { return Number(x) || 0; };
-    sh.appendRow([t(d.time), t(d.name), t(d.exam), n(d.total), n(d.max), n(d.correct), n(d.n), t(d.rounds), t(d.wrong)]);
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    if (!ss.getSheetByName(KQ) || !ss.getSheetByName(CS)) trinhBay();
+    ghi_(ss, [JSON.parse(e.postData.contents)]);
     return ContentService.createTextOutput('ok');
   } finally {
     lock.releaseLock();
   }
+}
+
+/* Ghi các bài làm rồi xếp bài mới nhất lên trên */
+function ghi_(ss, ds) {
+  var tz = ss.getSpreadsheetTimeZone(), kq = [], cs = [];
+  ds.forEach(function (d) {
+    var luc = ngay_(d.time, tz), ten = chu_(d.name), de = chu_(d.exam), sai = cauSai_(d);
+    var v = String(d.rounds || '').split('/').map(function (x) { return x.trim() === '' ? '' : so_(x); });
+    kq.push([luc, ten, de, so_(d.total), oVong_(v[0]), oVong_(v[1]), oVong_(v[2]), so_(d.correct), so_(d.n), chu_(tomTat_(sai))]);
+    sai.forEach(function (x) { cs.push([luc, ten, de, so_(x.r), so_(x.c), chu_(x.q), chu_(x.g || '(bỏ qua)'), chu_(x.a)]); });
+  });
+  them_(ss.getSheetByName(KQ), kq, [{ column: 1, ascending: false }]);
+  them_(ss.getSheetByName(CS), cs, [{ column: 1, ascending: false }, { column: 2, ascending: true }, { column: 4, ascending: true }, { column: 5, ascending: true }]);
+}
+function them_(sh, rows, thuTu) {
+  if (!rows.length) return;
+  var dau = sh.getLastRow() + 1, thieu = dau + rows.length - 1 - sh.getMaxRows();
+  if (thieu > 0) sh.insertRowsAfter(sh.getMaxRows(), thieu + 50);
+  sh.getRange(dau, 1, rows.length, rows[0].length).setValues(rows);
+  sh.getRange(2, 1, sh.getLastRow() - 1, sh.getLastColumn()).sort(thuTu);
+}
+
+/* Danh sách câu sai: bản web mới gửi "items"; bản cũ gửi một đoạn chữ "wrong" */
+function cauSai_(d) {
+  if (Array.isArray(d.items)) return d.items.slice(0, 60);
+  return String(d.wrong || '').split(/\n(?=Vòng \d+, câu \d+:)/).map(function (l) {
+    var m = l.match(/^Vòng (\d+), câu (\d+): ([\s\S]*) \(HS: ([\s\S]*) \| Đúng: ([\s\S]*)\)\s*$/);
+    return m && { r: m[1], c: m[2], q: m[3], g: m[4] === 'bỏ qua' ? '' : m[4], a: m[5] };
+  }).filter(Boolean);
+}
+function tomTat_(sai) {
+  var o = {};
+  sai.forEach(function (x) { (o[x.r] = o[x.r] || []).push(x.c); });
+  return Object.keys(o).sort().map(function (r) { return 'Vòng ' + r + ': câu ' + o[r].join(', '); }).join('  •  ');
+}
+function chu_(s) { return "'" + String(s === null || s === undefined ? '' : s).slice(0, 5000); }
+function so_(x) { return Number(x) || 0; }
+function oVong_(x) { return x === undefined ? '' : x; }
+function ngay_(s, tz) {
+  if (s instanceof Date) return s;
+  try { return Utilities.parseDate(String(s), tz, 'dd/MM/yyyy HH:mm'); } catch (err) { return new Date(); }
+}
+
+/* Dựng 2 trang và định dạng. Dữ liệu kiểu cũ (nếu có) được chép sang, trang cũ đổi tên và ẩn đi. */
+function trinhBay() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet(), cu = null;
+  if (!ss.getSheetByName(KQ)) {
+    var dau = ss.getSheets()[0];
+    if (dau.getLastRow() > 0 && String(dau.getRange(1, 8).getValue()) === 'Điểm 3 vòng') cu = dau;
+  }
+  var kq = ss.getSheetByName(KQ) || ss.insertSheet(KQ, 0), cs = ss.getSheetByName(CS) || ss.insertSheet(CS, 1);
+  dinhDang_(kq, COT_KQ, [135, 170, 150, 95, 70, 70, 70, 80, 75, 330], ['center', 'left', 'left', 'center', 'center', 'center', 'center', 'center', 'center', 'left']);
+  dinhDang_(cs, COT_CS, [135, 170, 150, 60, 55, 470, 170, 170], ['center', 'left', 'left', 'center', 'center', 'left', 'left', 'left']);
+  kq.getRange('B2:B').setFontWeight('bold');
+  kq.getRange('D2:D').setFontWeight('bold').setFontSize(12);
+  cs.getRange('G2:G').setFontColor('#b91c1c');
+  cs.getRange('H2:H').setFontColor('#047857').setFontWeight('bold');
+  var diem = kq.getRange('D2:D'), mau = function (ct, nen, chu) {
+    return SpreadsheetApp.newConditionalFormatRule().whenFormulaSatisfied(ct).setBackground(nen).setFontColor(chu).setRanges([diem]).build();
+  };
+  kq.setConditionalFormatRules([
+    mau('=AND(ISNUMBER($D2),$D2>=240)', '#d1fae5', '#065f46'),
+    mau('=AND(ISNUMBER($D2),$D2>=150)', '#fef3c7', '#92400e'),
+    mau('=ISNUMBER($D2)', '#fee2e2', '#991b1b')
+  ]);
+  if (cu) {
+    var ds = cu.getLastRow() < 2 ? [] : cu.getRange(2, 1, cu.getLastRow() - 1, 9).getValues().filter(function (r) { return r[1] !== ''; }).map(function (r) {
+      return { time: r[0], name: r[1], exam: r[2], total: r[3], correct: r[5], n: r[6], rounds: r[7], wrong: r[8] };
+    });
+    ghi_(ss, ds);
+    cu.setName('Bản cũ');
+    cu.hideSheet();
+  }
+  ss.setActiveSheet(kq);
+}
+function dinhDang_(sh, cot, rong, canh) {
+  var n = cot.length, thua = sh.getMaxColumns() - n;
+  sh.getRange(1, 1, 1, n).setValues([cot]);
+  if (thua > 0 && sh.getLastColumn() <= n) sh.deleteColumns(n + 1, thua);
+  sh.getBandings().forEach(function (b) { b.remove(); });
+  sh.getRange(1, 1, sh.getMaxRows(), n).applyRowBanding(SpreadsheetApp.BandingTheme.LIGHT_GREY)
+    .setHeaderRowColor('#312e81').setFirstRowColor('#ffffff').setSecondRowColor('#f3f4fb');
+  sh.getRange(1, 1, sh.getMaxRows(), n).setFontFamily('Arial').setFontSize(11).setVerticalAlignment('middle').setWrapStrategy(SpreadsheetApp.WrapStrategy.WRAP);
+  sh.getRange(1, 1, 1, n).setFontColor('#ffffff').setFontWeight('bold').setHorizontalAlignment('center');
+  cot.forEach(function (c, i) {
+    sh.setColumnWidth(i + 1, rong[i]);
+    sh.getRange(2, i + 1, sh.getMaxRows() - 1, 1).setHorizontalAlignment(canh[i]);
+  });
+  sh.getRange('A2:A').setNumberFormat('dd/mm/yyyy hh:mm');
+  sh.setRowHeight(1, 36);
+  sh.setFrozenRows(1);
+  sh.setFrozenColumns(2);
+  if (!sh.getFilter()) sh.getRange(1, 1, sh.getMaxRows(), n).createFilter();
 }
