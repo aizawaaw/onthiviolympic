@@ -1,5 +1,6 @@
 /* Bộ icon nét dùng chung cho giao diện (24×24, nét 2). Dùng: ic('clock') hoặc ic('clock', 18). Nạp TRƯỚC script chính. */
 const IC = {
+  chev:'<path d="M6 9.500l6 6 6-6"/>',
   pencil:'<path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19l-4 1Z"/><path d="M14 7l3 3"/>',
   book:'<path d="M12 6.5C10 5 7 4.5 3 4.5v14c4 0 7 .5 9 2 2-1.500 5-2 9-2v-14c-4 0-7 .5-9 2Z"/><path d="M12 6.500v14"/>',
   history:'<path d="M3.500 12a8.500 8.500 0 1 0 2.600-6.100L3.500 8.500"/><path d="M3.500 4v4.500H8"/><path d="M12 7.500V12l3 2"/>',

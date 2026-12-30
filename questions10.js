@@ -287,72 +287,73 @@ Tổng khoảng cách từ $x$ đến $1$ và $9$ nhỏ nhất bằng $9-1=8$, k
 Khi $x=4$ cả hai điều cùng xảy ra: $A=3+0+5=8$.`],
 ];
 
-/* Đề 6: theo form bộ "10 đề luyện thi Violympic Toán bằng tiếng Anh": 30 câu trắc nghiệm, giữ nguyên thứ tự (1–10 nhận biết, 11–20 thông hiểu, 21–30 vận dụng); lời văn và số liệu tự soạn. */
+/* Đề 6: dạng câu hỏi theo bộ "10 đề luyện thi Violympic Toán bằng tiếng Anh", xen kẽ 10 trắc nghiệm + 20 điền; giữ nguyên thứ tự (1–10 nhận biết, 11–20 thông hiểu, 21–30 vận dụng); lời văn và số liệu tự soạn. */
 const T6 = [
 /* ----- câu 1–10 ----- */
 [1,'mc',R`Given $x<0$, $y>0$ and $z<0$. Which of the following products is positive?`,'C',2,R`$x\cdot y\cdot z$ có hai thừa số âm ($x$ và $z$) và một thừa số dương nên là số dương.
 $x\cdot y<0$; $y\cdot z<0$; $-x>0$ và $z<0$ nên $(-x)\cdot z<0$.`,[R`$x\cdot y$`,R`$y\cdot z$`,R`$x\cdot y\cdot z$`,R`$(-x)\cdot z$`]],
-[1,'mc',R`Which number lies between $-\dfrac12$ and $-\dfrac13$ on the number line?`,'B',1,R`$-\dfrac12=-0.5$ và $-\dfrac13=-0.(3)$.
-$-\dfrac25=-0.4$ và $-0.5<-0.4<-0.(3)$. Còn $-\dfrac35=-0.6$; $-\dfrac14=-0.25$; $-\dfrac23=-0.(6)$ không nằm giữa.`,[R`$-\dfrac35$`,R`$-\dfrac25$`,R`$-\dfrac14$`,R`$-\dfrac23$`]],
+[1,'fill',R`Which number is exactly halfway between $-\dfrac12$ and $-\dfrac13$ on the number line? Write your answer as a fraction.`,'-5/12',1,R`Số nằm chính giữa bằng trung bình cộng của hai số.
+$\left(-\dfrac12-\dfrac13\right):2=-\dfrac56:2=-\dfrac5{12}$.`],
 [1,'mc',R`Which of the following expressions has no real value?`,'D',6,R`Bình phương của mọi số thực đều không âm nên số âm không có căn bậc hai: $\sqrt{-16}$ không có giá trị thực.
 $\sqrt{36}=6$; $\sqrt0=0$; $\sqrt{(-16)^2}=\sqrt{256}=16$.`,[R`$\sqrt{36}$`,R`$\sqrt0$`,R`$\sqrt{(-16)^2}$`,R`$\sqrt{-16}$`]],
-[1,'mc',R`Lines $AC$ and $BD$ intersect at $O$. Which angle is vertically opposite to $\widehat{AOD}$?`,'A',8,R`Tia đối của $OA$ là $OC$, tia đối của $OD$ là $OB$.
-Góc đối đỉnh của $\widehat{AOD}$ là $\widehat{COB}$, tức $\widehat{BOC}$.`,[R`$\widehat{BOC}$`,R`$\widehat{AOB}$`,R`$\widehat{COD}$`,R`$\widehat{BOD}$`]],
-[1,'mc',R`Which of the following is equal to half of $2^{20}$?`,'C',3,R`$2^{20}:2=2^{20-1}=2^{19}$.`,[R`$1^{20}$`,R`$2^{10}$`,R`$2^{19}$`,R`$4^{19}$`]],
-[1,'mc',R`In a tally table, each complete group has $5$ marks. A row has $3$ complete groups and $4$ single marks. What frequency does it show?`,'B','Toán 6. Bảng thống kê và biểu đồ',R`Số vạch đếm được: $3\cdot5+4=19$.`,[R`$12$`,R`$19$`,R`$7$`,R`$23$`]],
-[1,'mc',R`Which expression is equal to $\dfrac12-\left(\dfrac13-\dfrac14\right)$?`,'A',4,R`Bỏ dấu ngoặc có dấu "−" đằng trước thì đổi dấu tất cả các số hạng trong ngoặc:
-$\dfrac12-\left(\dfrac13-\dfrac14\right)=\dfrac12-\dfrac13+\dfrac14$.`,[R`$\dfrac12-\dfrac13+\dfrac14$`,R`$\dfrac12-\dfrac13-\dfrac14$`,R`$\dfrac12+\dfrac13-\dfrac14$`,R`$\dfrac12+\dfrac13+\dfrac14$`]],
-[1,'mc',R`Which of the following fractions can be written as a terminating decimal?`,'D',5,R`$\dfrac9{24}=\dfrac38$, mẫu $8=2^3$ chỉ có ước nguyên tố $2$ nên viết được thành số thập phân hữu hạn: $0.375$.
-Các phân số $\dfrac7{12}$, $\dfrac5{18}$, $\dfrac4{15}$ đều tối giản và mẫu có ước nguyên tố $3$.`,[R`$\dfrac{7}{12}$`,R`$\dfrac{5}{18}$`,R`$\dfrac{4}{15}$`,R`$\dfrac{9}{24}$`]],
-[1,'mc',R`Point $P$ lies on the perpendicular bisector of segment $AB$ and $PA+PB=23$ cm. What is the length of $PA$?`,'D',16,R`Điểm thuộc đường trung trực của đoạn thẳng cách đều hai đầu mút: $PA=PB$.
-$PA=23:2=11.5$ (cm).`,[R`$23$ cm`,R`$46$ cm`,R`$12.5$ cm`,R`$11.5$ cm`]],
+[1,'fill',R`Lines $AC$ and $BD$ intersect at $O$ and $\widehat{AOD}=74^\circ$. Find $\widehat{BOC}$ in degrees.`,'74',8,R`Tia đối của $OA$ là $OC$, tia đối của $OD$ là $OB$ nên $\widehat{BOC}$ và $\widehat{AOD}$ là hai góc đối đỉnh.
+$\widehat{BOC}=\widehat{AOD}=74^\circ$.`],
+[1,'fill',R`Half of $2^{20}$ is equal to $2^n$. Find the natural number $n$.`,'19',3,R`$2^{20}:2=2^{20-1}=2^{19}$.`],
+[1,'mc',R`Which of the following fractions can be written as a terminating decimal?`,'A',5,R`$\dfrac9{24}=\dfrac38$, mẫu $8=2^3$ chỉ có ước nguyên tố $2$ nên viết được thành số thập phân hữu hạn: $0.375$.
+Các phân số $\dfrac7{12}$, $\dfrac5{18}$, $\dfrac4{15}$ đều tối giản và mẫu có ước nguyên tố $3$.`,[R`$\dfrac{9}{24}$`,R`$\dfrac{5}{18}$`,R`$\dfrac{4}{15}$`,R`$\dfrac{7}{12}$`]],
+[1,'fill',R`In a tally table, each complete group has $5$ marks. A row has $4$ complete groups and $3$ single marks. What frequency does it show?`,'23','Toán 6. Bảng thống kê và biểu đồ',R`Số vạch đếm được: $4\cdot5+3=23$.`],
+[1,'fill',R`Calculate $\dfrac12-\left(\dfrac13-\dfrac14\right)$. Write your answer as a fraction.`,'5/12',4,R`Bỏ dấu ngoặc có dấu "−" đằng trước thì đổi dấu các số hạng trong ngoặc: $\dfrac12-\dfrac13+\dfrac14$.
+$\dfrac6{12}-\dfrac4{12}+\dfrac3{12}=\dfrac5{12}$.`],
+[1,'fill',R`Point $P$ lies on the perpendicular bisector of segment $AB$ and $PA+PB=23$ cm. Find $PA$ in cm.`,'11.5',16,R`Điểm thuộc đường trung trực của đoạn thẳng cách đều hai đầu mút: $PA=PB$.
+$PA=23:2=11.5$ (cm).`],
 [1,'mc',R`Two angles of a triangle are both $30^\circ$. What kind of triangle is it?`,'B',16,R`Hai góc bằng nhau nên tam giác cân. Góc còn lại: $180^\circ-30^\circ-30^\circ=120^\circ$, là góc tù.
 Vậy đó là tam giác cân có một góc tù.`,[R`An equilateral triangle`,R`An obtuse isosceles triangle`,R`A right isosceles triangle`,R`An acute isosceles triangle`]],
 /* ----- câu 11–20 ----- */
+[2,'fill',R`At $6$ a.m. the temperature on a mountain is $-3.5^\circ$C. It rises by $7.2^\circ$C by noon and then falls by $9.1^\circ$C by midnight. Find the temperature at midnight in $^\circ$C.`,'-5.4',2,R`$-3.5+7.2-9.1=3.7-9.1=-5.4$ ($^\circ$C).`],
 [2,'mc',R`One angle of a triangle measures $118^\circ$. Which statement about the other two angles must be true?`,'C',12,R`Tổng hai góc còn lại: $180^\circ-118^\circ=62^\circ$.
 Mỗi góc đều lớn hơn $0^\circ$ nên mỗi góc nhỏ hơn $62^\circ$. Hai góc này không nhất thiết bằng nhau.`,[R`Each of them is $31^\circ$.`,R`Their sum is $118^\circ$.`,R`Each of them is less than $62^\circ$.`,R`One of them is greater than $62^\circ$.`]],
-[2,'mc',R`Triangles $ABC$ and $DEF$ have $\widehat{A}=\widehat{D}=90^\circ$ and $BC=EF$. Which additional condition makes them congruent by the hypotenuse – acute angle case?`,'A',15,R`$BC$ và $EF$ là hai cạnh huyền. Trường hợp cạnh huyền – góc nhọn cần thêm một cặp góc nhọn tương ứng bằng nhau: $\widehat{B}=\widehat{E}$.
-$AB=DE$ cho trường hợp cạnh huyền – cạnh góc vuông.`,[R`$\widehat{B}=\widehat{E}$`,R`$AB=DE$`,R`$AC=DF$`,R`$\widehat{A}=\widehat{E}$`]],
+[2,'fill',R`A pole is $10$ m long. $\dfrac14$ of the pole is underground and $\dfrac25$ of the part above the ground is painted red. The rest of the part above the ground is painted white. How many metres long is the white part?`,'4.5',2,R`Phần trên mặt đất: $10\cdot\left(1-\dfrac14\right)=7.5$ (m).
+Phần sơn trắng chiếm $1-\dfrac25=\dfrac35$ phần trên mặt đất: $7.5\cdot\dfrac35=4.5$ (m).`],
 [2,'mc',R`The line graph shows the number of visitors to a museum from $1$ p.m. to $6$ p.m. In which one-hour interval does the number decrease the most?`,'D',19,R`Đọc biểu đồ: $20$; $35$; $40$; $15$; $5$; $10$ (khách).
 Từ $3$ giờ đến $4$ giờ giảm $40-15=25$; từ $4$ giờ đến $5$ giờ giảm $15-5=10$. Các khoảng còn lại đều tăng.`,[R`$1$ p.m. to $2$ p.m.`,R`$4$ p.m. to $5$ p.m.`,R`$5$ p.m. to $6$ p.m.`,R`$3$ p.m. to $4$ p.m.`],lineFig(['1','2','3','4','5','6'],[20,35,40,15,5,10],10,50,'Number of visitors from 1 p.m. to 6 p.m.')],
-[2,'mc',R`At $6$ a.m. the temperature on a mountain is $-3.5^\circ$C. It rises by $7.2^\circ$C by noon and then falls by $9.1^\circ$C by midnight. What is the temperature at midnight?`,'B',2,R`$-3.5+7.2-9.1=3.7-9.1=-5.4$ ($^\circ$C).`,[R`$5.4^\circ$C`,R`$-5.4^\circ$C`,R`$-1.6^\circ$C`,R`$-12.8^\circ$C`]],
-[2,'mc',R`A pole is $10$ m long. $\dfrac14$ of the pole is underground and $\dfrac25$ of the part above the ground is painted red. The rest of the part above the ground is painted white. How long is the white part?`,'C',2,R`Phần trên mặt đất: $10\cdot\left(1-\dfrac14\right)=7.5$ (m).
-Phần sơn trắng chiếm $1-\dfrac25=\dfrac35$ phần trên mặt đất: $7.5\cdot\dfrac35=4.5$ (m).`,[R`$3$ m`,R`$6$ m`,R`$4.5$ m`,R`$3.5$ m`]],
-[2,'mc',R`A square with an area of $2.25$ m$^2$ is divided into $9$ equal small squares. What is the side of each small square?`,'A',6,R`Cạnh hình vuông lớn: $\sqrt{2.25}=1.5$ (m).
-$9$ hình vuông nhỏ xếp thành $3$ hàng, mỗi hàng $3$ hình, nên cạnh mỗi hình là $1.5:3=0.5$ (m).`,[R`$0.5$ m`,R`$0.25$ m`,R`$0.75$ m`,R`$1.5$ m`]],
-[2,'mc',R`Three lines $AB$, $CD$ and $EF$ meet at $O$. Rays $OC$ and $OE$ lie on the same side of $AB$, $\widehat{AOC}=35^\circ$ and $\widehat{BOE}=65^\circ$. What is the measure of $\widehat{DOF}$?`,'D',8,R`$\widehat{AOB}$ là góc bẹt nên $\widehat{COE}=180^\circ-35^\circ-65^\circ=80^\circ$.
-$\widehat{DOF}$ đối đỉnh với $\widehat{COE}$ nên $\widehat{DOF}=80^\circ$.`,[R`$35^\circ$`,R`$65^\circ$`,R`$100^\circ$`,R`$80^\circ$`]],
-[2,'mc',R`Class $7$A has $40$ students and $30\%$ of them cycle to school. Class $7$B has $50$ students and $24\%$ of them cycle to school. Which class has more students who cycle?`,'B',18,R`Lớp 7A: $40\cdot30\%=12$ học sinh. Lớp 7B: $50\cdot24\%=12$ học sinh.
-Hai lớp có số học sinh đi xe đạp bằng nhau. Không thể chỉ so sánh hai tỉ lệ phần trăm vì sĩ số khác nhau.`,[R`Class $7$A`,R`Both classes have the same number.`,R`Class $7$B`,R`There is not enough information.`]],
-[2,'mc',R`Five friends pay $210$ thousand VND for a taxi. Two of them pay $45$ thousand VND each, and the other three share the rest equally. How much does each of these three pay?`,'C',4,R`Phần còn lại: $210-2\cdot45=120$ (nghìn đồng).
-Mỗi bạn trong ba bạn trả $120:3=40$ (nghìn đồng).`,[R`$42$ thousand VND`,R`$55$ thousand VND`,R`$40$ thousand VND`,R`$35$ thousand VND`]],
-[2,'mc',R`How many natural numbers $n$ satisfy $\sqrt{10}<\sqrt n<4$?`,'A',7,R`$4=\sqrt{16}$ nên $\sqrt{10}<\sqrt n<\sqrt{16}$, tức là $10<n<16$.
-Các số thoả mãn: $11;12;13;14;15$. Có $5$ số.`,[R`$5$`,R`$6$`,R`$4$`,R`$1$`]],
+[2,'fill',R`A square with an area of $2.25$ m$^2$ is divided into $9$ equal small squares. Find the side of each small square in metres.`,'0.5',6,R`Cạnh hình vuông lớn: $\sqrt{2.25}=1.5$ (m).
+$9$ hình vuông nhỏ xếp thành $3$ hàng, mỗi hàng $3$ hình, nên cạnh mỗi hình là $1.5:3=0.5$ (m).`],
+[2,'fill',R`Three lines $AB$, $CD$ and $EF$ meet at $O$. Rays $OC$ and $OE$ lie on the same side of $AB$, $\widehat{AOC}=35^\circ$ and $\widehat{BOE}=65^\circ$. Find $\widehat{DOF}$ in degrees.`,'80',8,R`$\widehat{AOB}$ là góc bẹt nên $\widehat{COE}=180^\circ-35^\circ-65^\circ=80^\circ$.
+$\widehat{DOF}$ đối đỉnh với $\widehat{COE}$ nên $\widehat{DOF}=80^\circ$.`],
+[2,'mc',R`Triangles $ABC$ and $DEF$ have $\widehat{A}=\widehat{D}=90^\circ$ and $BC=EF$. Which additional condition makes them congruent by the hypotenuse – acute angle case?`,'A',15,R`$BC$ và $EF$ là hai cạnh huyền. Trường hợp cạnh huyền – góc nhọn cần thêm một cặp góc nhọn tương ứng bằng nhau: $\widehat{B}=\widehat{E}$.
+$AB=DE$ cho trường hợp cạnh huyền – cạnh góc vuông.`,[R`$\widehat{B}=\widehat{E}$`,R`$AB=DE$`,R`$AC=DF$`,R`$\widehat{A}=\widehat{E}$`]],
+[2,'fill',R`Class $7$A has $40$ students and $45\%$ of them cycle to school. Class $7$B has $50$ students and $30\%$ of them cycle to school. How many more students cycle to school in class $7$A than in class $7$B?`,'3','Toán 6. Tỉ số và tỉ số phần trăm',R`Lớp 7A: $40\cdot45\%=18$ (học sinh). Lớp 7B: $50\cdot30\%=15$ (học sinh).
+Lớp 7A nhiều hơn $18-15=3$ (học sinh).`],
+[2,'fill',R`Five friends pay $210$ thousand VND for a taxi. Two of them pay $45$ thousand VND each, and the other three share the rest equally. How many thousand VND does each of these three pay?`,'40',4,R`Phần còn lại: $210-2\cdot45=120$ (nghìn đồng).
+Mỗi bạn trong ba bạn trả $120:3=40$ (nghìn đồng).`],
+[2,'fill',R`A ribbon of $7$ m is cut into as many pieces of $\dfrac45$ m as possible. How many metres of ribbon are left? Write your answer as a fraction.`,'3/5',2,R`$7:\dfrac45=\dfrac{35}4=8.75$ nên cắt được nhiều nhất $8$ đoạn.
+Còn lại: $7-8\cdot\dfrac45=7-\dfrac{32}5=\dfrac35$ (m).`],
 /* ----- câu 21–30 ----- */
-[3,'mc',R`A cube of side $6$ cm stands on a table. Its four vertical faces are painted blue and its top is painted red. $1$ ml of blue paint covers $3$ cm$^2$ and $1$ ml of red paint covers $4$ cm$^2$. How much paint is needed altogether?`,'B',4,R`Mỗi mặt có diện tích $6^2=36$ (cm$^2$).
+[3,'fill',R`A cube of side $6$ cm stands on a table. Its four vertical faces are painted blue and its top is painted red. $1$ ml of blue paint covers $3$ cm$^2$ and $1$ ml of red paint covers $4$ cm$^2$. How many millilitres of paint are needed altogether?`,'57',4,R`Mỗi mặt có diện tích $6^2=36$ (cm$^2$).
 Sơn xanh: $4\cdot36:3=48$ (ml). Sơn đỏ: $36:4=9$ (ml).
-Tổng cộng: $48+9=57$ (ml).`,[R`$48$ ml`,R`$57$ ml`,R`$60$ ml`,R`$84$ ml`]],
+Tổng cộng: $48+9=57$ (ml).`],
 [3,'mc',R`The pie chart shows the choices of $60$ pupils. Then $6$ pupils changed from $C$ to $A$. By how many percentage points is the new share of $A$ greater than the share of $B$?`,'C',18,R`Ban đầu $A$ có $60\cdot40\%=24$ (học sinh). Sau khi đổi, $A$ có $24+6=30$ (học sinh), chiếm $\dfrac{30}{60}=50\%$.
 $B$ vẫn chiếm $35\%$. Chênh lệch: $50\%-35\%=15\%$.`,[R`$5$`,R`$11$`,R`$15$`,R`$25$`],pieFig([['A',40,'40%'],['B',35,'35%'],['C',25,'25%']],'Pie chart: A 40%, B 35%, C 25%')],
-[3,'mc',R`A van can carry at most $500$ kg. Tools weighing $62$ kg are already in the van. Each crate weighs $35$ kg. What is the greatest number of whole crates that can be added?`,'A',4,R`Khối lượng còn chở được: $500-62=438$ (kg).
-$438=35\cdot12+18$ nên xếp thêm được nhiều nhất $12$ thùng.`,[R`$12$`,R`$13$`,R`$14$`,R`$15$`]],
+[3,'fill',R`A van can carry at most $500$ kg. Tools weighing $62$ kg are already in the van. Each crate weighs $35$ kg. What is the greatest number of whole crates that can be added?`,'12',4,R`Khối lượng còn chở được: $500-62=438$ (kg).
+$438=35\cdot12+18$ nên xếp thêm được nhiều nhất $12$ thùng.`],
 [3,'mc',R`The length of a rectangle is increased by $20\%$ and its width is decreased by $25\%$. The new area is what percentage of the old area?`,'D',2,R`Gọi chiều dài là $a$, chiều rộng là $b$. Chiều dài mới $1.2a$, chiều rộng mới $0.75b$.
 Diện tích mới: $1.2a\cdot0.75b=0.9ab$, bằng $90\%$ diện tích cũ.`,[R`$95\%$`,R`$100\%$`,R`$105\%$`,R`$90\%$`]],
-[3,'mc',R`Which natural number $x$ satisfies $2^{x+1}\cdot3^x=432$?`,'B',3,R`$2^{x+1}\cdot3^x=2\cdot2^x\cdot3^x=2\cdot(2\cdot3)^x=2\cdot6^x$.
-$2\cdot6^x=432$ nên $6^x=216=6^3$. Vậy $x=3$.`,[R`$2$`,R`$3$`,R`$4$`,R`$5$`]],
-[3,'mc',R`In the figure, $AB\parallel CD$ and $AD$ meets $BC$ at $O$. $\widehat{OAB}=40^\circ$ and $\widehat{OCD}=65^\circ$. What is the measure of $\widehat{AOB}$?`,'C',10,R`$AB\parallel CD$ nên $\widehat{OBA}=\widehat{OCD}=65^\circ$ (hai góc so le trong).
-Trong tam giác $AOB$: $\widehat{AOB}=180^\circ-40^\circ-65^\circ=75^\circ$.`,[R`$105^\circ$`,R`$65^\circ$`,R`$75^\circ$`,R`$115^\circ$`],bowFig],
-[3,'mc',R`In triangle $ABC$, $\widehat{A}$ is obtuse and $BC=15$ cm. The perpendicular bisectors of $AB$ and $AC$ meet side $BC$ at $M$ and $N$. What is the perimeter of triangle $AMN$?`,'A',16,R`$M$ thuộc đường trung trực của $AB$ nên $MA=MB$; $N$ thuộc đường trung trực của $AC$ nên $NA=NC$.
-Chu vi tam giác $AMN$: $AM+MN+NA=BM+MN+NC=BC=15$ (cm).`,[R`$15$ cm`,R`$7.5$ cm`,R`$30$ cm`,R`$22.5$ cm`]],
-[3,'mc',R`Point $M$ lies on the bisector of $\widehat{xOy}$. $MH\perp Ox$ at $H$ and $MK\perp Oy$ at $K$. Given $OH=12$ cm and $MK=5$ cm, what is the perimeter of quadrilateral $OHMK$?`,'D',15,R`Xét hai tam giác vuông $OHM$ và $OKM$: $OM$ là cạnh huyền chung, $\widehat{HOM}=\widehat{KOM}$. Vậy $\triangle OHM=\triangle OKM$ (cạnh huyền – góc nhọn).
+[3,'fill',R`An equilateral triangle and a square have equal perimeters. The side of the square is $12$ cm. How many centimetres longer is the side of the triangle than the side of the square?`,'4',4,R`Chu vi hình vuông: $4\cdot12=48$ (cm), cũng là chu vi tam giác đều.
+Cạnh tam giác đều: $48:3=16$ (cm).
+Dài hơn cạnh hình vuông $16-12=4$ (cm).`],
+[3,'mc',R`In the figure, $AB\parallel CD$ and $AD$ meets $BC$ at $O$. $\widehat{OAB}=40^\circ$ and $\widehat{OCD}=65^\circ$. What is the measure of $\widehat{AOB}$?`,'B',10,R`$AB\parallel CD$ nên $\widehat{OBA}=\widehat{OCD}=65^\circ$ (hai góc so le trong).
+Trong tam giác $AOB$: $\widehat{AOB}=180^\circ-40^\circ-65^\circ=75^\circ$.`,[R`$105^\circ$`,R`$75^\circ$`,R`$65^\circ$`,R`$115^\circ$`],bowFig],
+[3,'fill',R`In triangle $ABC$, $\widehat{A}$ is obtuse and $BC=15$ cm. The perpendicular bisectors of $AB$ and $AC$ meet side $BC$ at $M$ and $N$. Find the perimeter of triangle $AMN$ in cm.`,'15',16,R`$M$ thuộc đường trung trực của $AB$ nên $MA=MB$; $N$ thuộc đường trung trực của $AC$ nên $NA=NC$.
+Chu vi tam giác $AMN$: $AM+MN+NA=BM+MN+NC=BC=15$ (cm).`],
+[3,'fill',R`Point $M$ lies on the bisector of $\widehat{xOy}$. $MH\perp Ox$ at $H$ and $MK\perp Oy$ at $K$. Given $OH=12$ cm and $MK=5$ cm, find the perimeter of quadrilateral $OHMK$ in cm.`,'34',15,R`Xét hai tam giác vuông $OHM$ và $OKM$: $OM$ là cạnh huyền chung, $\widehat{HOM}=\widehat{KOM}$. Vậy $\triangle OHM=\triangle OKM$ (cạnh huyền – góc nhọn).
 Suy ra $OK=OH=12$ cm, $MH=MK=5$ cm.
-Chu vi: $2\cdot(12+5)=34$ (cm).`,[R`$17$ cm`,R`$29$ cm`,R`$60$ cm`,R`$34$ cm`]],
-[4,'mc',R`Points $D$ and $E$ lie on side $BC$ of triangle $ABC$ such that $BD=BA$ and $CE=CA$. Given $\widehat{BAC}=100^\circ$, what is the measure of $\widehat{DAE}$?`,'B',16,R`Tam giác $ABD$ cân tại $B$: $\widehat{BAD}=(180^\circ-\widehat B):2$. Tam giác $ACE$ cân tại $C$: $\widehat{CAE}=(180^\circ-\widehat C):2$.
+Chu vi: $2\cdot(12+5)=34$ (cm).`],
+[4,'fill',R`Points $D$ and $E$ lie on side $BC$ of triangle $ABC$ such that $BD=BA$ and $CE=CA$. Given $\widehat{BAC}=100^\circ$, find $\widehat{DAE}$ in degrees.`,'40',16,R`Tam giác $ABD$ cân tại $B$: $\widehat{BAD}=(180^\circ-\widehat B):2$. Tam giác $ACE$ cân tại $C$: $\widehat{CAE}=(180^\circ-\widehat C):2$.
 $\widehat{BAD}+\widehat{CAE}=180^\circ-(\widehat B+\widehat C):2=180^\circ-80^\circ:2=140^\circ$.
-Hai góc này phủ kín góc $BAC$ và chồng lên nhau ở phần góc $DAE$, nên $\widehat{DAE}=140^\circ-100^\circ=40^\circ$.`,[R`$50^\circ$`,R`$40^\circ$`,R`$30^\circ$`,R`$20^\circ$`]],
-[4,'mc',R`What is the value of $1+\dfrac1{1+2}+\dfrac1{1+2+3}+\cdots+\dfrac1{1+2+3+\cdots+19}$?`,'C',2,R`$1+2+\cdots+n=\dfrac{n(n+1)}2$ nên mỗi số hạng có dạng $\dfrac2{n(n+1)}=2\cdot\left(\dfrac1n-\dfrac1{n+1}\right)$.
-Các hiệu cộng lại: $1-\dfrac12+\dfrac12-\dfrac13+\cdots+\dfrac1{19}-\dfrac1{20}=1-\dfrac1{20}=\dfrac{19}{20}$.
-Tổng cần tính: $2\cdot\dfrac{19}{20}=\dfrac{19}{10}$.`,[R`$\dfrac{19}{20}$`,R`$\dfrac{20}{19}$`,R`$\dfrac{19}{10}$`,R`$2$`]],
+Hai góc này phủ kín góc $BAC$ và chồng lên nhau ở phần góc $DAE$, nên $\widehat{DAE}=140^\circ-100^\circ=40^\circ$.`],
+[4,'fill',R`A box has inside dimensions $12$ cm by $10$ cm by $7$ cm (height). A protective layer $1$ cm thick covers its whole bottom. What is the greatest number of cubes of side $2$ cm that can be packed above the layer in straight rows, with edges parallel to the edges of the box?`,'90','Toán 5. Thể tích hình hộp chữ nhật',R`Chiều cao còn lại phía trên lớp lót: $7-1=6$ (cm).
+Theo chiều dài xếp được $12:2=6$ hình, theo chiều rộng $10:2=5$ hình, theo chiều cao $6:2=3$ lớp.
+Tất cả: $6\cdot5\cdot3=90$ (hình).`],
 ];
 /* Đề 6 cũ: không còn hiện để thi, chỉ giữ để tab "Bài đã làm" tra được lời giải của bài làm trước đây. */
 const D6 = [

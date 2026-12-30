@@ -7,8 +7,8 @@
 <link rel="stylesheet" href="katex/katex.min.css">
 <meta name="theme-color" content="#26236b">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="scenes.css?v=20261233">
-<link rel="stylesheet" href="styles.css?v=20261233">
+<link rel="stylesheet" href="scenes.css?v=20261234">
+<link rel="stylesheet" href="styles.css?v=20261234">
 </head>
 <body>
 <header>
@@ -48,22 +48,22 @@
 
 <script src="katex/katex.min.js"></script>
 <script src="katex/auto-render.min.js"></script>
-<script src="icons.js?v=20261233"></script>
-<script src="config.js?v=20261233"></script>
-<script src="questions.js?v=20261233"></script>
-<script src="questions2.js?v=20261233"></script>
-<script src="questions3.js?v=20261233"></script>
-<script src="questions4.js?v=20261233"></script>
-<script src="questions5.js?v=20261233"></script>
-<script src="questions6.js?v=20261233"></script>
-<script src="questions7.js?v=20261233"></script>
-<script src="questions8.js?v=20261233"></script>
-<script src="questions9.js?v=20261233"></script>
-<script src="questions10.js?v=20261233"></script>
-<script src="questions11.js?v=20261233"></script>
-<script src="solutions.js?v=20261233"></script>
-<script src="games.js?v=20261233"></script>
-<script src="levels.js?v=20261233"></script>
+<script src="icons.js?v=20261234"></script>
+<script src="config.js?v=20261234"></script>
+<script src="questions.js?v=20261234"></script>
+<script src="questions2.js?v=20261234"></script>
+<script src="questions3.js?v=20261234"></script>
+<script src="questions4.js?v=20261234"></script>
+<script src="questions5.js?v=20261234"></script>
+<script src="questions6.js?v=20261234"></script>
+<script src="questions7.js?v=20261234"></script>
+<script src="questions8.js?v=20261234"></script>
+<script src="questions9.js?v=20261234"></script>
+<script src="questions10.js?v=20261234"></script>
+<script src="questions11.js?v=20261234"></script>
+<script src="solutions.js?v=20261234"></script>
+<script src="games.js?v=20261234"></script>
+<script src="levels.js?v=20261234"></script>
 <script>
 /* ===== Tiện ích ===== */
 const $ = s => document.querySelector(s);
@@ -1272,6 +1272,7 @@ window.addEventListener('hashchange', () => {
   if(curTab==='exam' && (!cur || cur.ended) && !exam.tick) showHome();
 });
 
+const loadFold = () => { try{ const v=JSON.parse(localStorage.getItem('tvo_fold')||'[]'); return Array.isArray(v)?v:[]; }catch(e){ return []; } };   // các nhóm đề đang thu gọn
 function showHome(){
   curTab='exam';
   cur=null; state.total=0; state.results=[]; state.wrong=[]; state.log=[]; state.streak=0; chosenGames=[];
@@ -1283,18 +1284,18 @@ function showHome(){
   const totalQ = Math.min(PER_ROUND_MAX, Math.floor(BANK.length/N_ROUNDS))*N_ROUNDS;
 
   const tile = e => { const i=EXAMS.indexOf(e); return `<button class="exam-btn" type="button" data-e="${i}" data-n="${esc(e.name)}"><b>${esc(e.name).replace(/ (\d+)$/,'&nbsp;$1')}</b><span class="eb-st">${e.custom?esc(e.sub):''}</span></button>`; };
+  const folded = loadFold();
+  const section = (id,title,list) => `<h2><button class="sec-tg" type="button" data-s="${id}" aria-expanded="${!folded.includes(id)}" aria-controls="sec-${id}"><span class="sec-t">${title}</span><span class="sec-n"></span><span class="sec-act"><span class="sec-lb">${folded.includes(id)?'Mở ra':'Thu gọn'}</span>${ic('chev',18)}</span></button></h2>
+        <div class="exam-btns" id="sec-${id}"${folded.includes(id)?' hidden':''}>${list.map(tile).join('')}</div>`;
   setStage(`<div class="home">
     <div class="home-main">
       <h1>Chào mừng đến Violympic!</h1>
       <p class="lead">Chọn một đề, nhập tên rồi bắt đầu. Mỗi bài gồm ${N_ROUNDS} vòng chơi, tính cẩn thận từng bước và về đích thật nhanh nhé!</p>
 
       <section class="exam-pick">
-        <h2>Đề luyện tập</h2>
-        <div class="exam-btns">${EXAMS.filter(e=>!e.city&&!e.school).map(tile).join('')}</div>
-        <h2>Ôn thi vòng trường</h2>
-        <div class="exam-btns school">${EXAMS.filter(e=>e.school).map(tile).join('')}</div>
-        <h2>Ôn thi vòng thành phố</h2>
-        <div class="exam-btns city">${EXAMS.filter(e=>e.city).map(tile).join('')}</div>
+        ${section('luyen','Đề luyện tập',EXAMS.filter(e=>!e.city&&!e.school))}
+        ${section('truong','Ôn thi vòng trường',EXAMS.filter(e=>e.school))}
+        ${section('tp','Ôn thi vòng thành phố',EXAMS.filter(e=>e.city))}
       </section>
 
     ${ADMIN ? `<div class="bank" id="dropZone">
@@ -1378,6 +1379,7 @@ function showHome(){
     document.querySelectorAll('.exam-btn').forEach(b=>{ const v=best[b.dataset.n], done=v!==undefined; b.classList.toggle('done',done);
       if(!EXAMS[+b.dataset.e].custom) b.querySelector('.eb-st').innerHTML = done ? `${ic('check',14)} ${v} điểm` : '';
       b.setAttribute('aria-label', b.dataset.n + (done?`, đã làm, cao nhất ${v} điểm`:'')); });
+    document.querySelectorAll('.sec-tg').forEach(t=>{ const g=$('#sec-'+t.dataset.s), d=g.querySelectorAll('.done').length; t.querySelector('.sec-n').textContent = `${g.children.length} đề`+(d?`, đã làm ${d}`:''); });
   };
   const markPick = () => {
     document.querySelectorAll('.exam-btn').forEach(b=>{ const on=+b.dataset.e===examIdx; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); });
@@ -1388,6 +1390,11 @@ function showHome(){
   markPick();
   markDone(); $('#name').addEventListener('input', markDone);
   document.querySelectorAll('.exam-btn').forEach(b=>b.onclick=()=>{ selectExam(+b.dataset.e); markPick(); });
+  document.querySelectorAll('.sec-tg').forEach(t=>t.onclick=()=>{
+    const open = t.getAttribute('aria-expanded')!=='true', id = t.dataset.s;
+    t.setAttribute('aria-expanded', open); t.querySelector('.sec-lb').textContent = open?'Thu gọn':'Mở ra'; $('#sec-'+id).hidden = !open;
+    try{ localStorage.setItem('tvo_fold', JSON.stringify([...loadFold().filter(x=>x!==id), ...(open?[]:[id])])); }catch(e){}
+  });
   const startGame = () => { state.name = $('#name').value.trim() || 'Thí sinh'; try{ localStorage.setItem('tvo_name', state.name==='Thí sinh'?'':state.name); }catch(e){} state.log = []; pickGames(); state.plan = buildPlan(); introRound(0); };
   $('#go').onclick = startGame;
   $('#name').onkeydown = e => { if(e.key==='Enter') startGame(); };
@@ -1668,6 +1675,6 @@ setInterval(syncTabs, 500);
 
 showHome();
 </script>
-<script src="vocab.js?v=20261233"></script>
+<script src="vocab.js?v=20261234"></script>
 </body>
 </html>
