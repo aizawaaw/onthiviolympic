@@ -1,8 +1,8 @@
-/* Ôn thi vòng thành phố – Đề 4, 5, 6, 7: form đề Violympic (10 trắc nghiệm + 20 điền, câu hỏi ngắn), ý tưởng lạ nằm ở cách giải.
+/* Ôn thi vòng thành phố – Đề 4, 5, 6, 10: form đề Violympic (10 trắc nghiệm + 20 điền, câu hỏi ngắn), ý tưởng lạ nằm ở cách giải.
  * Phạm vi: Toán 6 và hết học kì 1 Toán 7 (SGK Kết nối tri thức, tập 1). Câu hỏi tự soạn. Nạp SAU questions9.js (dùng mkExam).
  * Mỗi dòng: [mức, loại, câu hỏi, đáp án, bài, lời giải, phương án, hình]. Mỗi mức có 9-9-9-3 câu.
  */
-const [QUESTIONS_C4, QUESTIONS_C5, QUESTIONS_C6, QUESTIONS_C7] = (() => { const R = String.raw;
+const [QUESTIONS_C4, QUESTIONS_C5, QUESTIONS_C6, QUESTIONS_C10, FIG10] = (() => { const R = String.raw;
 
 /* ===== Hình vẽ (SVG, dùng currentColor cho nét và chữ) ===== */
 const f1 = n => Math.round(n*10)/10, rad = d => d*Math.PI/180;
@@ -358,4 +358,4 @@ Vậy ta đếm các số chính phương từ $1$ đến $100$: $1^2,2^2,\ldots
 ];
 
 const C4 = mkExam(T4); C4.forEach((q,i) => { q.rd = Math.floor(i/10)+1; q.lv = i%10+1; });   // giữ đúng thứ tự câu
-return [C4, ...[D5,D6,D7].map(a => mkExam(a))]; })();
+return [C4, ...[D5,D6,D7].map(a => mkExam(a)), { pieFig, lineFig, svg, ln, tx, arc, IT, rad }]; })();   // D7 = Đề 10; FIG10 dùng lại trong questions11.js

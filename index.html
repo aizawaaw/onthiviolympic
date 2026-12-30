@@ -7,8 +7,8 @@
 <link rel="stylesheet" href="katex/katex.min.css">
 <meta name="theme-color" content="#26236b">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="scenes.css?v=20261231">
-<link rel="stylesheet" href="styles.css?v=20261231">
+<link rel="stylesheet" href="scenes.css?v=20261232">
+<link rel="stylesheet" href="styles.css?v=20261232">
 </head>
 <body>
 <header>
@@ -48,21 +48,22 @@
 
 <script src="katex/katex.min.js"></script>
 <script src="katex/auto-render.min.js"></script>
-<script src="icons.js?v=20261231"></script>
-<script src="config.js?v=20261231"></script>
-<script src="questions.js?v=20261231"></script>
-<script src="questions2.js?v=20261231"></script>
-<script src="questions3.js?v=20261231"></script>
-<script src="questions4.js?v=20261231"></script>
-<script src="questions5.js?v=20261231"></script>
-<script src="questions6.js?v=20261231"></script>
-<script src="questions7.js?v=20261231"></script>
-<script src="questions8.js?v=20261231"></script>
-<script src="questions9.js?v=20261231"></script>
-<script src="questions10.js?v=20261231"></script>
-<script src="solutions.js?v=20261231"></script>
-<script src="games.js?v=20261231"></script>
-<script src="levels.js?v=20261231"></script>
+<script src="icons.js?v=20261232"></script>
+<script src="config.js?v=20261232"></script>
+<script src="questions.js?v=20261232"></script>
+<script src="questions2.js?v=20261232"></script>
+<script src="questions3.js?v=20261232"></script>
+<script src="questions4.js?v=20261232"></script>
+<script src="questions5.js?v=20261232"></script>
+<script src="questions6.js?v=20261232"></script>
+<script src="questions7.js?v=20261232"></script>
+<script src="questions8.js?v=20261232"></script>
+<script src="questions9.js?v=20261232"></script>
+<script src="questions10.js?v=20261232"></script>
+<script src="questions11.js?v=20261232"></script>
+<script src="solutions.js?v=20261232"></script>
+<script src="games.js?v=20261232"></script>
+<script src="levels.js?v=20261232"></script>
 <script>
 /* ===== Tiện ích ===== */
 const $ = s => document.querySelector(s);
@@ -612,6 +613,9 @@ const EXAMS = [
   { name:'Vòng TP – Đề 5', sub:'', qs:QUESTIONS_C5, city:true },
   { name:'Vòng TP – Đề 6', sub:'', qs:QUESTIONS_C6, city:true },
   { name:'Vòng TP – Đề 7', sub:'', qs:QUESTIONS_C7, city:true },
+  { name:'Vòng TP – Đề 8', sub:'', qs:QUESTIONS_C8, city:true },
+  { name:'Vòng TP – Đề 9', sub:'', qs:QUESTIONS_C9, city:true },
+  { name:'Vòng TP – Đề 10', sub:'', qs:QUESTIONS_C10, city:true },
 ];
 let examIdx = 0, BANK = EXAMS[0].qs, bankName = EXAMS[0].name;
 function selectExam(i){
@@ -1617,7 +1621,7 @@ function showHist(openId){
 /* Tra lời giải theo đề + số câu (không cần lưu trong lịch sử) */
 function qOf(a,l){
   const same = EXAMS.filter(x=>!x.custom).flatMap(x=>x.qs).find(x=>x.q===l.q && x.ans===l.ans && JSON.stringify(x.opts||null)===JSON.stringify(l.opts||null));   // khớp theo nội dung câu trước
-  if(same || a.exam==='Vòng TP – Đề 4') return same;   // Đề 4 đã thay nội dung nên không dò theo số câu
+  if(same || /^Vòng TP – Đề [47]$/.test(a.exam)) return same;   // Đề 4, 7 đã thay nội dung nên không dò theo số câu
   const e = EXAMS.find(x=>x.name===a.exam && !x.custom);
   return e && e.qs.find(x=>x.id===l.id && x.ans===l.ans);
 }
@@ -1664,6 +1668,6 @@ setInterval(syncTabs, 500);
 
 showHome();
 </script>
-<script src="vocab.js?v=20261231"></script>
+<script src="vocab.js?v=20261232"></script>
 </body>
 </html>
