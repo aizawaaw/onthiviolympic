@@ -7,8 +7,8 @@
 <link rel="stylesheet" href="katex/katex.min.css">
 <meta name="theme-color" content="#26236b">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="scenes.css?v=20261230">
-<link rel="stylesheet" href="styles.css?v=20261230">
+<link rel="stylesheet" href="scenes.css?v=20261231">
+<link rel="stylesheet" href="styles.css?v=20261231">
 </head>
 <body>
 <header>
@@ -48,21 +48,21 @@
 
 <script src="katex/katex.min.js"></script>
 <script src="katex/auto-render.min.js"></script>
-<script src="icons.js?v=20261230"></script>
-<script src="config.js?v=20261230"></script>
-<script src="questions.js?v=20261230"></script>
-<script src="questions2.js?v=20261230"></script>
-<script src="questions3.js?v=20261230"></script>
-<script src="questions4.js?v=20261230"></script>
-<script src="questions5.js?v=20261230"></script>
-<script src="questions6.js?v=20261230"></script>
-<script src="questions7.js?v=20261230"></script>
-<script src="questions8.js?v=20261230"></script>
-<script src="questions9.js?v=20261230"></script>
-<script src="questions10.js?v=20261230"></script>
-<script src="solutions.js?v=20261230"></script>
-<script src="games.js?v=20261230"></script>
-<script src="levels.js?v=20261230"></script>
+<script src="icons.js?v=20261231"></script>
+<script src="config.js?v=20261231"></script>
+<script src="questions.js?v=20261231"></script>
+<script src="questions2.js?v=20261231"></script>
+<script src="questions3.js?v=20261231"></script>
+<script src="questions4.js?v=20261231"></script>
+<script src="questions5.js?v=20261231"></script>
+<script src="questions6.js?v=20261231"></script>
+<script src="questions7.js?v=20261231"></script>
+<script src="questions8.js?v=20261231"></script>
+<script src="questions9.js?v=20261231"></script>
+<script src="questions10.js?v=20261231"></script>
+<script src="solutions.js?v=20261231"></script>
+<script src="games.js?v=20261231"></script>
+<script src="levels.js?v=20261231"></script>
 <script>
 /* ===== Tiện ích ===== */
 const $ = s => document.querySelector(s);
@@ -1512,7 +1512,7 @@ function showFinal(){
       </ul>
     </div>` : '<div class="summary-banner perfect">Hoàn hảo! Bạn không sai câu nào!</div>'}
 
-    <div class="save-note">${saved ? 'Đã lưu bài làm vào máy này. Xem lại ở tab “Bài đã làm”.' : 'Không lưu được bài làm (bộ nhớ trình duyệt đầy hoặc bị chặn).'}</div>
+    <div class="save-note">${saved ? 'Đã lưu bài làm vào máy này và gửi kết quả cho giáo viên. Xem lại ở tab “Bài đã làm”.' : 'Không lưu được bài làm (bộ nhớ trình duyệt đầy hoặc bị chặn).'}</div>
     <div class="row" style="justify-content:center;margin-top:24px">
       <button class="btn gold lg" id="again">${ic('redo')} Thi lại</button>
       <button class="btn alt lg" id="home">Trang chủ</button>
@@ -1538,12 +1538,29 @@ function saveAttempt(){
   sendToSheet(h[0]);
   return h.length>0 && loadHist().length>0;
 }
+/* Đổi công thức LaTeX thành chữ thường để đọc được trong Google Sheet */
+function plainMath(x){
+  const SYM={cdot:'·',circ:'°',triangle:'△',cdots:'…',ldots:'…',parallel:' ∥ ',perp:' ⊥ ',Rightarrow:' ⇒ ',leftrightarrow:' ↔ ',to:' → ',pi:'π',le:' ≤ ',ge:' ≥ ',ne:' ≠ ',pm:'±',approx:' ≈ ',in:' ∈ ',mid:' | ',times:'×',quad:' '};
+  const SUP={0:'⁰',1:'¹',2:'²',3:'³',4:'⁴',5:'⁵',6:'⁶',7:'⁷',8:'⁸',9:'⁹','-':'⁻','+':'⁺',n:'ⁿ',x:'ˣ'};
+  const wrap = t => /^[\w.,]+$/.test(t) ? t : '('+t+')';
+  let s=String(x).replace(/<br\s*\/?>/gi,' ').replace(/<[^>]*>/g,'').replace(/\$/g,'').replace(/\^\{?\\circ\}?/g,'°').replace(/\\(left|right)(?![a-z])/g,'')
+    .replace(/\\[dt]?frac\s*(\w)/g,'\\frac{$1}').replace(/\\sqrt\s*(\w)/g,'\\sqrt{$1}'), p;
+  do{ p=s;
+    s=s.replace(/(\\[dt]?frac\{[^{}]*\})\s*(\w)/g,'$1{$2}')
+       .replace(/(\d?)\\[dt]?frac\{([^{}]*)\}\{([^{}]*)\}(?=([\w\\^]?))/g,(m,d,a,b,z)=>{ const f=wrap(a)+'/'+wrap(b); return (d?d+' ':'')+(z&&!d?'('+f+')':f); })
+       .replace(/\\sqrt\{([^{}]*)\}/g,(m,a)=>'√'+wrap(a))
+       .replace(/\\widehat\{([^{}]*)\}/g,'∠$1').replace(/([.,]\d*)\\overline\{([^{}]*)\}/g,'$1($2)').replace(/\\overline\{([^{}]*)\}/g,'$1').replace(/\\text\{([^{}]*)\}/g,'$1')
+       .replace(/\^\{([^{}]*)\}|\^(\w)/g,(m,a,b)=>{ const t=a!==undefined?a:b; return [...t].every(c=>SUP[c]) ? [...t].map(c=>SUP[c]).join('') : '^('+t+')'; })
+       .replace(/_\{([^{}]*)\}/g,'_$1');
+  }while(s!==p);
+  return s.replace(/\\([a-zA-Z]+)/g,(m,c)=>c in SYM?SYM[c]:c).replace(/\\[,;:! ]/g,' ').replace(/\\([%{}|])/g,'$1').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&').replace(/&nbsp;/g,' ').replace(/ {2,}/g,' ').trim();
+}
 /* Gửi kết quả về Google Sheet của giáo viên (địa chỉ đặt trong config.js) */
 function sendToSheet(a){
   const url = window.SHEET_URL;
   if(!url || !a) return;
-  const strip = s => String(s).replace(/<[^>]*>/g,'').replace(/\$/g,'');
-  const wrong = a.log.filter(l=>!l.ok).map(l=>`V${l.round}: ${strip(l.q)} (HS: ${l.given||'bỏ qua'} | Đúng: ${l.ans})`).join('\n');
+  const show = (l,v) => { const i='ABCD'.indexOf(v); return l.opts && v && i>=0 && l.opts[i]!=null ? v+'. '+plainMath(l.opts[i]) : plainMath(v); };
+  const wrong = a.log.filter(l=>!l.ok).map(l=>`Vòng ${l.round}, câu ${qNo(a.log,l)}: ${plainMath(l.q)} (HS: ${l.given?show(l,l.given):'bỏ qua'} | Đúng: ${show(l,l.ans)})`).join('\n');
   const body = JSON.stringify({ time:fmtDate(a.at), name:a.name, exam:a.exam, total:a.total, max:a.max,
     correct:a.log.filter(l=>l.ok).length, n:a.log.length, rounds:a.results.map(r=>r.score).join(' / '), wrong });
   try{ fetch(url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body,keepalive:true}).catch(()=>{}); }catch(e){}
@@ -1575,7 +1592,7 @@ function showHist(openId){
   const h = histName==='' ? all : all.filter(x=>x.name===histName);
   setStage(`<div class="card">
     <h1>Bài đã làm</h1>
-    <p class="muted lead">Bài làm được lưu ngay trên máy và trình duyệt này (tối đa ${H_MAX} lần gần nhất). Xoá dữ liệu trình duyệt thì bài làm cũng mất.</p>
+    <p class="muted lead">Bài làm được lưu ngay trên máy và trình duyệt này (tối đa ${H_MAX} lần gần nhất). Xoá dữ liệu trình duyệt thì bài làm ở đây cũng mất. Tên, điểm và các câu sai được gửi cho giáo viên khi làm xong đề.</p>
     ${names.length>1 ? `<div class="row" style="margin:8px 0"><label for="hname"><b>Xem bài của:</b></label>
         <select id="hname"><option value="">Tất cả (${all.length} bài)</option>${names.map(n=>`<option value="${esc(n)}" ${n===histName?'selected':''}>${esc(n)}</option>`).join('')}</select></div>` : ''}
     ${h.length ? `<div class="row" style="margin:8px 0">
@@ -1647,6 +1664,6 @@ setInterval(syncTabs, 500);
 
 showHome();
 </script>
-<script src="vocab.js?v=20261230"></script>
+<script src="vocab.js?v=20261231"></script>
 </body>
 </html>

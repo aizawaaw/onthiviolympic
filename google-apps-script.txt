@@ -1,10 +1,18 @@
+/** @OnlyCurrentDoc */
 function doPost(e) {
-  var d = JSON.parse(e.postData.contents);
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
-  var sh = ss.getSheets()[0];
-  if (sh.getLastRow() === 0) {
-    sh.appendRow(['Thời gian', 'Tên học sinh', 'Đề', 'Điểm', 'Tối đa', 'Số câu đúng', 'Tổng câu', 'Điểm 3 vòng', 'Các câu sai']);
+  var lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    var d = JSON.parse(e.postData.contents);
+    var sh = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
+    if (sh.getLastRow() === 0) {
+      sh.appendRow(['Thời gian', 'Tên học sinh', 'Đề', 'Điểm', 'Tối đa', 'Số câu đúng', 'Tổng câu', 'Điểm 3 vòng', 'Các câu sai']);
+    }
+    var t = function (s) { return "'" + String(s || '').slice(0, 20000); };
+    var n = function (x) { return Number(x) || 0; };
+    sh.appendRow([t(d.time), t(d.name), t(d.exam), n(d.total), n(d.max), n(d.correct), n(d.n), t(d.rounds), t(d.wrong)]);
+    return ContentService.createTextOutput('ok');
+  } finally {
+    lock.releaseLock();
   }
-  sh.appendRow([d.time, d.name, d.exam, d.total, d.max, d.correct, d.n, d.rounds, d.wrong]);
-  return ContentService.createTextOutput('ok');
 }
