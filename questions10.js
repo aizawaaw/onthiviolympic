@@ -1,8 +1,8 @@
-/* Ôn thi vòng thành phố – Đề 4, 5, 6: form đề Violympic (10 trắc nghiệm + 20 điền, câu hỏi ngắn), ý tưởng lạ nằm ở cách giải.
+/* Ôn thi vòng thành phố – Đề 4, 5, 6, 7: form đề Violympic (10 trắc nghiệm + 20 điền, câu hỏi ngắn), ý tưởng lạ nằm ở cách giải.
  * Phạm vi: Toán 6 và hết học kì 1 Toán 7 (SGK Kết nối tri thức, tập 1). Câu hỏi tự soạn. Nạp SAU questions9.js (dùng mkExam).
  * Mỗi dòng: [mức, loại, câu hỏi, đáp án, bài, lời giải, phương án, hình]. Mỗi mức có 9-9-9-3 câu.
  */
-const [QUESTIONS_C4, QUESTIONS_C5, QUESTIONS_C6] = (() => { const R = String.raw;
+const [QUESTIONS_C4, QUESTIONS_C5, QUESTIONS_C6, QUESTIONS_C7] = (() => { const R = String.raw;
 
 /* ===== Hình vẽ (SVG, dùng currentColor cho nét và chữ) ===== */
 const f1 = n => Math.round(n*10)/10, rad = d => d*Math.PI/180;
@@ -52,7 +52,74 @@ const bowFig = (() => {   // AB // CD, AD cắt BC tại O
     tx(24,24,'A',IT)+tx(256,24,'B',IT)+tx(C[0]-15,C[1]+12,'C',IT)+tx(D[0]+6,D[1]+12,'D',IT)+tx(O[0]+12,O[1]+5,'O',IT)+tx(74,42,'40°','font-size="12"')+tx(C[0]+24,C[1]-8,'65°','font-size="12"'), 'AB parallel to CD, AD and BC meet at O');
 })();
 
-const D4 = [
+const ampFig = (() => {   // Ax // By cùng chiều, M nằm giữa, góc xAM = 38°, góc AMB = 95°
+  const A=[50,25], M=[120,25+70*Math.tan(rad(38))], By=155, B=[M[0]-(By-M[1])/Math.tan(rad(57)),By];
+  return svg(260,180, ln(A,[230,25])+ln(B,[230,By])+ln(A,M)+ln(M,B)+arc(A,-38,0,26)+arc(M,142,237,14)+arc(B,0,57,22),
+    tx(34,24,'A',IT)+tx(236,30,'x',IT)+tx(B[0]-17,By+5,'B',IT)+tx(236,By+5,'y',IT)+tx(M[0]+8,M[1]+5,'M',IT)+tx(80,42,'38°','font-size="12"')+tx(M[0]-42,M[1]+7,'95°','font-size="12"')+tx(B[0]+27,By-8,'?','font-size="13" font-weight="700"'), 'Point M between two parallel rays Ax and By');
+})();
+
+/* Đề 4: dựng song song với cấu trúc đề luyện vòng trường trên onthionline.vn (12 trắc nghiệm, 10 điền số, 8 câu nâng cao); câu hỏi và số liệu tự soạn.
+ * Giữ nguyên thứ tự câu: vòng 1 = câu 1–10, vòng 2 = câu 11–20, vòng 3 = câu 21–30. */
+const T4 = [
+/* ----- Phần 1: trắc nghiệm ----- */
+[1,'mc',R`Which of the following numbers is a rational number but not an integer?`,'C',1,R`$\sqrt{36}=6$ và $-\dfrac{12}4=-3$ là số nguyên; $\sqrt5$ là số vô tỉ.
+$\dfrac{-7}6$ là phân số tối giản có mẫu khác $1$ nên là số hữu tỉ nhưng không là số nguyên.`,[R`$\sqrt{36}$`,R`$-\dfrac{12}{4}$`,R`$\dfrac{-7}{6}$`,R`$\sqrt5$`]],
+[1,'mc',R`The opposite number of $-\left(-\dfrac47\right)$ is:`,'B',1,R`$-\left(-\dfrac47\right)=\dfrac47$. Số đối của $\dfrac47$ là $-\dfrac47$.`,[R`$\dfrac47$`,R`$-\dfrac47$`,R`$\dfrac74$`,R`$-\dfrac74$`]],
+[1,'mc',R`Which of the following numbers is the greatest?`,'D',1,R`$-\dfrac56=-0.8(3)$; $-\dfrac79=-0.(7)$; $-\dfrac34=-0.75$.
+$-0.8(3)<-0.8<-0.(7)<-0.75$ nên $-\dfrac34$ lớn nhất.`,[R`$-\dfrac56$`,R`$-0.8$`,R`$-\dfrac79$`,R`$-\dfrac34$`]],
+[1,'mc',R`The value of $\left(-\dfrac34\right)^3$ is:`,'C',3,R`$\left(-\dfrac34\right)^3=\dfrac{(-3)^3}{4^3}=-\dfrac{27}{64}$.`,[R`$-\dfrac{9}{12}$`,R`$\dfrac{27}{64}$`,R`$-\dfrac{27}{64}$`,R`$-\dfrac{9}{64}$`]],
+[1,'mc',R`The value of $\sqrt{0.0169}$ is:`,'B',6,R`$0.13^2=0.0169$ và $0.13>0$ nên $\sqrt{0.0169}=0.13$.`,[R`$1.3$`,R`$0.13$`,R`$0.013$`,R`$-0.13$`]],
+[1,'mc',R`Which of the following numbers is irrational?`,'A',6,R`$19$ không là số chính phương nên $\sqrt{19}$ là số vô tỉ, do đó $-\sqrt{19}$ cũng là số vô tỉ.
+$\sqrt{64}=8$, $0.(45)$ và $\dfrac{22}7$ đều là số hữu tỉ.`,[R`$-\sqrt{19}$`,R`$\sqrt{64}$`,R`$0.(45)$`,R`$\dfrac{22}{7}$`]],
+[1,'mc',R`The value of $-|-6.3|$ is:`,'A',7,R`$|-6.3|=6.3$ nên $-|-6.3|=-6.3$.`,[R`$-6.3$`,R`$6.3$`,R`$0$`,R`$\pm6.3$`]],
+[1,'mc',R`Lines $AB$ and $CD$ intersect at $O$ and $\widehat{AOC}=68^\circ$. What is the measure of $\widehat{BOD}$?`,'D',8,R`$\widehat{BOD}$ và $\widehat{AOC}$ là hai góc đối đỉnh nên $\widehat{BOD}=\widehat{AOC}=68^\circ$.`,[R`$22^\circ$`,R`$112^\circ$`,R`$136^\circ$`,R`$68^\circ$`]],
+[1,'mc',R`Find $x$, given that $x-\dfrac23=-\dfrac14$.`,'B',4,R`Chuyển vế: $x=-\dfrac14+\dfrac23=-\dfrac3{12}+\dfrac8{12}=\dfrac5{12}$.`,[R`$-\dfrac{11}{12}$`,R`$\dfrac{5}{12}$`,R`$\dfrac{11}{12}$`,R`$-\dfrac{5}{12}$`]],
+[1,'mc',R`Round $47.6853$ to the nearest hundredth.`,'C',5,R`Chữ số hàng phần nghìn là $5$ nên chữ số hàng phần trăm tăng thêm $1$: $47.6853\approx47.69$.`,[R`$47.68$`,R`$47.7$`,R`$47.69$`,R`$47.685$`]],
+[1,'mc',R`$\widehat{xOy}$ and $\widehat{yOz}$ are adjacent supplementary angles and $\widehat{xOy}$ is five times $\widehat{yOz}$. What is the measure of $\widehat{yOz}$?`,'A',8,R`$\widehat{xOy}+\widehat{yOz}=180^\circ$ và $\widehat{xOy}=5\cdot\widehat{yOz}$ nên $6\cdot\widehat{yOz}=180^\circ$.
+$\widehat{yOz}=30^\circ$.`,[R`$30^\circ$`,R`$36^\circ$`,R`$45^\circ$`,R`$150^\circ$`]],
+[1,'mc',R`Line $c$ cuts two parallel lines $a$ and $b$ at $A$ and $B$. $\widehat{A_1}=47^\circ$, $\widehat{B_1}$ and $\widehat{A_1}$ are alternate interior angles, and $\widehat{B_2}$ is adjacent and supplementary to $\widehat{B_1}$. What is the measure of $\widehat{B_2}$?`,'C',10,R`$a\parallel b$ nên $\widehat{B_1}=\widehat{A_1}=47^\circ$ (hai góc so le trong).
+$\widehat{B_2}=180^\circ-47^\circ=133^\circ$ (hai góc kề bù).`,[R`$47^\circ$`,R`$43^\circ$`,R`$133^\circ$`,R`$143^\circ$`]],
+/* ----- Phần 2: điền số ----- */
+[1,'fill',R`Find the value of $-\dfrac56+\dfrac73$. Write your answer as a decimal.`,'1.5',2,R`$-\dfrac56+\dfrac73=-\dfrac56+\dfrac{14}6=\dfrac96=1.5$.`],
+[1,'fill',R`Find the value of $\sqrt{225}-\sqrt{121}$.`,'4',6,R`$\sqrt{225}=15$ và $\sqrt{121}=11$ nên kết quả là $15-11=4$.`],
+[1,'fill',R`Find $x$ if $x+1.8=-0.7$.`,'-2.5',4,R`Chuyển vế: $x=-0.7-1.8=-2.5$.`],
+[1,'fill',R`$Ot$ is the bisector of $\widehat{xOy}$, $Oz$ is the bisector of $\widehat{xOt}$ and $\widehat{xOz}=17^\circ$. Find $\widehat{xOy}$ in degrees.`,'68',8,R`$Oz$ là tia phân giác của $\widehat{xOt}$ nên $\widehat{xOt}=2\cdot17^\circ=34^\circ$.
+$Ot$ là tia phân giác của $\widehat{xOy}$ nên $\widehat{xOy}=2\cdot34^\circ=68^\circ$.`],
+[1,'fill',R`Find the value of $\left(-\dfrac12\right)^4\cdot(-48)$.`,'-3',3,R`$\left(-\dfrac12\right)^4=\dfrac1{16}$ (luỹ thừa bậc chẵn của số âm là số dương).
+$\dfrac1{16}\cdot(-48)=-3$.`],
+[1,'fill',R`$x$ is a negative number and $|x|+1.5=6$. Find $x$.`,'-4.5',7,R`$|x|=6-1.5=4.5$ nên $x=4.5$ hoặc $x=-4.5$.
+Vì $x<0$ nên $x=-4.5$.`],
+[1,'fill',R`Find $x$ if $-\dfrac47x=2.8$. Write your answer as a decimal.`,'-4.9',2,R`$x=2.8:\left(-\dfrac47\right)=2.8\cdot\left(-\dfrac74\right)=-4.9$.`],
+[1,'fill',R`Find the value of $\left(\dfrac23-\dfrac56\right):\left(-\dfrac1{12}\right)$.`,'2',4,R`Tính trong ngoặc trước: $\dfrac23-\dfrac56=\dfrac46-\dfrac56=-\dfrac16$.
+$-\dfrac16:\left(-\dfrac1{12}\right)=\dfrac16\cdot12=2$.`],
+[1,'fill',R`How many integers $x$ satisfy $1<|x|\le4$?`,'6',7,R`$|x|$ là số tự nhiên nên $|x|\in\{2,3,4\}$.
+Mỗi giá trị cho hai số nguyên đối nhau: $\pm2,\pm3,\pm4$. Có $6$ số.`],
+[1,'fill',R`Lines $m$ and $n$ are parallel. Line $d$ cuts $m$ at $A$ and $n$ at $B$. Two alternate interior angles, one at $A$ and one at $B$, measure $(4x-17)^\circ$ and $(2x+25)^\circ$. Find $x$.`,'21',10,R`$m\parallel n$ nên hai góc so le trong bằng nhau: $4x-17=2x+25$.
+Chuyển vế: $2x=42$, $x=21$.`],
+/* ----- Phần 3: nâng cao ----- */
+[1,'fill',R`A shop has $240$ kg of rice. On Monday it sells $\dfrac38$ of the rice. On Tuesday it sells $\dfrac25$ of the remaining rice. How many kilograms of rice are left?`,'90',2,R`Sau thứ Hai còn $1-\dfrac38=\dfrac58$ số gạo: $240\cdot\dfrac58=150$ (kg).
+Sau thứ Ba còn $1-\dfrac25=\dfrac35$ số gạo đó: $150\cdot\dfrac35=90$ (kg).`],
+[1,'fill',R`Find the value of $\dfrac3{2\cdot5}+\dfrac3{5\cdot8}+\dfrac3{8\cdot11}+\cdots+\dfrac3{17\cdot20}$. Write your answer as a decimal.`,'0.45',2,R`$\dfrac3{2\cdot5}=\dfrac{5-2}{2\cdot5}=\dfrac12-\dfrac15$; tương tự $\dfrac3{5\cdot8}=\dfrac15-\dfrac18$; …; $\dfrac3{17\cdot20}=\dfrac1{17}-\dfrac1{20}$.
+Cộng lại, các số đối nhau triệt tiêu: $\dfrac12-\dfrac1{20}=\dfrac9{20}=0.45$.`],
+[1,'fill',R`Find the sum of all values of $x$ such that $(3x-1)^2=\dfrac{49}4$. Write your answer as a fraction.`,'2/3',3,R`$\dfrac{49}4=\left(\dfrac72\right)^2=\left(-\dfrac72\right)^2$ nên $3x-1=\dfrac72$ hoặc $3x-1=-\dfrac72$.
+$3x=\dfrac92$, $x=\dfrac32$; hoặc $3x=-\dfrac52$, $x=-\dfrac56$.
+Tổng: $\dfrac32-\dfrac56=\dfrac96-\dfrac56=\dfrac46=\dfrac23$.`],
+[1,'mc',R`Which of the following numbers is the greatest?`,'D',3,R`Đưa về cùng số mũ $15$: $5^{30}=(5^2)^{15}=25^{15}$; $3^{45}=(3^3)^{15}=27^{15}$; $2^{75}=(2^5)^{15}=32^{15}$. Vậy $2^{75}$ lớn hơn $3^{45}$ và $5^{30}$.
+$4^{36}=(2^2)^{36}=2^{72}<2^{75}$. Số lớn nhất là $2^{75}$.`,[R`$5^{30}$`,R`$3^{45}$`,R`$4^{36}$`,R`$2^{75}$`]],
+[1,'fill',R`Find the smallest value of $B=|x+4.5|+|x-2.5|+1$.`,'8',7,R`Trên trục số, $|x+4.5|$ và $|x-2.5|$ là khoảng cách từ điểm $x$ đến các điểm $-4.5$ và $2.5$.
+Tổng hai khoảng cách nhỏ nhất bằng khoảng cách giữa hai điểm đó: $2.5-(-4.5)=7$, khi $-4.5\le x\le2.5$.
+Giá trị nhỏ nhất của $B$ là $7+1=8$.`],
+[1,'fill',R`$\widehat{xOy}=104^\circ$. $Ot$ is the bisector of $\widehat{xOy}$ and $Ot'$ is the ray opposite to $Ot$. Find $\widehat{xOt'}$ in degrees.`,'128',8,R`$Ot$ là tia phân giác nên $\widehat{xOt}=104^\circ:2=52^\circ$.
+$\widehat{xOt'}$ kề bù với $\widehat{xOt}$: $\widehat{xOt'}=180^\circ-52^\circ=128^\circ$.`],
+[1,'mc',R`Find $x$, given that $2^{x+3}-2^x=224$.`,'B',3,R`$2^{x+3}-2^x=2^x\cdot(2^3-1)=2^x\cdot7$.
+$2^x\cdot7=224$ nên $2^x=32=2^5$. Vậy $x=5$.`,[R`$4$`,R`$5$`,R`$6$`,R`$32$`]],
+[1,'fill',R`In the figure, $Ax\parallel By$, point $M$ lies between the two lines, $\widehat{xAM}=38^\circ$ and $\widehat{AMB}=95^\circ$. Find $\widehat{yBM}$ in degrees.`,'57',10,R`Qua $M$ kẻ đường thẳng song song với $Ax$ (cũng song song với $By$), lấy trên đó tia $Mz$ ngược hướng với $Ax$.
+$\widehat{AMz}=\widehat{xAM}=38^\circ$ (hai góc so le trong), nên $\widehat{zMB}=95^\circ-38^\circ=57^\circ$.
+$\widehat{yBM}=\widehat{zMB}=57^\circ$ (hai góc so le trong).`,null,ampFig],
+];
+
+/* Đề 7 (trước ngày 30/12/2026 là Đề 4) */
+const D7 = [
 /* ----- mức 1 ----- */
 [1,'mc',R`Which of the following numbers is not equal to $0.75$?`,'D',5,R`$\dfrac34=0.75$ và $-\left(\dfrac{-6}8\right)=\dfrac68=0.75$.
 Còn $0.7(5)=0.7555\ldots$ khác $0.75$.`,[R`$0.75$`,R`$\dfrac34$`,R`$-\left(\dfrac{-6}{8}\right)$`,R`$0.7(5)$`]],
@@ -290,4 +357,5 @@ Tổng cần tính: $2\cdot\dfrac{19}{20}=\dfrac{19}{10}$.`],
 Vậy ta đếm các số chính phương từ $1$ đến $100$: $1^2,2^2,\ldots,10^2$. Có $10$ số.`],
 ];
 
-return [D4,D5,D6].map(a => mkExam(a)); })();
+const C4 = mkExam(T4); C4.forEach((q,i) => { q.rd = Math.floor(i/10)+1; q.lv = i%10+1; });   // giữ đúng thứ tự câu
+return [C4, ...[D5,D6,D7].map(a => mkExam(a))]; })();
